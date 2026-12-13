@@ -9,7 +9,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogImageAlt?: string;
-  preloadProse?: boolean;
+  leadStyle?: 'normal' | 'italic';
   // A page with no address of its own (the 404, served for any unknown URL):
   // kept out of search, and naming no canonical URL for crawlers to follow.
   noindex?: boolean;
@@ -20,7 +20,7 @@ const {
   description = `Black-and-white photographs by ${PERSON_NAME}`,
   ogImage = '/og/the-lone-tree.jpg',
   ogImageAlt = `The Lone Tree, a black-and-white photograph by ${PERSON_NAME}`,
-  preloadProse = false,
+  leadStyle = 'italic',
   noindex = false,
 } = Astro.props;
 
@@ -96,10 +96,9 @@ const personSchema = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
-    {/* The shared navigation always needs Medium. Text pages also preload
-        their italic lead; other faces stay on demand beside the photographs. */}
+    {/* Preload only the navigation and the first text on this page. */}
     <Font cssVariable="--font-cormorant" preload={[{ weight: 500, style: 'normal' }]} />
-    <Font cssVariable="--font-eb-garamond" preload={preloadProse ? [{ weight: 400, style: 'italic' }] : false} />
+    <Font cssVariable="--font-eb-garamond" preload={[{ weight: 400, style: leadStyle }]} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
     <slot name="head" />
     {/* Page transitions via startViewTransition (same-document). Kept over
@@ -201,27 +200,6 @@ const personSchema = {
         header.classList.remove('is-hidden');
         update();
         window.addEventListener('scroll', frameQueue(update, signal), { passive: true, signal });
-      });
-
-      // Each page loads only the faces it sets, so the next page could open in
-      // the fallback and change its letters a beat later as its own faces
-      // arrive. Once this page has loaded and the browser is idle, fetch the
-      // rest (four small subsets in all) so the next page opens in its own
-      // type. Not on a data saver; after the first page this finds nothing
-      // left to load.
-      const warmFonts = () => {
-        if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-        const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 200));
-        idle(() => {
-          document.fonts.forEach((face) => {
-            if (face.status === 'unloaded') face.load().catch(() => {});
-          });
-        });
-      };
-
-      document.addEventListener('astro:page-load', () => {
-        if (document.readyState === 'complete') warmFonts();
-        else window.addEventListener('load', warmFonts, { once: true });
       });
     </script>
   </body>

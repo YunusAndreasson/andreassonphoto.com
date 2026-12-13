@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { PERSON_NAME, WALL_TITLE } from '../utils/site';
 import { AVIF_QUALITY, printPlace, printSlug } from '../utils/gallery';
 import { composeRows, rowHeight, type GalleryImage } from '../utils/composeRows';
-import { WIDEST_SCALE, wallSizes } from '../utils/layout';
+import { viewerSizes, wallSizes, widthsFor } from '../utils/layout';
 
 interface Props {
   images: GalleryImage[];
@@ -19,20 +19,6 @@ const { images, open } = Astro.props;
 // composeRows.
 const rows = composeRows(images.map((img) => ({ img, ar: img.file.width / img.file.height })));
 
-// Every width a print can be asked for: its place on the wall at 1x, 1.5x and
-// 2x, the same at 2x on the widest wall, and a whole column on a 2x or 3x phone,
-// where even a print hanging narrow on the wall fills the screen. Never past
-// the source. Neighbours within 15% merge upward: the browser takes the next
-// size up, so one encode serves both and the build stays small.
-function widthsFor(px: number, intrinsic: number): number[] {
-  const wanted = [px, px * 1.5, px * 2, px * 2 * WIDEST_SCALE, 780, 1170]
-    .map((w) => Math.min(Math.round(w), intrinsic))
-    .sort((a, b) => b - a);
-  const kept: number[] = [];
-  for (const w of wanted) if (!kept.length || w < kept.at(-1)! * 0.85) kept.push(w);
-  return kept.reverse();
-}
-
 // Each print renders at the row's common height, so its width is that height
 // times its aspect ratio; `sizes`/`widths` request a right-sized resolution from
 // it. (No global image `layout` in astro.config: these explicit widths/sizes
@@ -43,9 +29,9 @@ const renderRows = rows.map((row, ri) => {
   const cells = row.cells.map((cell) => {
     const meta = cell.img.file;
     const px = Math.max(1, Math.round(cell.ar * rowH));
-    // The first row holds the page's largest paint; the second shows at the
-    // fold; the rest wait until the visitor walks to them.
-    const isLazy = ri > 1;
+    // Only the first row competes for bandwidth on the homepage. On a
+    // shared link the viewer gets priority over the entire wall.
+    const priority = !open && ri === 0;
     return {
       img: cell.img,
       meta,
@@ -54,21 +40,23 @@ const renderRows = rows.map((row, ri) => {
       slug: printSlug(cell.img.id),
       // The label's second line, for the viewer: "Halland, 2021".
       place: printPlace(cell.img) || undefined,
-      grow: cell.grow,
       widths: widthsFor(px, meta.width),
       // Lazy prints let the browser use their real laid-out width
       // (`sizes="auto"`); the estimate after it is the fallback for browsers
       // without it. Eager ones are fetched before layout, so they keep the
       // estimate alone.
-      sizes: `${isLazy ? 'auto, ' : ''}${wallSizes(px)}`,
-      isFirstRow: ri === 0,
-      isLazy,
+      sizes: priority ? wallSizes(px) : `auto, ${wallSizes(px)}`,
+      priority,
+      early: ri < 2,
     };
   });
   // A print hanging alone at full width is a pause in the rhythm of pairs.
   const isHero = row.cells.length === 1;
   return { cells, isHero };
 });
+
+// Let the parser fetch the shared print while the viewer script is loading.
+const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.slug === open);
 ---
 
 <main id="main-content" class="gallery-wall" tabindex="-1" data-open={open} data-wall-title={WALL_TITLE}>
@@ -77,12 +65,12 @@ const renderRows = rows.map((row, ri) => {
   {renderRows.map((row) => (
     <div class:list={['gallery-row', row.isHero && 'is-hero']}>
       {row.cells.map((cell) => (
-        <div class="gallery-cell" style={`flex-grow:${cell.grow.toFixed(4)};--ar:${cell.ar.toFixed(4)}`}>
+        <div class="gallery-cell" style={`--ar:${cell.ar.toFixed(4)}`}>
           <button
             id={cell.slug}
             type="button"
             disabled
-            class:list={['gallery-item', !cell.isLazy && 'is-early']}
+            class:list={['gallery-item', cell.early && 'is-early']}
             commandfor="detail-view"
             command="show-modal"
             aria-haspopup="dialog"
@@ -96,11 +84,10 @@ const renderRows = rows.map((row, ri) => {
               sizes={cell.sizes}
               format="avif"
               quality={AVIF_QUALITY}
-              priority={cell.isFirstRow}
-              loading={cell.isFirstRow ? undefined : cell.isLazy ? 'lazy' : 'eager'}
+              priority={cell.priority}
+              fetchpriority={open ? 'low' : undefined}
             />
           </button>
-          {/* The wall label: the title, as you lean in. The button already says it. */}
           <span class="gallery-label" aria-hidden="true">{cell.img.title}</span>
         </div>
       ))}
@@ -115,12 +102,27 @@ const renderRows = rows.map((row, ri) => {
     pressed a key; arrows and Escape work from there. The icons are drawn, not
     typed, so they sit centred in their circles in every browser and font. */}
 <dialog id="detail-view" class="detail-overlay" aria-label="Image view" aria-describedby="detail-help" tabindex="-1" autofocus>
-  <p id="detail-help" class="sr-only">Use the arrow keys or swipe to browse photographs. Press Escape to close.</p>
+  <p id="detail-help" class="sr-only">Use the arrow keys or swipe to browse photographs. Home and End jump to the first and last photographs. Press Escape to close.</p>
   <button class="detail-close" type="button" commandfor="detail-view" command="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="detail-image-wrap">
     <button class="detail-nav-prev" type="button" commandfor="detail-view" command="--prev" aria-label="Previous image"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></button>
     <img class="detail-img" alt="" draggable="false" aria-hidden="true" />
-    <img class="detail-img" alt="" draggable="false" aria-hidden="true" />
+    {linked ? (
+      <Image
+        class="detail-img"
+        src={linked.meta}
+        alt={linked.img.title}
+        widths={linked.widths}
+        sizes={viewerSizes(linked.ar, linked.meta.width)}
+        format="avif"
+        quality={AVIF_QUALITY}
+        draggable="false"
+        aria-hidden="true"
+        priority
+      />
+    ) : (
+      <img class="detail-img" alt="" draggable="false" aria-hidden="true" />
+    )}
     <button class="detail-nav-next" type="button" commandfor="detail-view" command="--next" aria-label="Next image"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span></button>
   </div>
   {/* A museum label for sighted visitors; the status line says the same to
@@ -130,8 +132,9 @@ const renderRows = rows.map((row, ri) => {
 </dialog>
 
 <script>
+  import { viewerSizes } from '../utils/layout';
   import { pageTitle } from '../utils/site';
-  import { onPageLoad, revealOnScroll } from '../scripts/lifecycle';
+  import { onPageLoad, revealOnScroll, savesData } from '../scripts/lifecycle';
 
   interface Print {
     item: HTMLButtonElement;
@@ -162,13 +165,6 @@ const renderRows = rows.map((row, ri) => {
     }
   }
 
-  // The width a print takes in the viewer, for choosing its source: the same
-  // sum as .detail-img in the stylesheet, with its margins and breakpoints.
-  function viewerSizes(ar: number, width: number) {
-    const fit = (x: string, y: string) => `min(100vw - ${x}, (100vh - ${y}) * ${+ar.toFixed(3)}, ${width}px)`;
-    return `(height <= 500px) ${fit('0px', '6rem')}, (width <= 768px) ${fit('0px', '20vh')}, ${fit('8rem', '8rem')}`;
-  }
-
   // The print's proportions and full size go to CSS, which sizes the frame from
   // them: the frame is right before any pixels arrive, whichever copy they are.
   function hang(img: HTMLImageElement, print: Print) {
@@ -180,6 +176,7 @@ const renderRows = rows.map((row, ri) => {
   // Fetch and decode off-screen, so stepping to it later is instant.
   function preload({ sizes, srcset, full }: Print) {
     const img = new Image();
+    img.fetchPriority = 'low';
     img.sizes = sizes;
     img.srcset = srcset;
     img.src = full;
@@ -223,7 +220,7 @@ const renderRows = rows.map((row, ri) => {
         full,
         fullWidth,
         ar,
-        srcset: `${thumb.srcset}, ${full} ${fullWidth}w`,
+        srcset: thumb.srcset,
         sizes: viewerSizes(ar, fullWidth),
       };
     });
@@ -251,14 +248,22 @@ const renderRows = rows.map((row, ri) => {
       img.classList.remove('is-active', 'is-under');
       img.setAttribute('aria-hidden', 'true');
       hang(img, print);
+      // A linked image may already be decoding from the server-rendered markup.
+      if (img.getAttribute('src') === print.full && img.srcset === print.srcset && (!img.complete || img.naturalWidth)) return;
       img.sizes = print.sizes;
       img.srcset = print.srcset;
       img.src = print.full;
     }
 
     function preloadNeighbours() {
+      if (savesData()) return;
       preload(prints[(currentNav + 1) % prints.length]);
       preload(prints[(currentNav - 1 + prints.length) % prints.length]);
+    }
+
+    function showLoadError() {
+      status.textContent = 'This photograph could not load. Try the next or previous image.';
+      status.classList.remove('sr-only');
     }
 
     // Sets the label and the address (the page's own history state is kept).
@@ -292,13 +297,14 @@ const renderRows = rows.map((row, ri) => {
       currentNav = (currentNav + dir + prints.length) % prints.length;
       const print = prints[currentNav];
       const token = ++loadToken;
+      status.classList.add('sr-only');
       status.textContent = `Loading photograph ${currentNav + 1} of ${prints.length}…`;
       const img = nextImg;
       load(img, print);
       try {
         await ready(img); // pixels ready to paint, so the fade never stutters
       } catch {
-        if (token === loadToken) status.textContent = 'This photograph could not load. Try the next or previous image.';
+        if (token === loadToken) showLoadError();
         return;
       }
       if (token !== loadToken) return;
@@ -320,7 +326,7 @@ const renderRows = rows.map((row, ri) => {
       currentNav = index;
       const print = prints[index];
       const token = ++loadToken;
-      opener = print.item;
+      opener = fromWall ? print.item : undefined;
       activeImg.classList.remove('is-active', 'is-under');
       nextImg.classList.remove('is-active', 'is-under');
       title.textContent = place.textContent = count.textContent = '';
@@ -351,17 +357,18 @@ const renderRows = rows.map((row, ri) => {
 
       let settled: Promise<unknown> = Promise.resolve();
       if (hasCopy && canMorph()) {
+        const openingImage = activeImg;
         print.item.style.viewTransitionName = 'print';
         const transition = document.startViewTransition({
           update() {
             print.item.style.viewTransitionName = '';
-            activeImg.style.viewTransitionName = 'print';
+            openingImage.style.viewTransitionName = 'print';
             show();
           },
           types: ['print'],
         });
         settled = transition.finished.catch(() => {}).then(() => {
-          activeImg.style.viewTransitionName = '';
+          openingImage.style.viewTransitionName = '';
         });
       } else {
         show();
@@ -375,7 +382,7 @@ const renderRows = rows.map((row, ri) => {
       try {
         await ready(target);
       } catch {
-        if (token === loadToken && !hasCopy) status.textContent = 'This photograph could not load. Try the next or previous image.';
+        if (token === loadToken && !hasCopy) showLoadError();
         return;
       }
       await settled;
@@ -459,7 +466,9 @@ const renderRows = rows.map((row, ri) => {
     }, { signal });
 
     overlay.addEventListener('close', () => {
+      if (overlay.open) return; // A queued close can arrive after a quick reopen.
       ++loadToken;
+      status.classList.add('sr-only');
       status.textContent = '';
       clearTimeout(idleTimer);
       overlay.classList.remove('is-idle');
@@ -493,10 +502,14 @@ const renderRows = rows.map((row, ri) => {
 
     // Focus is always inside the modal dialog, so it hears every key.
     overlay.addEventListener('keydown', (e) => {
-      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) {
-        e.preventDefault();
-        navigate(e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1);
-      }
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const steps: Record<string, number> = {
+        ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1,
+        Home: -currentNav, End: prints.length - 1 - currentNav,
+      };
+      if (!Object.hasOwn(steps, e.key)) return;
+      e.preventDefault();
+      if (steps[e.key]) navigate(steps[e.key]);
     }, { signal });
 
     let pointerStart: { id: number; x: number; y: number } | null = null;

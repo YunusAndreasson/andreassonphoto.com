@@ -7,30 +7,19 @@ import { getPoems, month } from '../utils/poems';
 
 // The pieces from the diaries, newest first, gathered under their year the way
 // /birds gathers species under their family.
-const pieces = await getPoems();
+const [pieces, headings] = await Promise.all([getPoems(), getCollection('poemYears')]);
+const titles = new Map(headings.map(({ data }) => [data.id, data.title]));
+const years = Array.from(Map.groupBy(pieces, (piece) => piece.date.slice(0, 4)), ([year, pieces]) => ({
+  year,
+  title: titles.get(year),
+  pieces,
+}));
 
-// Each year carries its title, a line from its own pieces, where it has one.
-const titles = new Map((await getCollection('poemYears')).map((entry) => [entry.data.id, entry.data.title]));
-
-const years: { year: string; title?: string; pieces: typeof pieces }[] = [];
-const byYear = new Map<string, (typeof years)[number]>();
-for (const piece of pieces) {
-  const year = piece.date.slice(0, 4);
-  let group = byYear.get(year);
-  if (!group) {
-    group = { year, title: titles.get(year), pieces: [] };
-    years.push(group);
-    byYear.set(year, group);
-  }
-  group.pieces.push(piece);
-}
-
-const first = pieces.at(-1)!.date.slice(0, 4);
-const last = pieces[0].date.slice(0, 4);
+const first = years.at(-1)!.year;
+const last = years[0].year;
 ---
 
 <BaseLayout
-  preloadProse
   title={pageTitle('Poems')}
   description={`Poems from ${PERSON_NAME}’s diaries, ${first} to ${last}.`}
   ogImage="/og/poems.jpg"
@@ -66,42 +55,4 @@ const last = pieces[0].date.slice(0, 4);
       </section>
     ))}
   </main>
-
-  <script>
-    import { onPageLoad, frameQueue } from '../scripts/lifecycle';
-
-    onPageLoad((signal) => {
-      // The poem nearest the reading line, two fifths down the window, is the
-      // one being read; the rest step back until the reader reaches them.
-      // Where CSS can tie the fade to the scroll itself, it does this alone.
-      const main = document.querySelector<HTMLElement>('main.poems');
-      if (!main || CSS.supports('animation-timeline: view()')) return;
-
-      const poems = Array.from(main.querySelectorAll<HTMLElement>('.poem'));
-      let current: HTMLElement | undefined;
-
-      const update = () => {
-        const line = window.innerHeight * 0.4;
-        let nearest: HTMLElement | undefined;
-        let distance = Infinity;
-        for (const poem of poems) {
-          const { top, bottom } = poem.getBoundingClientRect();
-          const d = top > line ? top - line : bottom < line ? line - bottom : 0;
-          if (d < distance) [nearest, distance] = [poem, d];
-          if (top > line) break; // in page order, so the rest are further away
-        }
-        if (nearest === current) return;
-        current?.classList.remove('is-current');
-        nearest?.classList.add('is-current');
-        current = nearest;
-      };
-
-      const queue = frameQueue(update, signal);
-
-      update();
-      main.dataset.focus = '';
-      window.addEventListener('scroll', queue, { passive: true, signal });
-      window.addEventListener('resize', queue, { passive: true, signal });
-    });
-  </script>
 </BaseLayout>

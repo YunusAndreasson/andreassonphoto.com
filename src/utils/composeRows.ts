@@ -12,17 +12,9 @@ export interface Item {
   ar: number;
 }
 
-export interface Cell {
-  img: GalleryImage;
-  ar: number;
-  // flex-grow within the row: proportional to aspect ratio so every image in
-  // the row resolves to the SAME height (height = rowWidth / Σar).
-  grow: number;
-}
-
 // Every row spans the full content width.
 export interface Row {
-  cells: Cell[];
+  cells: Item[];
 }
 
 // ── Layout tuning ──────────────────────────────────────────────────────────
@@ -60,13 +52,12 @@ export function composeRows(items: Item[]): Row[] {
   let segment: Item[] = [];
   let curated: Item[] = [];
 
-  const toRow = (run: Item[]): Row => ({ cells: run.map((it) => ({ img: it.img, ar: it.ar, grow: it.ar })) });
   const flushSegment = () => {
     if (segment.length) rows.push(...justify(segment));
     segment = [];
   };
   const flushCurated = () => {
-    if (curated.length) rows.push(toRow(curated));
+    if (curated.length) rows.push({ cells: curated });
     curated = [];
   };
 
@@ -85,7 +76,7 @@ export function composeRows(items: Item[]): Row[] {
     } else if (it.img.hero) {
       flushCurated();
       flushSegment();
-      rows.push(toRow([it]));
+      rows.push({ cells: [it] });
     } else {
       flushCurated();
       segment.push(it);
@@ -143,8 +134,7 @@ function justify(items: Item[]): Row[] {
   for (let r = 0; r < cuts.length - 1; r++) {
     const a = cuts[r];
     const b = cuts[r + 1];
-    const cells: Cell[] = items.slice(a, b).map((it) => ({ img: it.img, ar: it.ar, grow: it.ar }));
-    rows.push({ cells });
+    rows.push({ cells: items.slice(a, b) });
   }
   return rows;
 }

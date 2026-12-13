@@ -8,7 +8,7 @@
     "featured": true,
     "order": 1,
     "row": 1,
-    "edgeColor": "#afafaf"
+    "edgeColor": "#adadad"
   },
   {
     "id": "19_storm_over_mountains",
@@ -30,7 +30,7 @@
     "featured": false,
     "order": 3,
     "row": 2,
-    "edgeColor": "#4c4c4c"
+    "edgeColor": "#3f3f3f"
   },
   {
     "id": "09_birds_on_lamp",
@@ -158,11 +158,11 @@
     "file": "../../assets/gallery_bw/45_light_in_alley.jpg",
     "title": "Light in Alley",
     "tone": "dark",
-    "aspect": "landscape",
+    "aspect": "square",
     "featured": true,
     "order": 15,
     "row": 8,
-    "edgeColor": "#1d1d1d"
+    "edgeColor": "#262626"
   },
   {
     "id": "05_forest_path",
@@ -206,7 +206,7 @@
     "featured": true,
     "order": 19,
     "row": 10,
-    "edgeColor": "#272727"
+    "edgeColor": "#3c3c3c"
   },
   {
     "id": "53_black_sand",
@@ -272,29 +272,29 @@
     "featured": true,
     "order": 25,
     "row": 13,
-    "edgeColor": "#787878"
+    "edgeColor": "#717171"
   },
   {
     "id": "34_misty_bog",
     "file": "../../assets/gallery_bw/34_misty_bog.jpg",
     "title": "Misty Bog",
     "tone": "mid",
-    "aspect": "landscape",
+    "aspect": "portrait",
     "featured": true,
     "order": 26,
     "row": 13,
-    "edgeColor": "#7a7a7a"
+    "edgeColor": "#787878"
   },
   {
     "id": "44_sleeping_cat",
     "file": "../../assets/gallery_bw/44_sleeping_cat.jpg",
     "title": "Sleeping Cat",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "landscape",
     "featured": true,
     "order": 27,
     "row": 14,
-    "edgeColor": "#282828"
+    "edgeColor": "#303030"
   },
   {
     "id": "23_the_sleeper",
@@ -305,7 +305,7 @@
     "featured": false,
     "order": 28,
     "row": 14,
-    "edgeColor": "#0c0c0c"
+    "edgeColor": "#0b0b0b"
   },
   {
     "id": "57_bridge_at_dusk",
@@ -316,7 +316,7 @@
     "featured": true,
     "order": 29,
     "row": 15,
-    "edgeColor": "#585858"
+    "edgeColor": "#474747"
   },
   {
     "id": "49_the_sentinels",
@@ -338,7 +338,7 @@
     "featured": false,
     "order": 31,
     "row": 16,
-    "edgeColor": "#131313"
+    "edgeColor": "#151515"
   },
   {
     "id": "21_the_old_alley",
@@ -356,11 +356,11 @@
     "file": "../../assets/gallery_bw/55_twisted_beeches.jpg",
     "title": "Twisted Beeches",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "landscape",
     "featured": true,
     "order": 33,
     "row": 17,
-    "edgeColor": "#252525"
+    "edgeColor": "#222222"
   },
   {
     "id": "73_cherry_in_blossom",
@@ -393,7 +393,7 @@
     "featured": false,
     "order": 35.5,
     "row": 18,
-    "edgeColor": "#191919"
+    "edgeColor": "#1e1e1e"
   },
   {
     "id": "38_the_lone_pole",
@@ -411,11 +411,11 @@
     "file": "../../assets/gallery_bw/64_two_walkers.jpg",
     "title": "Two Walkers",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "portrait",
     "featured": true,
     "order": 37,
     "row": 19,
-    "edgeColor": "#2c2c2c"
+    "edgeColor": "#444444"
   },
   {
     "id": "08_night_restaurant",
@@ -433,11 +433,11 @@
     "file": "../../assets/gallery_bw/50_valley_light.jpg",
     "title": "Valley Light",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "landscape",
     "featured": false,
     "order": 38.5,
     "row": 19,
-    "edgeColor": "#393939"
+    "edgeColor": "#252525"
   },
   {
     "id": "69_passing_rain",
@@ -448,7 +448,7 @@
     "featured": true,
     "order": 39,
     "row": 20,
-    "edgeColor": "#3c3c3c"
+    "edgeColor": "#3a3a3a"
   },
   {
     "id": "43_misty_island",
@@ -481,18 +481,18 @@
     "featured": true,
     "order": 42,
     "row": 22,
-    "edgeColor": "#111111"
+    "edgeColor": "#0d0d0d"
   },
   {
     "id": "75_spruce_in_mist",
     "file": "../../assets/gallery_bw/75_spruce_in_mist.jpg",
     "title": "Spruce in Mist",
     "tone": "dark",
-    "aspect": "landscape",
+    "aspect": "portrait",
     "featured": false,
     "order": 43,
     "row": 22,
-    "edgeColor": "#1b1b1b"
+    "edgeColor": "#292929"
   },
   {
     "id": "77_tree_in_fog",
@@ -521,11 +521,11 @@
     "file": "../../assets/gallery_bw/72_broom_and_bucket.jpg",
     "title": "Broom and Bucket",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "portrait",
     "featured": true,
     "order": 45,
     "row": 23,
-    "edgeColor": "#333333"
+    "edgeColor": "#3b3b3b"
   },
   {
     "id": "56_hepatica",
@@ -558,7 +558,7 @@
     "featured": true,
     "order": 48,
     "row": 25,
-    "edgeColor": "#828282"
+    "edgeColor": "#919191"
   },
   {
     "id": "14_ethereal_bloom",
@@ -624,7 +624,7 @@
     "featured": true,
     "order": 54,
     "row": 28,
-    "edgeColor": "#262626"
+    "edgeColor": "#202020"
   },
   {
     "id": "65_whooper_swan",
@@ -657,7 +657,7 @@
     "featured": false,
     "order": 57,
     "row": 29,
-    "edgeColor": "#212121"
+    "edgeColor": "#1e1e1e"
   },
   {
     "id": "58_mist_at_dawn",
@@ -745,6 +745,6 @@
     "featured": false,
     "order": 65,
     "row": 34,
-    "edgeColor": "#0c0c0c"
+    "edgeColor": "#0e0e0e"
   }
 ]

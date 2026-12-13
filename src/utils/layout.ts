@@ -24,3 +24,26 @@ export function wallSizes(px: number): string {
   const large = `max(${px}px, ${vw(66)})`;
   return `(width <= ${PHONE_MAX}px) calc(100vw - ${PHONE_GUTTERS}px), min(${large}, ${vw(94)}, ${Math.round(px * WIDEST_SCALE)}px)`;
 }
+
+// Every width a print can be asked for: its place on the wall at 1x, 1.5x and
+// 2x, the same at 2x on the widest wall, and a whole column on a 2x or 3x phone,
+// where even a print hanging narrow on the wall fills the screen. Never past
+// the source. Neighbours within 15% merge upward: the browser takes the next
+// size up, so one encode serves both and the build stays small.
+export function widthsFor(px: number, intrinsic: number): number[] {
+  const wanted = [px, px * 1.5, px * 2, px * 2 * WIDEST_SCALE, 780, 1170]
+    .map((w) => Math.min(Math.round(w), intrinsic))
+    .sort((a, b) => b - a);
+  const kept: number[] = [];
+  for (const w of wanted) if (!kept.length || w < kept.at(-1)! * 0.85) kept.push(w);
+  // Include the original once for the viewer.
+  if (kept[0] !== intrinsic) kept.unshift(intrinsic);
+  return kept.reverse();
+}
+
+// The width a print takes in the viewer, for choosing its source: the same
+// sum as .detail-img in the stylesheet, with its margins and breakpoints.
+export function viewerSizes(ar: number, width: number) {
+  const fit = (x: string, y: string) => `min(100vw - ${x}, (100dvh - ${y}) * ${+ar.toFixed(3)}, ${width}px)`;
+  return `(height <= 500px) and (width > 768px) ${fit('8rem', '6rem')}, (height <= 500px) ${fit('0px', '6rem')}, (width <= 768px) ${fit('0px', '20dvh')}, ${fit('8rem', '8rem')}`;
+}

@@ -38,3 +38,9 @@ export function revealOnScroll(elements: Iterable<HTMLElement>, signal: AbortSig
   }
   signal.addEventListener('abort', () => observer.disconnect(), { once: true });
 }
+
+// The Network Information API is optional. Respect the preference where exposed.
+export function savesData() {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+  return connection?.saveData === true;
+}

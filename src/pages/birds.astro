@@ -12,24 +12,14 @@ const species = (await getCollection('birds'))
   .sort((a, b) => a.order - b.order);
 
 const total = species.length;
-let rarities = 0;
 
-// Families in order of first appearance; species keep their list order within.
-const groups: { name: string; birds: typeof species; rare: number }[] = [];
-const byFamily = new Map<string, (typeof groups)[number]>();
-for (const bird of species) {
-  let group = byFamily.get(bird.group);
-  if (!group) {
-    group = { name: bird.group, birds: [], rare: 0 };
-    groups.push(group);
-    byFamily.set(bird.group, group);
-  }
-  group.birds.push(bird);
-  if (!bird.regular) {
-    group.rare += 1;
-    rarities += 1;
-  }
-}
+// Map preserves the first appearance of each family and the order within it.
+const groups = Array.from(Map.groupBy(species, (bird) => bird.group), ([name, birds]) => ({
+  name,
+  birds,
+  rare: birds.filter((bird) => !bird.regular).length,
+}));
+const rarities = groups.reduce((sum, group) => sum + group.rare, 0);
 
 // Anchors for linking straight to a family or a bird: "Herons, Storks &
 // Ibises" → herons-storks-ibises; a bird keeps its id, the Latin name.
@@ -49,7 +39,7 @@ const collectionSchema = collectionPageSchema(
 );
 ---
 
-<BaseLayout preloadProse
+<BaseLayout
   title={pageTitle('Birds')}
   description={`Every bird species ${PERSON_NAME} has seen in Sweden: ${total} so far, ${rarities} of them rarities.`}
   ogImage="/og/birds.jpg"
