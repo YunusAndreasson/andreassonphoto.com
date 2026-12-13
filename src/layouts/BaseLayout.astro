@@ -2,7 +2,7 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-import { GITHUB_URL, NAV, PERSON_ID, PERSON_NAME, SAME_AS, SITE_NAME, SITE_ORIGIN } from '../utils/site';
+import { EMAIL, GITHUB_URL, NAV, PERSON_ID, PERSON_NAME, SAME_AS, SITE_NAME, SITE_ORIGIN } from '../utils/site';
 
 interface Props {
   title?: string;
@@ -30,7 +30,8 @@ const ogImageUrl = new URL(ogImage, SITE_ORIGIN).href;
 // Current page, so the nav can show "you are here" (Nielsen #1 / aria-current):
 // `page` on the section itself, `true` on a page inside it (a poem's own page).
 // Folder form, as the nav links are, whether or not the request had the slash.
-const navPath = Astro.url.pathname.replace(/\/*$/, '/');
+// A direct photo link opens the viewer over the home page.
+const navPath = Astro.params.print ? '/' : Astro.url.pathname.replace(/\/*$/, '/');
 
 // The maker's identity node — canonical across every site Yunus builds; this
 // personal site is the hub, so the Person stands alone (no Organization node).
@@ -60,14 +61,15 @@ const personSchema = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" transition:persist="viewport" />
     <meta name="description" content={description} />
     <meta name="author" content={PERSON_NAME} />
     {/* The top of the wall (--wall-glow), so the browser's bar runs into the
-        page without a seam. */}
-    <meta name="theme-color" content="#57554f" />
+        page without a seam. Keep the tint in the head throughout a router
+        swap so Safari never has to fall back to a sampled colour. */}
+    <meta name="theme-color" content="#57554f" transition:persist="theme-color" />
     {/* Paints the first frame dark, before the stylesheet arrives. */}
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark" transition:persist="color-scheme" />
     {/* The manifest (display: standalone) is the standard home-screen opt-in,
         replacing the deprecated apple-mobile-web-app-capable. */}
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -118,13 +120,19 @@ const personSchema = {
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      {/* The four ways around are fetched as soon as the header is on screen,
+      {/* Visible links are fetched as soon as the header is on screen,
           not on hover (ClientRouter's default): a touch screen never hovers,
           and each page is ~11 KB. Astro skips this on a data saver. */}
-      <a href="/" class="site-name" data-astro-prefetch="viewport" aria-current={navPath === '/' ? 'page' : undefined}>{SITE_NAME}</a>
-      <nav class="site-nav" aria-label="Main">
+      <a href="/" class="site-name" data-astro-prefetch="viewport">{SITE_NAME}</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M1 6h22 M1 12h22 M1 18h22" />
+          <path d="M4 4l16 16 M4 20L20 4" />
+        </svg>
+      </button>
+      <nav id="main-nav" class="site-nav" aria-label="Main">
         {NAV.map(({ href, label }) => (
-          <a href={href} data-astro-prefetch="viewport" aria-current={navPath === href ? 'page' : navPath.startsWith(href) ? 'true' : undefined}>{label}</a>
+          <a href={href} data-astro-prefetch="viewport" aria-current={navPath === href ? 'page' : href !== '/' && navPath.startsWith(href) ? 'true' : undefined}>{label}</a>
         ))}
       </nav>
     </header>
@@ -134,7 +142,7 @@ const personSchema = {
     <footer class="site-footer">
       <a href="/" class="footer-byline">{PERSON_NAME}</a>
       <nav class="footer-social" aria-label="Contact">
-        <a href="mailto:yunus@edenmind.com">Email</a>
+        <a href={`mailto:${EMAIL}`}>Email</a>
         <a href={GITHUB_URL} rel="me noopener noreferrer">GitHub</a>
       </nav>
       <p class="footer-note">Visits are counted anonymously by Cloudflare Web Analytics, without cookies.</p>
@@ -147,6 +155,26 @@ const personSchema = {
       onPageLoad((signal) => {
         const header = document.querySelector<HTMLElement>('.site-header');
         if (!header) return;
+
+        const toggle = header.querySelector<HTMLButtonElement>('.nav-toggle')!;
+        const nav = header.querySelector<HTMLElement>('.site-nav')!;
+        const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+        const setOpen = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+        matchMedia('screen and (width <= 768px)').addEventListener('change', () => setOpen(false), { signal });
+        toggle.addEventListener('click', () => setOpen(!isOpen()), { signal });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            toggle.focus();
+          }
+        }, { signal });
+        const dismiss = (event: Event) => {
+          if (isOpen() && !toggle.contains(event.target as Node) &&
+              (event.type === 'click' || !nav.contains(event.target as Node))) setOpen(false);
+        };
+        document.addEventListener('click', dismiss, { signal });
+        document.addEventListener('focusin', dismiss, { signal });
+        document.addEventListener('pointerdown', dismiss, { signal });
 
         // Keep page starts and anchor offsets clear of the real header even
         // when larger text makes its name or navigation wrap. The CSS tokens
@@ -182,7 +210,7 @@ const personSchema = {
           const delta = y - lastY;
           lastY = y;
           header.classList.toggle('is-scrolled', y > 16);
-          if (y <= headerHeight) {
+          if (isOpen() || y <= headerHeight) {
             header.classList.remove('is-hidden');
             travel = direction = 0;
             return;

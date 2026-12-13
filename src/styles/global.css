@@ -94,13 +94,6 @@
   }
 }
 
-/* On phones the nav gets its own line, preserving readable serif labels. */
-@media (width <= 600px) {
-  :root {
-    --header-h: 6.25rem;
-  }
-}
-
 /* High contrast: the default palette already clears AA (secondary text
    ≥4.8:1). For users whose OS asks for more, deepen the wall and lift every
    tone — prose ~11:1, secondary ~8:1, AAA throughout. This must stay unlayered
@@ -314,7 +307,6 @@
   .footer-social a,
   .section-label,
   .bird-tally-caption,
-  .gallery-label,
   .poem-date,
   .poem-turn-label {
     font-family: var(--font);
@@ -345,6 +337,7 @@
   /* Display — figures and the one way home, set large and Light: the year
      in the margin, the tally, the 404's way back. Cormorant's hairlines are
      drawn for this size and up. */
+  .contact-email,
   .not-found-back a,
   .bird-tally-figure,
   .poems-year-label {
@@ -418,6 +411,7 @@
   .site-name:hover,
   .footer-byline:hover,
   .footer-social a:hover,
+  .contact-email:hover,
   .not-found-back a:hover,
   .poem-title a:hover,
   .poem-turn:hover .poem-turn-title,
@@ -434,6 +428,7 @@
   .site-nav a[aria-current],
   .site-nav a:hover,
   .site-nav a:focus-visible,
+  .contact-email,
   .not-found-back a,
   .bird-elsewhere,
   .poem-back a {
@@ -612,7 +607,7 @@
     }
   }
 
-  /* Holds a print and its label. The row shares its width out by flex-grow. */
+  /* The row shares its width out by flex-grow. */
   .gallery-cell {
     /* Constrain the frame's width as well as its height. Capping only the
        height leaves coloured side bands around a contained portrait. */
@@ -683,35 +678,6 @@
     .gallery-item:enabled:hover {
       transform: translateY(-3px);
       box-shadow: var(--print-shadow-hover);
-    }
-  }
-
-  /* On wide screens the title fits in the gutter on hover or focus. */
-  .gallery-label {
-    position: absolute;
-    inset-block-start: 100%;
-    /* Follow the print when the height limit makes it narrower than its cell. */
-    inset-inline-start: calc((100% - var(--wall-print-width)) / 2);
-    margin-block-start: min(0.6rem, var(--gap) * 0.25);
-    color: var(--ink);
-    max-width: var(--wall-print-width);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-
-  @media (width > 768px) {
-    .gallery-item:focus-visible + .gallery-label {
-      opacity: 1;
-    }
-
-    @media (hover: hover) {
-      .gallery-item:enabled:hover + .gallery-label {
-        opacity: 1;
-      }
     }
   }
 
@@ -1143,6 +1109,45 @@
     font-size: var(--fs--1);
     color: var(--prose-ink);
     margin-block-end: 1.6rem;
+  }
+
+  .contact {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block-end: var(--gap);
+
+    & .invocation {
+      max-width: 33ch;
+      margin-block-end: 1.5rem;
+      line-height: 1.55;
+    }
+
+    & img {
+      width: 100%;
+      max-width: 28rem;
+      height: auto;
+      justify-self: end;
+      box-shadow: var(--print-shadow);
+    }
+
+    @media (width <= 768px) {
+      grid-template-columns: 1fr;
+      align-content: center;
+
+      & img {
+        justify-self: start;
+      }
+    }
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   /* ── /poems ──
@@ -1965,16 +1970,6 @@
       flex-basis: auto;
     }
 
-    /* Touch screens have no hover. Keep the label with its photograph. */
-    .gallery-label {
-      position: static;
-      display: block;
-      margin: 0.75rem auto;
-      white-space: normal;
-      text-wrap: balance;
-      opacity: 1;
-    }
-
     /* On a phone the print takes the whole width. The arrows leave it alone:
        they drop to the foot of the screen, under a thumb, with the caption
        between them, and the print rides a little high to make the room. The
@@ -2029,36 +2024,71 @@
     }
   }
 
-  @media (width <= 600px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  @media screen and (width <= 768px) and (scripting: enabled) {
+    .nav-toggle[aria-expanded="false"] + .site-nav {
+      display: none;
+    }
+
     .site-header {
-      flex-direction: column;
-      align-items: stretch;
-      row-gap: 0;
+      flex-wrap: nowrap;
+      column-gap: 0.5rem;
     }
 
-    .site-name {
-      align-self: flex-start;
+    .nav-toggle {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      min-height: 44px;
+      margin-inline-end: -10px;
+      border: none;
+      background: none;
+      color: var(--prose-ink);
+      cursor: pointer;
+
+      &[aria-expanded="false"] path:last-child,
+      &[aria-expanded="true"] path:first-child {
+        display: none;
+      }
     }
 
-    .site-nav {
-      gap: min(0.5rem, 2vw);
+    .site-header:has(.nav-toggle[aria-expanded="true"]) {
+      background: var(--wall-light);
+
+      &::before {
+        opacity: 0;
+      }
+    }
+
+    .nav-toggle[aria-expanded="true"] + .site-nav {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      max-height: calc(100dvh - var(--page-top) - env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--wall-light);
+      background-position: 0 calc(-1 * var(--header-h) - env(safe-area-inset-top));
+      background-size: 100% 100svh;
+      box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.45);
+      padding-block: 0 0.75rem;
+      padding-inline: inherit;
+      display: grid;
+      gap: 0;
 
       & a {
-        /* Share the full row as touch targets; keep the outside labels on
-           the wall edges and the middle label centred, even with larger text. */
-        flex: 1;
-        justify-content: center;
-        padding-block: 0.5rem;
-        padding-inline: 0;
-        margin-inline: 0;
+        margin: 0;
+        padding: 0;
+        min-height: 3.25rem;
+        font-size: var(--fs--1);
+        text-shadow: none;
+      }
 
-        &:first-child {
-          justify-content: flex-start;
-        }
-
-        &:last-child {
-          justify-content: flex-end;
-        }
+      & a + a {
+        border-top: 1px solid color-mix(in oklab, currentColor 12%, transparent);
       }
     }
   }
@@ -2126,10 +2156,4 @@
     }
   }
 
-  /* Keep the navigation on one line on the smallest phones. */
-  @media (width <= 340px) {
-    .site-nav a {
-      letter-spacing: 0.06em;
-    }
-  }
 }

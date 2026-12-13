@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import sail from '../assets/gallery_bw/68_lone_sail.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AVIF_QUALITY } from '../utils/gallery';
+import { EMAIL, PERSON_NAME, pageTitle } from '../utils/site';
+---
+
+<BaseLayout
+  title={pageTitle('Contact')}
+  description={`Write to ${PERSON_NAME} about a photograph, a poem or a project.`}
+  ogImage="/og/prints/lone-sail.jpg"
+  ogImageAlt={`Lone Sail, a black-and-white photograph by ${PERSON_NAME}`}
+>
+  <main id="main-content" class="page-content contact" tabindex="-1">
+    <div>
+      <h1 class="section-label">Contact</h1>
+      <p class="invocation">If a photograph or a poem stayed with you, I’d love to hear which one.</p>
+      <a class="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </div>
+    <Image src={sail} alt="Lone Sail" widths={[448, 896]} sizes="min(100vw, 448px)"
+      format="avif" quality={AVIF_QUALITY} loading="eager" />
+  </main>
+</BaseLayout>
