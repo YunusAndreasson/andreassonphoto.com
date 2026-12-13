@@ -44,13 +44,24 @@
     "edgeColor": "#0a0a0a"
   },
   {
+    "id": "83_out_of_reach",
+    "file": "../../assets/gallery_bw/83_out_of_reach.jpg",
+    "title": "Out of Reach",
+    "tone": "dark",
+    "aspect": "portrait",
+    "featured": true,
+    "order": 5,
+    "row": 2,
+    "edgeColor": "#4b4b4b"
+  },
+  {
     "id": "24_winter_reflections",
     "file": "../../assets/gallery_bw/24_winter_reflections.jpg",
     "title": "Winter Reflections",
     "tone": "light",
     "aspect": "landscape",
     "featured": true,
-    "order": 5,
+    "order": 6,
     "row": 3,
     "edgeColor": "#f3f3f3"
   },
@@ -61,7 +72,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": false,
-    "order": 6,
+    "order": 7,
     "row": 3,
     "edgeColor": "#4d4d4d"
   },
@@ -72,7 +83,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 7,
+    "order": 8,
     "row": 4,
     "edgeColor": "#202020"
   },
@@ -83,7 +94,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 8,
+    "order": 9,
     "row": 4,
     "edgeColor": "#0d0d0d"
   },
@@ -94,7 +105,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 9,
+    "order": 10,
     "row": 5,
     "edgeColor": "#373737"
   },
@@ -105,7 +116,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 10,
+    "order": 11,
     "row": 6,
     "edgeColor": "#030303"
   },
@@ -116,7 +127,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 11,
+    "order": 12,
     "row": 6,
     "edgeColor": "#414141"
   },
@@ -127,7 +138,7 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": true,
-    "order": 12,
+    "order": 13,
     "row": 7,
     "edgeColor": "#f7f7f7"
   },
@@ -138,7 +149,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 13,
+    "order": 14,
     "row": 7,
     "edgeColor": "#050505"
   },
@@ -149,7 +160,7 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 14,
+    "order": 15,
     "row": 7,
     "edgeColor": "#fefefe"
   },
@@ -160,7 +171,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 15,
+    "order": 16,
     "row": 8,
     "edgeColor": "#262626"
   },
@@ -171,9 +182,20 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 16,
+    "order": 17,
     "row": 8,
     "edgeColor": "#080808"
+  },
+  {
+    "id": "85_two_lights_one_pole",
+    "file": "../../assets/gallery_bw/85_two_lights_one_pole.jpg",
+    "title": "Two Lights, One Pole",
+    "tone": "dark",
+    "aspect": "portrait",
+    "featured": true,
+    "order": 18,
+    "row": 8,
+    "edgeColor": "#292929"
   },
   {
     "id": "54_barn_in_snow",
@@ -182,7 +204,7 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 17,
+    "order": 19,
     "row": 9,
     "edgeColor": "#ffffff"
   },
@@ -193,7 +215,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 18,
+    "order": 20,
     "row": 9,
     "edgeColor": "#272727"
   },
@@ -204,7 +226,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 19,
+    "order": 21,
     "row": 10,
     "edgeColor": "#3c3c3c"
   },
@@ -215,7 +237,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 20,
+    "order": 22,
     "row": 11,
     "edgeColor": "#252525"
   },
@@ -226,7 +248,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 21,
+    "order": 23,
     "row": 11,
     "edgeColor": "#2e2e2e"
   },
@@ -237,7 +259,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 22,
+    "order": 24,
     "row": 11,
     "edgeColor": "#373737"
   },
@@ -248,7 +270,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 23,
+    "order": 25,
     "row": 12,
     "edgeColor": "#141414"
   },
@@ -259,7 +281,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 24,
+    "order": 26,
     "row": 12,
     "edgeColor": "#3d3d3d"
   },
@@ -270,7 +292,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 25,
+    "order": 27,
     "row": 13,
     "edgeColor": "#717171"
   },
@@ -281,7 +303,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 26,
+    "order": 28,
     "row": 13,
     "edgeColor": "#787878"
   },
@@ -292,7 +314,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 27,
+    "order": 29,
     "row": 14,
     "edgeColor": "#303030"
   },
@@ -303,7 +325,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 28,
+    "order": 30,
     "row": 14,
     "edgeColor": "#0b0b0b"
   },
@@ -314,7 +336,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 29,
+    "order": 31,
     "row": 15,
     "edgeColor": "#474747"
   },
@@ -325,7 +347,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 30,
+    "order": 32,
     "row": 16,
     "edgeColor": "#171717"
   },
@@ -336,7 +358,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 31,
+    "order": 33,
     "row": 16,
     "edgeColor": "#151515"
   },
@@ -347,7 +369,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 32,
+    "order": 34,
     "row": 16,
     "edgeColor": "#121212"
   },
@@ -358,7 +380,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 33,
+    "order": 35,
     "row": 17,
     "edgeColor": "#222222"
   },
@@ -369,7 +391,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 34,
+    "order": 36,
     "row": 17,
     "edgeColor": "#232323"
   },
@@ -380,7 +402,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 35,
+    "order": 37,
     "row": 18,
     "edgeColor": "#515151"
   },
@@ -391,7 +413,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 35.5,
+    "order": 38,
     "row": 18,
     "edgeColor": "#1e1e1e"
   },
@@ -402,7 +424,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 36,
+    "order": 39,
     "row": 18,
     "edgeColor": "#373737"
   },
@@ -413,7 +435,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 37,
+    "order": 40,
     "row": 19,
     "edgeColor": "#444444"
   },
@@ -424,7 +446,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 38,
+    "order": 41,
     "row": 19,
     "edgeColor": "#040404"
   },
@@ -435,7 +457,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 38.5,
+    "order": 42,
     "row": 19,
     "edgeColor": "#252525"
   },
@@ -446,9 +468,20 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 39,
+    "order": 43,
     "row": 20,
     "edgeColor": "#3a3a3a"
+  },
+  {
+    "id": "79_dressed_for_the_weather",
+    "file": "../../assets/gallery_bw/79_dressed_for_the_weather.jpg",
+    "title": "Dressed for the Weather",
+    "tone": "mid",
+    "aspect": "portrait",
+    "featured": true,
+    "order": 44,
+    "row": 21,
+    "edgeColor": "#3d3d3d"
   },
   {
     "id": "43_misty_island",
@@ -457,7 +490,7 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 40,
+    "order": 45,
     "row": 21,
     "edgeColor": "#d4d4d4"
   },
@@ -468,7 +501,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 41,
+    "order": 46,
     "row": 21,
     "edgeColor": "#383838"
   },
@@ -479,7 +512,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 42,
+    "order": 47,
     "row": 22,
     "edgeColor": "#0d0d0d"
   },
@@ -490,9 +523,20 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 43,
+    "order": 48,
     "row": 22,
     "edgeColor": "#292929"
+  },
+  {
+    "id": "78_the_bench_cat",
+    "file": "../../assets/gallery_bw/78_the_bench_cat.jpg",
+    "title": "The Bench Cat",
+    "tone": "mid",
+    "aspect": "landscape",
+    "featured": true,
+    "order": 49,
+    "row": 23,
+    "edgeColor": "#353535"
   },
   {
     "id": "77_tree_in_fog",
@@ -501,8 +545,8 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 43.5,
-    "row": 23,
+    "order": 50,
+    "row": 24,
     "edgeColor": "#a0a0a0"
   },
   {
@@ -512,8 +556,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 44,
-    "row": 23,
+    "order": 51,
+    "row": 24,
     "edgeColor": "#090909"
   },
   {
@@ -523,9 +567,31 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 45,
-    "row": 23,
+    "order": 52,
+    "row": 24,
     "edgeColor": "#3b3b3b"
+  },
+  {
+    "id": "87_you",
+    "file": "../../assets/gallery_bw/87_you.jpg",
+    "title": "You",
+    "tone": "mid",
+    "aspect": "portrait",
+    "featured": true,
+    "order": 53,
+    "row": 25,
+    "edgeColor": "#5e5e5e"
+  },
+  {
+    "id": "86_the_invitation",
+    "file": "../../assets/gallery_bw/86_the_invitation.jpg",
+    "title": "The Invitation",
+    "tone": "dark",
+    "aspect": "landscape",
+    "featured": true,
+    "order": 54,
+    "row": 25,
+    "edgeColor": "#1c1c1c"
   },
   {
     "id": "56_hepatica",
@@ -534,8 +600,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 46,
-    "row": 24,
+    "order": 55,
+    "row": 26,
     "edgeColor": "#070707"
   },
   {
@@ -545,8 +611,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 47,
-    "row": 24,
+    "order": 56,
+    "row": 26,
     "edgeColor": "#0a0a0a"
   },
   {
@@ -556,8 +622,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 48,
-    "row": 25,
+    "order": 57,
+    "row": 27,
     "edgeColor": "#919191"
   },
   {
@@ -567,8 +633,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 49,
-    "row": 26,
+    "order": 58,
+    "row": 28,
     "edgeColor": "#0c0c0c"
   },
   {
@@ -578,8 +644,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 50,
-    "row": 26,
+    "order": 59,
+    "row": 28,
     "edgeColor": "#090909"
   },
   {
@@ -589,8 +655,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 51,
-    "row": 27,
+    "order": 60,
+    "row": 29,
     "edgeColor": "#191919"
   },
   {
@@ -600,9 +666,20 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 52,
-    "row": 27,
+    "order": 61,
+    "row": 29,
     "edgeColor": "#e3e3e3"
+  },
+  {
+    "id": "82_the_procession",
+    "file": "../../assets/gallery_bw/82_the_procession.jpg",
+    "title": "The Procession",
+    "tone": "mid",
+    "aspect": "landscape",
+    "featured": true,
+    "order": 62,
+    "row": 30,
+    "edgeColor": "#646464"
   },
   {
     "id": "07_three_posts",
@@ -611,8 +688,8 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 53,
-    "row": 28,
+    "order": 63,
+    "row": 31,
     "edgeColor": "#fafafa"
   },
   {
@@ -622,9 +699,31 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 54,
-    "row": 28,
+    "order": 64,
+    "row": 31,
     "edgeColor": "#202020"
+  },
+  {
+    "id": "84_standing_room_only",
+    "file": "../../assets/gallery_bw/84_standing_room_only.jpg",
+    "title": "Standing Room Only",
+    "tone": "dark",
+    "aspect": "landscape",
+    "featured": true,
+    "order": 65,
+    "row": 32,
+    "edgeColor": "#2e2e2e"
+  },
+  {
+    "id": "80_the_look_back",
+    "file": "../../assets/gallery_bw/80_the_look_back.jpg",
+    "title": "The Look Back",
+    "tone": "mid",
+    "aspect": "portrait",
+    "featured": true,
+    "order": 66,
+    "row": 32,
+    "edgeColor": "#535353"
   },
   {
     "id": "65_whooper_swan",
@@ -633,8 +732,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 55,
-    "row": 29,
+    "order": 67,
+    "row": 33,
     "edgeColor": "#040404"
   },
   {
@@ -644,8 +743,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 56,
-    "row": 29,
+    "order": 68,
+    "row": 33,
     "edgeColor": "#000000"
   },
   {
@@ -655,8 +754,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 57,
-    "row": 29,
+    "order": 69,
+    "row": 33,
     "edgeColor": "#1e1e1e"
   },
   {
@@ -666,8 +765,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 58,
-    "row": 30,
+    "order": 70,
+    "row": 34,
     "edgeColor": "#0f0f0f"
   },
   {
@@ -677,8 +776,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": false,
-    "order": 59,
-    "row": 31,
+    "order": 71,
+    "row": 35,
     "edgeColor": "#101010"
   },
   {
@@ -688,8 +787,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 60,
-    "row": 31,
+    "order": 72,
+    "row": 35,
     "edgeColor": "#2f2f2f"
   },
   {
@@ -699,8 +798,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 61,
-    "row": 32,
+    "order": 73,
+    "row": 36,
     "edgeColor": "#0b0b0b"
   },
   {
@@ -710,9 +809,20 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 62,
-    "row": 32,
+    "order": 74,
+    "row": 36,
     "edgeColor": "#060606"
+  },
+  {
+    "id": "81_best_day_ever",
+    "file": "../../assets/gallery_bw/81_best_day_ever.jpg",
+    "title": "Best Day Ever",
+    "tone": "dark",
+    "aspect": "landscape",
+    "featured": true,
+    "order": 75,
+    "row": 36,
+    "edgeColor": "#242424"
   },
   {
     "id": "01_pilgrims_at_night",
@@ -721,8 +831,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 63,
-    "row": 33,
+    "order": 76,
+    "row": 37,
     "edgeColor": "#171717"
   },
   {
@@ -732,8 +842,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 64,
-    "row": 33,
+    "order": 77,
+    "row": 37,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -743,8 +853,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 65,
-    "row": 34,
+    "order": 78,
+    "row": 38,
     "edgeColor": "#0e0e0e"
   }
 ]
