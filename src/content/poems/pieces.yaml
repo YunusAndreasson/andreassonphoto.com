@@ -8,9 +8,7 @@
 
     restrain
     refrain
-    remain
-
-    human
+    remain human
 
 - id: asphalt
   title: Asphalt
@@ -48,6 +46,7 @@
   text: |-
     It feels empty
     to have nothing to send home.
+
     Nothing but birds
     and supplications.
 
@@ -62,7 +61,8 @@
     I can feel it in how I speak
     and in what I make.
 
-    Mostly now, I review.
+    Mostly now,
+    I review.
     And wait.
 
 - id: bread
@@ -108,32 +108,21 @@
     Nothing, perhaps.
 
     Is there something good in doing nothing?
-    Being still, and resting.
-    Like sleep.
 
 - id: the-sound-of-nothing
   title: The Sound of Nothing
   date: 2024-11
   text: |-
-    There is something sombre in it.
     The sound of something,
     and yet of nothing real.
+
+    There is something sombre in it.
     It speaks of movement, of distance,
     as much as of an engine turning.
 
     I have heard this sound many times.
     I know what it is,
     but not exactly.
-
-- id: poets
-  title: Poets
-  date: 2024-11
-  text: |-
-    We recognise ourselves in poets,
-    in their observations and their questions,
-    but we find no answers there.
-
-    They know as little, and as much, as we do.
 
 - id: rhythm
   title: Rhythm
@@ -143,9 +132,9 @@
     with human poetry.
 
     Yet reciting al-Burūj and aṭ-Ṭāriq tonight,
-    I felt its rhythm more deeply,
-    a dimension in its patterns
-    I had never given its due.
+    I felt the patterns in its rhythm
+    more deeply.
+    I had never given them their due.
 
 - id: a-dark-room
   title: A Dark Room
@@ -162,8 +151,7 @@
     that I can face and strike,
     only something moving in the shadows,
     creeping,
-    slipping in under my guard
-    unnoticed.
+    slipping in under my guard.
 
 - id: the-taxi
   title: The Taxi
@@ -176,9 +164,8 @@
     I was so afraid the taxi would not come,
     that I would not get to go home.
     I waited, and I was afraid,
-    more afraid than anyone,
-    of something that was not really dangerous.
-    But I missed her,
+    more afraid than anyone.
+    I missed her,
     and it was so good to come home.
 
     Now I am so much older,
@@ -211,7 +198,7 @@
     I lose my grip.
 
     Trial strengthens and sharpens.
-    Can one even be strong,
+    Can I even be strong,
     and on the right path,
     without it?
 
@@ -242,8 +229,9 @@
     When I write, I grow calm.
 
     What is brewing inside
-    comes out:
-    things I push down,
+    comes out.
+
+    Things I push down,
     things that would otherwise grow
     into a monster
     whose name I do not know.
@@ -280,7 +268,7 @@
   text: |-
     It feels good to water the flowers.
     Something alive, not digital,
-    that asks for constant, measured care,
+    that asks for regular, measured care,
     attention without spoiling.
 
 - id: not-a-silver-calla
@@ -303,14 +291,6 @@
     what else has Allāh created
     that we cannot see?
 
-- id: smallness
-  title: Smallness
-  date: 2019-12
-  text: |-
-    Greatness before people
-    comes from knowing
-    one’s smallness before Allāh.
-
 - id: the-plastic-bag
   title: The Plastic Bag
   date: 2019-12
@@ -319,15 +299,6 @@
     filled with water,
     with small holes I cannot find,
     and the water keeps running out.
-
-    Irrational.
-
-- id: in-the-dark
-  title: In the Dark
-  date: 2019-11
-  text: |-
-    If you sin in the dark,
-    it will show in the light.
 
 - id: the-maze
   title: The Maze
@@ -348,6 +319,7 @@
 
     No need to panic
     if a few end up out of place.
+
     Stay on course.
 
 - id: the-blinds
@@ -368,8 +340,7 @@
   text: |-
     I have tried to reach an ideal state.
     Perhaps I should accept
-    that I swing between states,
-    and that this is life.
+    that I swing between states.
 
     Becoming sad is stronger than being sad.
 
@@ -385,8 +356,8 @@
     fall into a dark hole.
     You do not know what it will show.
 
-    Then comes the harder part:
-    not looking away.
+    The harder part
+    is not looking away.
 
 - id: before-the-pupils-narrow
   title: Before the Pupils Narrow
@@ -397,7 +368,8 @@
     it strikes so hard you feel it
     before the pupils have narrowed.
 
-    Coming out of a dark time into joy,
+    Coming out of a dark time
+    into joy,
     you feel it far more strongly
     than if you had always lived in joy.
 
@@ -406,7 +378,7 @@
   date: 2018-12
   text: |-
     Thoughts, and thoughts,
-    and still more thoughts,
+    and still more thoughts
     that have tied themselves in a knot.
 
     It is not a matter of intelligence.
@@ -434,8 +406,6 @@
     and thoughts come down on me
     like bricks.
 
-    I want to flee from all of it.
-
     Allāh, save me from myself.
 
 - id: the-same-fog
@@ -446,7 +416,7 @@
     when I stop reasoning from facts
     and go straight to feeling.
 
-    I have only known it as dark.
+    I had only known it as dark.
     But it is not always dark.
     The daydreams I enjoy
     are the same fog,
@@ -471,8 +441,8 @@
     You make the one.
     Together.
 
-    Like a woodcarver
-    who walks through the forest
+    Like two woodcarvers
+    who walk through the forest
     looking for good timber:
     it is still only timber
     until many shared hours
@@ -495,13 +465,12 @@
     Lately it has struck me
     that I no longer see myself as a convert.
 
-    Islām is simply what is normal now,
-    not something new.
+    Islām is simply what is normal now.
 
 - id: good-people
   title: Good People
   date: 2018-09
-  text: It is not the evil who are dangerous. It is the evil deeds of the good.
+  text: It is not only the evil who are dangerous. It is also the evil deeds of the good.
   form: prose
 
 - id: the-world-bends
@@ -513,24 +482,6 @@
     and I play with new shapes
     for houses, streets,
     road signs and hedges.
-
-- id: to-vote
-  title: To Vote
-  date: 2018-08
-  text: |-
-    I find it hard to do anything I do not wholly believe in. The belief need not be religious, but it must be free of doubt. No political party today meets that standard, and so I do not vote.
-
-    It is the same with work. I would like a job I could believe in more fully.
-  form: prose
-
-- id: for-the-people-of-today
-  title: For the People of Today
-  date: 2018-08
-  text: |-
-    Democracy may be good at solving problems that are short-term and local. People look after their own interests, and vote for the party that offers them the best answer for now.
-
-    Democracy is for the people of today, not for the children of tomorrow.
-  form: prose
 
 - id: without-the-phone
   title: Without the Phone
@@ -553,8 +504,8 @@
     and never reach an end.
 
     But when I write
-    I have to put a full stop,
-    and I can leave the thoughts behind.
+    I have to put a full stop.
+    And I can leave the thoughts behind.
 
 - id: the-news
   title: The News
@@ -575,7 +526,7 @@
     A drop falls deep into a well,
     so deep, perhaps,
     it could never come up again
-    had there not been someone
+    without someone
     to draw it up.
     To the surface of the earth.
     To reality.
@@ -601,23 +552,13 @@
     Turning downward,
     and inward.
 
-- id: walking-alone
-  title: Walking Alone
-  date: 2018-04
-  text: |-
-    It was wonderful to walk alone.
-    Joy came back,
-    frustration fell away.
-    I had time to sort through my thoughts.
-
-    I only wanted to be alone.
-
 - id: tent-poles
   title: Tent Poles
   date: 2018-04
   text: |-
     What a relief, when someone goes ahead
     and raises the tent poles.
+
     Then I have all the strength in the world
     to build what goes inside.
 
@@ -645,9 +586,9 @@
     since it sees what is to come in the next life
     and is troubled.
 
-    Perhaps the question is
-    which way the heart is turned:
-    towards this life, or the next.
+    Perhaps the question is this.
+    Which way is the heart turned —
+    towards this life, or the next?
 
     Troubled and downcast,
     it may still be on the right path.
@@ -671,18 +612,6 @@
     and wander into its inner rooms
     and touch its warmth.
 
-- id: a-human-enemy
-  title: A Human Enemy
-  date: 2017-11
-  text: |-
-    A human enemy
-    can be won over by kindness.
-    There is hope in people.
-
-    But the heart of Shayṭān
-    will stay hard as stone
-    and never accept kindness.
-
 - id: an-apartment-has-no-history
   title: An Apartment Has No History
   date: 2017-08
@@ -693,28 +622,13 @@
     no nostalgia.
 
     In a family house
-    so many old memories can gather
+    so many memories can gather
     that they cloud the view of the next life.
 
     Thoughts of where we come from,
     the wish to go back,
     can make us forget
     where we are going.
-
-- id: presence
-  title: Presence
-  date: 2016-08
-  text: |-
-    When feeling takes over,
-    we can make foolish choices.
-    But without feeling,
-    there is no presence.
-
-    Feelings must always be turned
-    towards what pleases Allāh.
-
-    A heart can feel rightly,
-    and a heart can feel wrongly.
 
 - id: glasses-that-fog
   title: Glasses That Fog
@@ -740,26 +654,13 @@
     nor dream my way towards
     what I want to reach.
     Most of it comes about
-    by doing it,
-    now.
-
-- id: a-word-that-moves
-  title: A Word That Moves
-  date: 2015-12
-  text: |-
-    The trouble with the word Sufism
-    is that it moves.
-    What was called Sufism a thousand years ago
-    is not what is called Sufism today.
-
-    The word has held the best of the religion,
-    and also what leads out of it.
+    by doing it now.
 
 - id: a-sunday-afternoon-in-november
   title: A Sunday Afternoon in November
   date: 2015-11
   text: |-
-    A wonderful walk with the camera
+    A walk with the camera
     in a light haze.
 
     Somehow my style was there
@@ -779,7 +680,6 @@
   text: |-
     I like the modest orange
     falling asleep in the mist.
-    It is restful.
 
 - id: sundays
   title: Sundays
@@ -799,8 +699,6 @@
     to bright colours, bold contrasts,
     and all that places itself
     at the centre.
-
-    But is this truly what is beautiful?
 
     Perhaps, if we take the time
     to look twice,
@@ -836,16 +734,16 @@
   title: Not Loving This Life
   date: 2013-12
   text: |-
-    Sometimes I have a beautiful feeling,
-    longing and faintly melancholy,
+    Sometimes I have a beautiful feeling
     of not loving this life.
+
+    A longing, faintly melancholy.
 
 - id: a-long-struggle
   title: A Long Struggle
   date: 2013-07
   text: |-
     This life is a long struggle.
-    It does not end until we die.
     The trials go on.
 
     I am sitting now in a place
@@ -890,7 +788,7 @@
 
     Perhaps it is easier
     to talk about why
-    than about feelings.
+    than about how I feel.
 
 - id: by-the-sun
   title: By the Sun
