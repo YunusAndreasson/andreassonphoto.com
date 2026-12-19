@@ -95,6 +95,10 @@ const code = defineCollection({
     repo: z.url().optional(),
     desc: z.string(),
     image: image(),
+    // A screenshot that is mostly dark. The pale ones are taken down a step
+    // at rest (see .code-frame); a dark one would only lose its few lights.
+    // Check it again when scripts/capture-sites.mjs retakes the picture.
+    dark: z.boolean().default(false),
     order: z.number(),
   }),
 });

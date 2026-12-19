@@ -30,7 +30,7 @@
     "featured": false,
     "order": 3,
     "row": 2,
-    "edgeColor": "#3f3f3f"
+    "edgeColor": "#3d3d3d"
   },
   {
     "id": "09_birds_on_lamp",
@@ -41,7 +41,7 @@
     "featured": true,
     "order": 4,
     "row": 2,
-    "edgeColor": "#0a0a0a"
+    "edgeColor": "#090909"
   },
   {
     "id": "83_out_of_reach",
@@ -169,22 +169,11 @@
     "file": "../../assets/gallery_bw/45_light_in_alley.jpg",
     "title": "Light in Alley",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "landscape",
     "featured": true,
     "order": 16,
     "row": 8,
-    "edgeColor": "#262626"
-  },
-  {
-    "id": "05_forest_path",
-    "file": "../../assets/gallery_bw/05_forest_path.jpg",
-    "title": "Forest Path",
-    "tone": "dark",
-    "aspect": "square",
-    "featured": true,
-    "order": 17,
-    "row": 8,
-    "edgeColor": "#080808"
+    "edgeColor": "#1b1b1b"
   },
   {
     "id": "85_two_lights_one_pole",
@@ -193,7 +182,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 18,
+    "order": 17,
     "row": 8,
     "edgeColor": "#292929"
   },
@@ -204,7 +193,7 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 19,
+    "order": 18,
     "row": 9,
     "edgeColor": "#ffffff"
   },
@@ -215,7 +204,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 20,
+    "order": 19,
     "row": 9,
     "edgeColor": "#272727"
   },
@@ -226,7 +215,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 21,
+    "order": 20,
     "row": 10,
     "edgeColor": "#3c3c3c"
   },
@@ -237,7 +226,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 22,
+    "order": 21,
     "row": 11,
     "edgeColor": "#252525"
   },
@@ -246,11 +235,11 @@
     "file": "../../assets/gallery_bw/25_the_winding_road.jpg",
     "title": "The Winding Road",
     "tone": "dark",
-    "aspect": "portrait",
+    "aspect": "landscape",
     "featured": true,
-    "order": 23,
+    "order": 22,
     "row": 11,
-    "edgeColor": "#2e2e2e"
+    "edgeColor": "#5a5a5a"
   },
   {
     "id": "47_silver_tide",
@@ -259,7 +248,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 24,
+    "order": 23,
     "row": 11,
     "edgeColor": "#373737"
   },
@@ -270,7 +259,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 25,
+    "order": 24,
     "row": 12,
     "edgeColor": "#141414"
   },
@@ -281,7 +270,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 26,
+    "order": 25,
     "row": 12,
     "edgeColor": "#3d3d3d"
   },
@@ -292,7 +281,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 27,
+    "order": 26,
     "row": 13,
     "edgeColor": "#717171"
   },
@@ -303,7 +292,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 28,
+    "order": 27,
     "row": 13,
     "edgeColor": "#787878"
   },
@@ -314,7 +303,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 29,
+    "order": 28,
     "row": 14,
     "edgeColor": "#303030"
   },
@@ -325,7 +314,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 30,
+    "order": 29,
     "row": 14,
     "edgeColor": "#0b0b0b"
   },
@@ -336,7 +325,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 31,
+    "order": 30,
     "row": 15,
     "edgeColor": "#474747"
   },
@@ -347,7 +336,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 32,
+    "order": 31,
     "row": 16,
     "edgeColor": "#171717"
   },
@@ -358,7 +347,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 33,
+    "order": 32,
     "row": 16,
     "edgeColor": "#151515"
   },
@@ -369,9 +358,9 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 34,
+    "order": 33,
     "row": 16,
-    "edgeColor": "#121212"
+    "edgeColor": "#131313"
   },
   {
     "id": "55_twisted_beeches",
@@ -380,7 +369,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 35,
+    "order": 34,
     "row": 17,
     "edgeColor": "#222222"
   },
@@ -391,7 +380,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 36,
+    "order": 35,
     "row": 17,
     "edgeColor": "#232323"
   },
@@ -402,9 +391,9 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 37,
+    "order": 36,
     "row": 18,
-    "edgeColor": "#515151"
+    "edgeColor": "#3d3d3d"
   },
   {
     "id": "76_flat_iron",
@@ -413,7 +402,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 38,
+    "order": 37,
     "row": 18,
     "edgeColor": "#1e1e1e"
   },
@@ -424,7 +413,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 39,
+    "order": 38,
     "row": 18,
     "edgeColor": "#373737"
   },
@@ -435,7 +424,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 40,
+    "order": 39,
     "row": 19,
     "edgeColor": "#444444"
   },
@@ -446,7 +435,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 41,
+    "order": 40,
     "row": 19,
     "edgeColor": "#040404"
   },
@@ -457,9 +446,20 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 42,
+    "order": 41,
     "row": 19,
-    "edgeColor": "#252525"
+    "edgeColor": "#232323"
+  },
+  {
+    "id": "67_through_the_gate",
+    "file": "../../assets/gallery_bw/67_through_the_gate.jpg",
+    "title": "Through the Gate",
+    "tone": "dark",
+    "aspect": "square",
+    "featured": true,
+    "order": 42,
+    "row": 20,
+    "edgeColor": "#0d0d0d"
   },
   {
     "id": "69_passing_rain",
@@ -470,7 +470,7 @@
     "featured": true,
     "order": 43,
     "row": 20,
-    "edgeColor": "#3a3a3a"
+    "edgeColor": "#2f2f2f"
   },
   {
     "id": "79_dressed_for_the_weather",
@@ -506,36 +506,14 @@
     "edgeColor": "#383838"
   },
   {
-    "id": "67_through_the_gate",
-    "file": "../../assets/gallery_bw/67_through_the_gate.jpg",
-    "title": "Through the Gate",
-    "tone": "dark",
-    "aspect": "square",
-    "featured": true,
-    "order": 47,
-    "row": 22,
-    "edgeColor": "#0d0d0d"
-  },
-  {
-    "id": "75_spruce_in_mist",
-    "file": "../../assets/gallery_bw/75_spruce_in_mist.jpg",
-    "title": "Spruce in Mist",
-    "tone": "dark",
-    "aspect": "portrait",
-    "featured": false,
-    "order": 48,
-    "row": 22,
-    "edgeColor": "#292929"
-  },
-  {
     "id": "78_the_bench_cat",
     "file": "../../assets/gallery_bw/78_the_bench_cat.jpg",
     "title": "The Bench Cat",
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 49,
-    "row": 23,
+    "order": 47,
+    "row": 22,
     "edgeColor": "#353535"
   },
   {
@@ -545,8 +523,8 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 50,
-    "row": 24,
+    "order": 48,
+    "row": 23,
     "edgeColor": "#a0a0a0"
   },
   {
@@ -556,8 +534,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 51,
-    "row": 24,
+    "order": 49,
+    "row": 23,
     "edgeColor": "#090909"
   },
   {
@@ -567,8 +545,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 52,
-    "row": 24,
+    "order": 50,
+    "row": 23,
     "edgeColor": "#3b3b3b"
   },
   {
@@ -578,8 +556,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 53,
-    "row": 25,
+    "order": 51,
+    "row": 24,
     "edgeColor": "#5e5e5e"
   },
   {
@@ -589,8 +567,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 54,
-    "row": 25,
+    "order": 52,
+    "row": 24,
     "edgeColor": "#1c1c1c"
   },
   {
@@ -600,8 +578,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 55,
-    "row": 26,
+    "order": 53,
+    "row": 25,
     "edgeColor": "#070707"
   },
   {
@@ -611,8 +589,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 56,
-    "row": 26,
+    "order": 54,
+    "row": 25,
     "edgeColor": "#0a0a0a"
   },
   {
@@ -622,9 +600,9 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 57,
-    "row": 27,
-    "edgeColor": "#919191"
+    "order": 55,
+    "row": 26,
+    "edgeColor": "#787878"
   },
   {
     "id": "14_ethereal_bloom",
@@ -633,9 +611,9 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 58,
-    "row": 28,
-    "edgeColor": "#0c0c0c"
+    "order": 56,
+    "row": 27,
+    "edgeColor": "#0a0a0a"
   },
   {
     "id": "16_rocks_in_mist",
@@ -644,8 +622,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 59,
-    "row": 28,
+    "order": 57,
+    "row": 27,
     "edgeColor": "#090909"
   },
   {
@@ -655,8 +633,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 60,
-    "row": 29,
+    "order": 58,
+    "row": 28,
     "edgeColor": "#191919"
   },
   {
@@ -666,8 +644,8 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 61,
-    "row": 29,
+    "order": 59,
+    "row": 28,
     "edgeColor": "#e3e3e3"
   },
   {
@@ -677,8 +655,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 62,
-    "row": 30,
+    "order": 60,
+    "row": 29,
     "edgeColor": "#646464"
   },
   {
@@ -688,8 +666,8 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 63,
-    "row": 31,
+    "order": 61,
+    "row": 30,
     "edgeColor": "#fafafa"
   },
   {
@@ -699,8 +677,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 64,
-    "row": 31,
+    "order": 62,
+    "row": 30,
     "edgeColor": "#202020"
   },
   {
@@ -710,8 +688,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 65,
-    "row": 32,
+    "order": 63,
+    "row": 31,
     "edgeColor": "#2e2e2e"
   },
   {
@@ -721,8 +699,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 66,
-    "row": 32,
+    "order": 64,
+    "row": 31,
     "edgeColor": "#535353"
   },
   {
@@ -732,8 +710,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 67,
-    "row": 33,
+    "order": 65,
+    "row": 32,
     "edgeColor": "#040404"
   },
   {
@@ -743,8 +721,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 68,
-    "row": 33,
+    "order": 66,
+    "row": 32,
     "edgeColor": "#000000"
   },
   {
@@ -754,9 +732,9 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 69,
-    "row": 33,
-    "edgeColor": "#1e1e1e"
+    "order": 67,
+    "row": 32,
+    "edgeColor": "#1b1b1b"
   },
   {
     "id": "58_mist_at_dawn",
@@ -765,8 +743,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 70,
-    "row": 34,
+    "order": 68,
+    "row": 33,
     "edgeColor": "#0f0f0f"
   },
   {
@@ -776,8 +754,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": false,
-    "order": 71,
-    "row": 35,
+    "order": 69,
+    "row": 34,
     "edgeColor": "#101010"
   },
   {
@@ -787,8 +765,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 72,
-    "row": 35,
+    "order": 70,
+    "row": 34,
     "edgeColor": "#2f2f2f"
   },
   {
@@ -798,8 +776,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 73,
-    "row": 36,
+    "order": 71,
+    "row": 35,
     "edgeColor": "#0b0b0b"
   },
   {
@@ -809,8 +787,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 74,
-    "row": 36,
+    "order": 72,
+    "row": 35,
     "edgeColor": "#060606"
   },
   {
@@ -820,8 +798,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 75,
-    "row": 36,
+    "order": 73,
+    "row": 35,
     "edgeColor": "#242424"
   },
   {
@@ -831,8 +809,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 76,
-    "row": 37,
+    "order": 74,
+    "row": 36,
     "edgeColor": "#171717"
   },
   {
@@ -842,8 +820,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 77,
-    "row": 37,
+    "order": 75,
+    "row": 36,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -853,8 +831,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 78,
-    "row": 38,
+    "order": 76,
+    "row": 37,
     "edgeColor": "#0e0e0e"
   }
 ]

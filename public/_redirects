@@ -2,3 +2,9 @@
 # other sites, which pointed at /projects) still land.
 /about     /poems/  301
 /projects  /code/   301
+
+# Prints taken down from the wall (2026-12-19). Shared links land on the wall.
+/forest-path/     /  301
+/forest-path      /  301
+/spruce-in-mist/  /  301
+/spruce-in-mist   /  301

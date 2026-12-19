@@ -11,7 +11,7 @@
     "id": "open-arabic",
     "url": "https://openarabic.io",
     "repo": "https://github.com/YunusAndreasson/openarabic.io",
-    "desc": "Classical Arabic texts with English translations. Every word can be heard and saved for practice.",
+    "desc": "Classical Arabic texts with English translations. You can listen to each word and save it for practice.",
     "image": "../../assets/code/open-arabic.jpg",
     "order": 2
   },
@@ -27,8 +27,9 @@
     "id": "zuhd-news",
     "url": "https://zuhd.news",
     "repo": "https://github.com/YunusAndreasson/zuhd.news",
-    "desc": "World news from the past two weeks, with short reports and a map.",
+    "desc": "Two weeks of world news plotted on a globe.",
     "image": "../../assets/code/zuhd-news.jpg",
+    "dark": true,
     "order": 4
   },
   {
@@ -37,6 +38,7 @@
     "repo": "https://github.com/YunusAndreasson/qamar360.com",
     "desc": "Small daily acts from the Sunnah, tied to the prayers.",
     "image": "../../assets/code/qamar360.jpg",
+    "dark": true,
     "order": 5
   },
   {
@@ -50,7 +52,7 @@
     "id": "mygjakova",
     "url": "https://mygjakova.com",
     "repo": "https://github.com/YunusAndreasson/mygjakova.com",
-    "desc": "A guide to Gjakova in Kosovo: its old bazaar, mosques and history.",
+    "desc": "A guide to the old bazaar and mosques of Gjakova, Kosovo.",
     "image": "../../assets/code/mygjakova.jpg",
     "order": 7
   },
@@ -67,16 +69,18 @@
     "id": "safina",
     "url": "https://safina.run",
     "repo": "https://github.com/YunusAndreasson/safina",
-    "desc": "A terminal app for watching and fixing Kubernetes clusters, which your AI agent can use too.",
+    "desc": "A terminal app for watching and fixing Kubernetes clusters. An AI agent can use it too.",
     "image": "../../assets/code/safina.jpg",
+    "dark": true,
     "order": 9
   },
   {
     "id": "bismillah",
     "url": "https://bismillah.ink",
     "repo": "https://github.com/YunusAndreasson/bismillah",
-    "desc": "A quiet writing app. It saves plain Markdown files and checks spelling in English and Arabic offline.",
+    "desc": "A writing app that saves plain Markdown files. It checks English and Arabic spelling offline.",
     "image": "../../assets/code/bismillah.jpg",
+    "dark": true,
     "order": 10
   }
 ]

@@ -261,7 +261,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
     }
 
     function showLoadError() {
-      status.textContent = 'This photograph could not load. Try the next or previous image.';
+      status.textContent = 'This photograph didn’t load. Try the next one.';
       status.classList.remove('sr-only');
     }
 
@@ -274,6 +274,9 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       count.textContent = `${currentNav + 1} / ${prints.length}`;
       history.replaceState(history.state, '', `/${slug}/`);
       document.title = pageTitle(alt);
+      // A label has just arrived, by click, key or a slow direct link: it is
+      // shown, and the time it stays is counted from now.
+      wake();
     }
 
     // The print fades up over what is there, then the two change places. The
@@ -372,8 +375,6 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       } else {
         show();
       }
-
-      wake();
 
       const target = nextImg;
       if (!hasCopy) status.textContent = `Loading photograph ${index + 1} of ${prints.length}…`;

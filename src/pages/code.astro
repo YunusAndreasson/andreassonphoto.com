@@ -30,20 +30,13 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
   <script type="application/ld+json" is:inline set:html={JSON.stringify(collectionSchema)} slot="head" />
   <main id="main-content" class="page-content code" tabindex="-1">
     <h1 class="sr-only">Code</h1>
-    <p class="invocation">
-      I also write code,<br>
-      mostly for the web.<br>
-      A few sites for prayer and reading.<br>
-      One for the news, one for a town in Kosovo,<br>
-      and one for the birds of Markaryd.<br>
-      Two apps, too: one for Kubernetes, one for writing.
-    </p>
+    <p class="invocation">I also write code, mostly for the web.</p>
 
     {/* Each site hangs as a print: in black and white on the wall, in its
         own colours when you reach for it. */}
     <ul class="code-wall">
       {sites.map((site, i) => (
-        <li id={site.id}>
+        <li id={site.id} class:list={{ 'is-dark': site.dark }}>
           <a class:list={['code-print', i < 2 && 'is-early']} href={site.url} rel="noopener noreferrer" target="_blank">
             <span class="code-frame">
               <Image

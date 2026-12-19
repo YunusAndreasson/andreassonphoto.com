@@ -129,7 +129,8 @@
       text-shadow: none;
     }
 
-    &::before {
+    &::before,
+    &::after {
       display: none;
     }
   }
@@ -524,9 +525,27 @@
     }
   }
 
+  /* On a page of text, what passes beneath the header is more text, and
+     letters under letters read as a fault where a print under them reads as
+     shade. There the shade also softens what is under it, out of focus like
+     anything too near the eye, ending where the scrim does. Prints pass
+     beneath it sharp: the wall, the websites on /code, the sail. */
+  body:has(.poems, .poem-page, .bird-ledger) .site-header::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    block-size: calc(100% + 1.5rem);
+    backdrop-filter: blur(7px);
+    mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
   @media (scripting: enabled) {
     .site-header:not(.is-scrolled) {
-      &::before {
+      &::before,
+      &::after {
         opacity: 0;
       }
 
@@ -1120,7 +1139,7 @@
     padding-block-end: var(--gap);
 
     & .invocation {
-      max-width: 33ch;
+      max-width: 44ch;
       margin-block-end: 1.5rem;
       line-height: 1.55;
     }
@@ -1187,6 +1206,24 @@
     margin-block-end: clamp(4rem, 12vh, 6rem);
   }
 
+  /* On a phone the year stands over its pieces as a chapter mark, and a mark
+     belongs to what follows it: close enough to the first title to be its
+     heading, with the same pause before it as before any poem. The first
+     poem then begins, and all but ends, on the first screen. */
+  @media screen and (width < 56rem) {
+    .poems-year {
+      margin-block-start: clamp(7rem, 24vh, 12rem);
+
+      &:first-of-type {
+        margin-block-start: 3.5rem;
+      }
+    }
+
+    .poems-year-head {
+      margin-block-end: 3rem;
+    }
+  }
+
   .poems-year-label {
     font-size: clamp(3rem, 2.2rem + 3vw, 4.75rem);
     font-variant-numeric: lining-nums;
@@ -1217,14 +1254,15 @@
      paper keep the year as a chapter mark over its pieces. */
   @media screen and (width >= 56rem) {
     /* The year no longer takes a screen of its own over its pieces, so the
-       pause before it grows instead, keeping a new year about twice the
-       gap between two poems. */
+       pause before it grows instead: a new year gets well over half as much
+       wall again as the gap between two poems, and the figure changing in the
+       margin says the rest. */
     .poems-year {
       display: grid;
       grid-template-columns: minmax(0, var(--measure)) 1fr;
       column-gap: var(--gap);
       max-width: none;
-      margin-block-start: clamp(14rem, 45vh, 26rem);
+      margin-block-start: clamp(12rem, 36vh, 22rem);
     }
 
     .poems-year-pieces {
@@ -1401,7 +1439,7 @@
   /* Set as the page's other controls in its own words are ("Show only the
      52 rarities"): the italic, in prose ink. */
   .poem-back {
-    margin-block: 3.5rem 0;
+    margin-block: 2.5rem 0;
     font-size: var(--fs-0);
     font-style: italic;
   }
@@ -1463,9 +1501,19 @@
       display: block;
       width: 100%;
       height: auto;
-      filter: grayscale(1);
+      /* A web page is mostly bare white, and at a screen's full white it
+         outshines every photograph on the site. At rest it is taken down to
+         paper under the wall's light; its own white comes back with its
+         colours. */
+      filter: grayscale(1) brightness(var(--rest-light, 0.92));
       transition: filter 0.8s ease;
     }
+  }
+
+  /* A dark page has no field of white to take down, only a few lights that
+     would go out with it (`dark` in sites.json). */
+  .code-wall > .is-dark {
+    --rest-light: 1;
   }
 
   .code-name {
@@ -1473,9 +1521,12 @@
     margin-block-start: 1.2rem;
   }
 
+  /* A note in roman, as the English bird names are: it says what the site
+     is, and the italic above it is kept for the page's own voice. */
   .code-desc {
-    margin-block-start: 0.3rem;
+    margin-block-start: 0.35rem;
     max-width: 48ch;
+    font-style: normal;
     text-wrap: pretty;
   }
 
@@ -1503,9 +1554,12 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       font-feature-settings: 'case';
+      /* Underlined at rest, the lone-link line: among the site's other
+         small capitals, which are labels, this one is a link, and a touch
+         screen has no hover to say so. */
       text-decoration-line: underline;
       text-decoration-thickness: 1px;
-      text-decoration-color: transparent;
+      text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
       text-underline-offset: 0.3em;
       transition: color 0.3s, text-decoration-color 0.3s;
     }
@@ -1671,9 +1725,10 @@
     }
   }
 
+  /* The key to the open circle, under the filter that uses it: where the
+     mark first appears, not at the foot of 314 names. */
   .bird-legend {
-    display: none;
-    max-width: 52ch;
+    text-wrap: balance;
     margin-block-start: 0.3rem;
     margin-block-end: 0;
   }
@@ -1738,6 +1793,36 @@
     top: env(safe-area-inset-top);
   }
 
+  /* A family short enough to be seen whole (up to four rows: eight birds in
+     a phone's two columns, sixteen in the wall's four) needs no running head,
+     and a held label has names to cover and none to keep track of: at the
+     foot of the page, where the scroll stops, it stayed lying across the last
+     finches. Those labels simply stand over their lists. Under the rarities
+     filter only the birds still shown count. */
+  @media screen {
+    .bird-group:not(:has(.bird:nth-child(9))) .section-label,
+    body:has(#rarities-only:checked) .bird-group:not(:has(:nth-child(9 of .is-rare))) .section-label {
+      position: static;
+      background: none;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
+  @media screen and (width >= 56rem) {
+    .bird-group:not(:has(.bird:nth-child(17))) .section-label,
+    body:has(#rarities-only:checked) .bird-group:not(:has(:nth-child(17 of .is-rare))) .section-label {
+      position: static;
+      background: none;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
   /* Each family and each bird has an anchor (/birds/#apus-apus), so a poem,
      a print or a message can point at one. A bird lands clear of the header
      and of its family's held label; it takes the underline that means "you
@@ -1788,9 +1873,11 @@
     text-underline-offset: 5px;
   }
 
+  /* Far enough back for the one bird to stand out, not so far that its
+     neighbours can't be read while it does (0.3 left them at 1.8:1). */
   @keyframes bird-step-back {
     from {
-      opacity: 0.3;
+      opacity: 0.45;
     }
   }
 
@@ -1889,10 +1976,6 @@
     & .bird-count-rare {
       display: inline;
     }
-
-    & .bird-legend {
-      display: block;
-    }
   }
 
   .bird-source {
@@ -1960,9 +2043,11 @@
       margin-block-end: 0.5rem;
     }
 
+    /* Wide enough for the wall to show between two prints: at half the gap
+       their shadows met, and a dark print ran into the dark print under it. */
     .gallery-row {
       flex-direction: column;
-      gap: calc(var(--gap) * 0.5);
+      gap: calc(var(--gap) * 0.8);
     }
 
     .gallery-cell {
@@ -2043,7 +2128,7 @@
       place-items: center;
       flex: 0 0 44px;
       min-height: 44px;
-      margin-inline-end: -10px;
+      margin-inline-end: -11px;
       border: none;
       background: none;
       color: var(--prose-ink);
@@ -2058,7 +2143,8 @@
     .site-header:has(.nav-toggle[aria-expanded="true"]) {
       background: var(--wall-light);
 
-      &::before {
+      &::before,
+      &::after {
         opacity: 0;
       }
     }
@@ -2082,13 +2168,9 @@
       & a {
         margin: 0;
         padding: 0;
-        min-height: 3.25rem;
+        min-height: 3rem;
         font-size: var(--fs--1);
         text-shadow: none;
-      }
-
-      & a + a {
-        border-top: 1px solid color-mix(in oklab, currentColor 12%, transparent);
       }
     }
   }
