@@ -1611,9 +1611,9 @@
   }
 
   /* The site's phone app: one line under the note, in the Source label's
-     small capitals. "App" names the line and is not a link; the stores and
-     the app's own repository follow it, spaced rather than dotted. It fades
-     in with its print. */
+     small capitals. "App" names the line and is not a link; the stores
+     follow it, spaced rather than dotted. On a phone only its own store is
+     left (the script on the page). It fades in with its print. */
   .code-app {
     display: flex;
     flex-wrap: wrap;
@@ -1648,6 +1648,10 @@
 
   .code-print:is(.is-visible, .is-early) ~ .code-app {
     opacity: 1;
+  }
+
+  .code-app[hidden] {
+    display: none;
   }
 
   /* At larger text sizes the domain needs the whole line. */

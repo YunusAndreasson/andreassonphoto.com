@@ -67,12 +67,11 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
             <p class="code-app">
               <span>App</span>
               {[
-                ['iPhone', site.app.ios, 'app on the App Store'],
-                ['Android', site.app.android, 'app on Google Play'],
-                ['Source', site.app.repo, 'of the app on GitHub'],
-              ].filter(([, href]) => href).map(([label, href, what]) => (
-                <a href={href} rel="noopener noreferrer" target="_blank">
-                  <span>{label}</span><span class="sr-only"> {what} for {new URL(site.url).hostname} (opens in a new tab)</span>
+                ['ios', site.app.ios, 'iPhone', 'App Store'],
+                ['android', site.app.android, 'Android', 'Google Play'],
+              ].filter(([, href]) => href).map(([platform, href, device, store]) => (
+                <a href={href} data-platform={platform} data-store={store} rel="noopener noreferrer" target="_blank">
+                  <span>{device}</span><span class="sr-only"> app for {new URL(site.url).hostname} on {store} (opens in a new tab)</span>
                 </a>
               ))}
             </p>
@@ -80,6 +79,26 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
         </li>
       ))}
     </ul>
+
+    {/* A phone can only use its own store, so there the App line keeps that
+        one, named the way the phone names it (App Store, Google Play), and
+        a line left with none goes. Everywhere else, an iPad included (it
+        calls itself a Mac), both stay under the device names. Inline, so it
+        runs before the first row is painted; without it every link shows. */}
+    <script is:inline data-astro-rerun>
+      (() => {
+        const ua = navigator.userAgent;
+        const phone = /iPhone|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : null;
+        if (!phone) return;
+        for (const line of document.querySelectorAll('.code-app')) {
+          for (const link of line.querySelectorAll('a[data-platform]')) {
+            if (link.dataset.platform === phone) link.firstElementChild.textContent = link.dataset.store;
+            else link.hidden = true;
+          }
+          if (!line.querySelector('a:not([hidden])')) line.hidden = true;
+        }
+      })();
+    </script>
   </main>
 
   <script>

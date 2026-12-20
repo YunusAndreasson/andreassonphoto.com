@@ -96,13 +96,13 @@ const code = defineCollection({
     // name's line, right-aligned.
     repo: z.url().optional(),
     desc: z.string(),
-    // The site's phone app, when it has one: its store listings, and its
-    // repository when the app lives apart from the site's. It hangs as one
-    // small-caps line under the note.
+    // The site's phone app, when it has one: its store listings, hung as one
+    // small-caps line under the note. Its code is reached through `repo`:
+    // where the app has a repository of its own, the site's README links it,
+    // so each site keeps a single Source.
     app: z.object({
       ios: z.url().optional(),
       android: z.url().optional(),
-      repo: z.url().optional(),
     }).optional(),
     image: image(),
     // A screenshot that is mostly dark. The pale ones are taken down a step
