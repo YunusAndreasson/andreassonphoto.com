@@ -1569,52 +1569,13 @@
     text-wrap: pretty;
   }
 
-  /* "Source": the repository, a label at the right end of the name's line,
-     so the label keeps one line and the note below stays whole. It sits
-     outside the print's link (links don't nest), placed on that line: the
-     frame is 1440/900, so its height is the column times 0.625. The box
-     carries the name's face, size and leading, so the small caps inside share the
-     name's baseline. It fades in with its print. */
-  .code-source {
-    position: absolute;
-    inset-block-start: calc(100cqi * 900 / 1440 + 1.2rem);
-    inset-inline-end: 0;
-    font-family: var(--font);
-    font-size: var(--fs-1);
-    line-height: normal;
-    color: var(--ink);
-    text-decoration: none;
-    opacity: 0;
-    transition: opacity 1s ease;
-
-    & > span:first-child {
-      font-size: var(--fs--2);
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-feature-settings: 'case';
-      /* Underlined at rest, the lone-link line: among the site's other
-         small capitals, which are labels, this one is a link, and a touch
-         screen has no hover to say so. */
-      text-decoration-line: underline;
-      text-decoration-thickness: 1px;
-      text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
-      text-underline-offset: 0.3em;
-      transition: color 0.3s, text-decoration-color 0.3s;
-    }
-
-    &:hover > span:first-child,
-    &:focus-visible > span:first-child {
-      color: var(--ink-bright);
-      text-decoration-color: currentColor;
-    }
-  }
-
-  /* The site's phone app: one line under the note, in the Source label's
-     small capitals. "App" names the line and is not a link; the stores
-     follow it, spaced rather than dotted. On a phone only its own store is
-     left (the script on the page). It fades in with its print. */
-  .code-app {
+  /* A site's links: its app's stores, then its source, one line under the
+     note in small capitals, each underlined at rest, the lone-link line: among
+     the site's other small capitals, which are labels, these are links, and a
+     touch screen has no hover to say so. Spaced rather than dotted. On a
+     phone only its own store is left (the script on the page). The line
+     fades in with its print. */
+  .code-links {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -1644,27 +1605,14 @@
         text-decoration-color: currentColor;
       }
     }
-  }
 
-  .code-print:is(.is-visible, .is-early) ~ .code-app {
-    opacity: 1;
-  }
-
-  .code-app[hidden] {
-    display: none;
-  }
-
-  /* At larger text sizes the domain needs the whole line. */
-  @container (inline-size < 20rem) {
-    .code-source {
-      position: static;
-      display: inline-block;
-      margin-block-start: 0.4rem;
-      padding-block: 0.25rem;
+    &:empty,
+    &[hidden] {
+      display: none;
     }
   }
 
-  .code-print:is(.is-visible, .is-early) + .code-source {
+  .code-print:is(.is-visible, .is-early) + .code-links {
     opacity: 1;
   }
 
@@ -2083,8 +2031,7 @@
   @media (prefers-reduced-motion: reduce), (scripting: none), print {
     .gallery-item,
     .code-print,
-    .code-source,
-    .code-app {
+    .code-links {
       opacity: 1;
     }
   }
