@@ -4,6 +4,10 @@
     "url": "https://islam.se",
     "repo": "https://github.com/YunusAndreasson/islam.se",
     "desc": "Essays and answers about Islam in Swedish, with prayer times and a mosque map.",
+    "app": {
+      "ios": "https://apps.apple.com/se/app/islam-se/id6774383118",
+      "android": "https://play.google.com/store/apps/details?id=se.islam.mobile"
+    },
     "image": "../../assets/code/islam-se.jpg",
     "captureTheme": "dark",
     "dark": true,
@@ -14,6 +18,11 @@
     "url": "https://openarabic.io",
     "repo": "https://github.com/YunusAndreasson/openarabic.io",
     "desc": "Classical Arabic texts with English translations. You can listen to each word and save it for practice.",
+    "app": {
+      "ios": "https://apps.apple.com/app/openarabic/id1594031029",
+      "android": "https://play.google.com/store/apps/details?id=com.edenmind.OpenArabic",
+      "repo": "https://github.com/YunusAndreasson/openarabic"
+    },
     "image": "../../assets/code/open-arabic.jpg",
     "order": 2
   },
@@ -32,6 +41,10 @@
     "url": "https://zuhd.news",
     "repo": "https://github.com/YunusAndreasson/zuhd.news",
     "desc": "Two weeks of world news plotted on a globe.",
+    "app": {
+      "ios": "https://apps.apple.com/app/zuhd-news/id6760964753",
+      "android": "https://play.google.com/store/apps/details?id=news.zuhd.app"
+    },
     "image": "../../assets/code/zuhd-news.jpg",
     "dark": true,
     "order": 4
@@ -49,6 +62,9 @@
     "id": "edenmind",
     "url": "https://edenmind.com",
     "desc": "Articles on science and history, with questions you answer out loud.",
+    "app": {
+      "android": "https://play.google.com/store/apps/details?id=com.edenmind.mobile"
+    },
     "image": "../../assets/code/edenmind.jpg",
     "captureTheme": "dark",
     "dark": true,
@@ -69,9 +85,16 @@
     "url": "https://markarydsfagelklubb.nu",
     "repo": "https://github.com/YunusAndreasson/markarydsfagelklubb.nu",
     "capture": "https://mafk-web.jonas-268.workers.dev/",
+    "captureTheme": "dark",
     "desc": "Sightings and field trips from the bird club in Markaryd, Sweden.",
+    "app": {
+      "ios": "https://apps.apple.com/se/app/id6778564624",
+      "android": "https://play.google.com/store/apps/details?id=nu.markarydsfagelklubb.mafk",
+      "repo": "https://github.com/YunusAndreasson/markarydsfagelklubb"
+    },
     "image": "../../assets/code/markaryds-fagelklubb.jpg",
-    "order": 8
+    "order": 8,
+    "dark": true
   },
   {
     "id": "safina",
@@ -86,6 +109,7 @@
     "id": "bismillah",
     "url": "https://bismillah.ink",
     "repo": "https://github.com/YunusAndreasson/bismillah",
+    "captureTheme": "dark",
     "desc": "A writing app that saves plain Markdown files. It checks English and Arabic spelling offline.",
     "image": "../../assets/code/bismillah.jpg",
     "dark": true,

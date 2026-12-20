@@ -363,6 +363,7 @@
 
   /* Note — the quiet italic line under or beside a name. */
   .code-desc,
+  .contact-note,
   .bird-meta,
   .bird-legend,
   .bird-group-count,
@@ -1197,6 +1198,16 @@
     overflow-wrap: anywhere;
   }
 
+  /* A few lines about the writer under the address: a note in roman, as
+     the site descriptions on /code are, kept narrow so it reads as an
+     aside. */
+  .contact-note {
+    max-width: 38ch;
+    margin-block-start: 1.75rem;
+    font-style: normal;
+    text-wrap: pretty;
+  }
+
   /* ── /poems ──
      A collection, not an archive: the invocation and one quiet line, then
      the pieces, read slowly. There is no index of years at the top; time is
@@ -1597,6 +1608,46 @@
       color: var(--ink-bright);
       text-decoration-color: currentColor;
     }
+  }
+
+  /* The site's phone app: one line under the note, in the Source label's
+     small capitals. "App" names the line and is not a link; the stores and
+     the app's own repository follow it, spaced rather than dotted. It fades
+     in with its print. */
+  .code-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.1em;
+    margin-block-start: 0.8rem;
+    font-family: var(--font);
+    font-size: var(--fs--2);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-feature-settings: 'case';
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity 1s ease;
+
+    & > a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
+      text-underline-offset: 0.3em;
+      transition: color 0.3s, text-decoration-color 0.3s;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--ink-bright);
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .code-print:is(.is-visible, .is-early) ~ .code-app {
+    opacity: 1;
   }
 
   /* At larger text sizes the domain needs the whole line. */
@@ -2028,7 +2079,8 @@
   @media (prefers-reduced-motion: reduce), (scripting: none), print {
     .gallery-item,
     .code-print,
-    .code-source {
+    .code-source,
+    .code-app {
       opacity: 1;
     }
   }

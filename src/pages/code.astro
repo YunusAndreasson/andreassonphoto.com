@@ -63,6 +63,20 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
               <span>Source</span><span class="sr-only"> of {new URL(site.url).hostname} on GitHub (opens in a new tab)</span>
             </a>
           )}
+          {site.app && (
+            <p class="code-app">
+              <span>App</span>
+              {[
+                ['iPhone', site.app.ios, 'app on the App Store'],
+                ['Android', site.app.android, 'app on Google Play'],
+                ['Source', site.app.repo, 'of the app on GitHub'],
+              ].filter(([, href]) => href).map(([label, href, what]) => (
+                <a href={href} rel="noopener noreferrer" target="_blank">
+                  <span>{label}</span><span class="sr-only"> {what} for {new URL(site.url).hostname} (opens in a new tab)</span>
+                </a>
+              ))}
+            </p>
+          )}
         </li>
       ))}
     </ul>
