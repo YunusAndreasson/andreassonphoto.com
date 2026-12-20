@@ -5,6 +5,8 @@
     "repo": "https://github.com/YunusAndreasson/islam.se",
     "desc": "Essays and answers about Islam in Swedish, with prayer times and a mosque map.",
     "image": "../../assets/code/islam-se.jpg",
+    "captureTheme": "dark",
+    "dark": true,
     "order": 1
   },
   {
@@ -21,6 +23,8 @@
     "repo": "https://github.com/YunusAndreasson/al-ibadah.com",
     "desc": "Scholars’ answers to questions about Islam, translated into Swedish.",
     "image": "../../assets/code/al-ibadah.jpg",
+    "captureTheme": "dark",
+    "dark": true,
     "order": 3
   },
   {
@@ -46,6 +50,8 @@
     "url": "https://edenmind.com",
     "desc": "Articles on science and history, with questions you answer out loud.",
     "image": "../../assets/code/edenmind.jpg",
+    "captureTheme": "dark",
+    "dark": true,
     "order": 6
   },
   {
@@ -54,6 +60,8 @@
     "repo": "https://github.com/YunusAndreasson/mygjakova.com",
     "desc": "A guide to the old bazaar and mosques of Gjakova, Kosovo.",
     "image": "../../assets/code/mygjakova.jpg",
+    "captureTheme": "auto-dark",
+    "dark": true,
     "order": 7
   },
   {

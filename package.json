@@ -12,7 +12,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/prune-orphan-images.mjs",
+    "build": "node scripts/capture-sites.mjs --build && astro build && node scripts/prune-orphan-images.mjs",
     "check": "astro check",
     "test": "node --test tests/",
     "verify": "pnpm check && pnpm test && pnpm build",

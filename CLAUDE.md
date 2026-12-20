@@ -28,7 +28,7 @@ in the footer; keep it that low-key.
 
 ```bash
 pnpm dev       # Start Astro dev server (read its output for the port; 4321 may be taken)
-pnpm build     # astro build + scripts/prune-orphan-images.mjs
+pnpm build     # refresh /code screenshots + astro build + scripts/prune-orphan-images.mjs
 pnpm check     # astro check
 pnpm test      # node --test tests/
 pnpm preview   # Preview the built site locally

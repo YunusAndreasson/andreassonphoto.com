@@ -91,6 +91,16 @@ serves the result. Deploys are direct uploads to Cloudflare Pages with
 Wrangler, from the owner's machine. Pull requests:
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Each `pnpm build` (including `pnpm run deploy`) refreshes the screenshots on
+`/code/` with headless Chromium. Set `CHROME` to use another Chrome binary.
+If Chromium or a site is unavailable, the build uses the last successful
+capture in `src/assets/code/latest/`, falling back to the checked-in JPEG.
+To refresh the checked-in copies, run `pnpm capture-sites` with optional
+site IDs from `src/content/code/sites.json`. Set `captureTheme` to `dark`
+for a site's own dark mode or `auto-dark` for Chromium's automatic darkening.
+The separate `dark` flag controls brightness on the portfolio page.
+For zuhd.news the script waits for visible story markers before saving.
+
 ## Under the hood
 
 - [Astro](https://astro.build), static output, with content collections for
