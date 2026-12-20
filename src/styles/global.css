@@ -702,6 +702,34 @@
 
   /* ── Detail View (native <dialog>) ── */
 
+  @media screen {
+    .back-to-top:not([hidden]) {
+      position: fixed;
+      inset-inline-end: calc(1rem + env(safe-area-inset-right));
+      inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgb(255 255 255 / 0.3);
+      border-radius: 50%;
+      background: rgb(var(--scrim) / 0.72);
+      color: var(--prose-ink);
+      cursor: pointer;
+
+      &:is(:hover, :focus-visible) {
+        background: var(--viewer-bg);
+        color: var(--ink-bright);
+      }
+    }
+  }
+
+  @media print {
+    .back-to-top { display: none; }
+  }
+
   /* Stepping up to a print (the script in GalleryView): the print itself travels
      between its place on the wall and the viewer, one view transition named
      `print`, while the room changes around it. */

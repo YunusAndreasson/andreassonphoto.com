@@ -50,9 +50,7 @@ const collectionSchema = collectionPageSchema(
     <h1 class="sr-only">Birds</h1>
     <p class="invocation">
       Every bird I have seen in Sweden.<br>
-      Most of them heard before they were seen,<br>
-      and gone before the camera was up.<br>
-      So I keep them here instead, as names.
+      I usually hear them before I see them.
     </p>
 
     <section class="bird-tally" aria-label="Tally">
@@ -74,9 +72,9 @@ const collectionSchema = collectionPageSchema(
       <label class="bird-toggle-label" for="rarities-only">
         <input type="checkbox" id="rarities-only" class="sr-only" />
         <span class="bird-toggle-dot" aria-hidden="true"></span>
-        <span>Show only the {rarities} rarities</span>
+        <span>Show rarities only</span>
       </label>
-      <p class="bird-legend">A small circle beside a name marks a rarity.</p>
+      <p class="bird-legend">A circle marks each rarity.</p>
     </div>
 
     <div class="bird-ledger">

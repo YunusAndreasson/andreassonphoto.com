@@ -18,7 +18,7 @@ const profilePageSchema = {
 
 <BaseLayout
   title={WALL_TITLE}
-  description={`Black-and-white photographs by ${PERSON_NAME}, mostly of landscapes and the small things people walk past.`}
+  description={`Black-and-white photographs by ${PERSON_NAME}, mostly of landscapes, with a few street scenes and close-ups of flowers.`}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(profilePageSchema)} slot="head" />
   <GalleryView images={await getGalleryImages()}>

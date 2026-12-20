@@ -19,7 +19,7 @@
     "id": "al-ibadah",
     "url": "https://al-ibadah.com",
     "repo": "https://github.com/YunusAndreasson/al-ibadah.com",
-    "desc": "Scholars’ answers on prayer, fasting and other religious questions, translated into Swedish.",
+    "desc": "Scholars’ answers to questions about Islam, translated into Swedish.",
     "image": "../../assets/code/al-ibadah.jpg",
     "order": 3
   },
@@ -36,7 +36,7 @@
     "id": "qamar360",
     "url": "https://qamar360.com",
     "repo": "https://github.com/YunusAndreasson/qamar360.com",
-    "desc": "Small daily acts from the Sunnah, tied to the prayers.",
+    "desc": "Daily practices from the Sunnah, grouped by prayer time.",
     "image": "../../assets/code/qamar360.jpg",
     "dark": true,
     "order": 5
@@ -61,7 +61,7 @@
     "url": "https://markarydsfagelklubb.nu",
     "repo": "https://github.com/YunusAndreasson/markarydsfagelklubb.nu",
     "capture": "https://mafk-web.jonas-268.workers.dev/",
-    "desc": "Sightings and outings from the bird club in Markaryd, a small town in southern Sweden.",
+    "desc": "Sightings and field trips from the bird club in Markaryd, Sweden.",
     "image": "../../assets/code/markaryds-fagelklubb.jpg",
     "order": 8
   },
@@ -69,7 +69,7 @@
     "id": "safina",
     "url": "https://safina.run",
     "repo": "https://github.com/YunusAndreasson/safina",
-    "desc": "A terminal app for watching and fixing Kubernetes clusters. An AI agent can use it too.",
+    "desc": "A terminal tool for checking Kubernetes clusters and fixing problems. AI agents can use it too.",
     "image": "../../assets/code/safina.jpg",
     "dark": true,
     "order": 9

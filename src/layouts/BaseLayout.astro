@@ -176,6 +176,22 @@ const personSchema = {
         document.addEventListener('focusin', dismiss, { signal });
         document.addEventListener('pointerdown', dismiss, { signal });
 
+        const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top');
+        if (backToTop) {
+          const gallery = document.querySelector<HTMLElement>('.gallery-wall')!;
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+          const returnToTop = () => {
+            gallery.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          };
+          backToTop.addEventListener('click', returnToTop, { signal });
+          header.querySelector<HTMLAnchorElement>('.site-name')!.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            returnToTop();
+          }, { signal });
+        }
+
         // Keep page starts and anchor offsets clear of the real header even
         // when larger text makes its name or navigation wrap. The CSS tokens
         // provide the first-paint/no-JS size; the header itself does not depend
@@ -210,6 +226,7 @@ const personSchema = {
           const delta = y - lastY;
           lastY = y;
           header.classList.toggle('is-scrolled', y > 16);
+          if (backToTop) backToTop.hidden = y < window.innerHeight;
           if (isOpen() || y <= headerHeight) {
             header.classList.remove('is-hidden');
             travel = direction = 0;
@@ -227,7 +244,9 @@ const personSchema = {
         };
         header.classList.remove('is-hidden');
         update();
-        window.addEventListener('scroll', frameQueue(update, signal), { passive: true, signal });
+        const queueUpdate = frameQueue(update, signal);
+        window.addEventListener('scroll', queueUpdate, { passive: true, signal });
+        window.addEventListener('resize', queueUpdate, { signal });
       });
     </script>
   </body>
