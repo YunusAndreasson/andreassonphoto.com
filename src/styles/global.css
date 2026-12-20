@@ -368,7 +368,6 @@
   .bird-legend,
   .bird-group-count,
   .bird-source,
-  .poems-note,
   .poems-year-title {
     font-family: var(--font-prose);
     font-size: var(--fs-0);
@@ -380,25 +379,10 @@
     color: var(--ink);
   }
 
-  /* Lead — the line every page opens with, at full prose strength: its
-     restraint comes from size and italic. Its box is trimmed to the letters, so
-     the first capital of every page sits at the same height, --page-top, and the
-     page doesn't hop as you move between them. */
+  /* Align the first capital across short leads and longer introductions. */
   .invocation,
-  .gallery-intro {
-    font-family: var(--font-prose);
-    font-size: clamp(1.125rem, 1rem + 0.35vw, var(--fs-1));
-    font-style: italic;
-    font-weight: 400;
-    color: var(--prose-ink);
-    text-box: trim-both cap alphabetic;
-  }
-
-  /* Each page's first line opens on a swash capital, the italic's own: one
-     flourish to a page, where a book would set its initial. */
-  .invocation::first-letter,
-  .gallery-intro::first-letter {
-    font-feature-settings: 'swsh';
+  .collection-intro > p:first-child {
+    text-box: trim-start cap alphabetic;
   }
 
   /* Small notes step down one size: legends, counts, the source line. */
@@ -413,6 +397,7 @@
   .site-name:hover,
   .footer-byline:hover,
   .footer-social a:hover,
+  .collection-intro a:hover,
   .contact-email:hover,
   .not-found-back a:hover,
   .poem-title a:hover,
@@ -430,6 +415,7 @@
   .site-nav a[aria-current],
   .site-nav a:hover,
   .site-nav a:focus-visible,
+  .collection-intro a,
   .contact-email,
   .not-found-back a,
   .bird-elsewhere,
@@ -597,14 +583,7 @@
     gap: var(--gap);
   }
 
-  /* Keep the introduction to a few evenly set lines above the prints. */
-  .gallery-intro {
-    max-width: 52ch;
-    line-height: 1.6;
-    text-wrap: balance;
-    /* At the wall's own gap the line read as one more row of the hang; a
-       pause of its own (~70px wide, ~40px on a phone, as the other pages
-       leave under their opening lines) makes it the caption over the wall. */
+  .gallery-wall > .collection-intro {
     margin-block-end: clamp(1.25rem, 2vw, 1.75rem);
   }
 
@@ -774,7 +753,7 @@
     transition: none;
 
     & .detail-overlay,
-    & .detail-img,
+    & .detail-frame,
     & .gallery-item,
     & .gallery-item img {
       transition: none;
@@ -846,7 +825,21 @@
     height: 100%;
   }
 
-  .detail-img {
+  .gallery-item.has-vignette {
+    position: relative;
+  }
+
+  .has-vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse farthest-corner at 50% 54%,
+      transparent 34%, rgb(0 0 0 / 0.15) 52%, rgb(0 0 0 / 0.58) 76%, black 100%);
+    opacity: 0.2;
+  }
+
+  .detail-frame {
     position: absolute;
     inset: 0;
     z-index: 0;
@@ -866,14 +859,20 @@
     pointer-events: none;
     user-select: none;
 
-    &.is-active {
+    & > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    &:has(> .is-active) {
       z-index: 1;
       opacity: 1;
       pointer-events: auto;
     }
 
     /* A copy being sharpened holds its strength beneath the sharper one. */
-    &.is-under {
+    &:has(> .is-under) {
       opacity: 1;
       transition: none;
     }
@@ -992,7 +991,7 @@
   }
 
   @supports (anchor-name: --print) {
-    .detail-img.is-active {
+    .detail-frame:has(> .is-active) {
       anchor-name: --print;
     }
 
@@ -1135,9 +1134,9 @@
       max-width: var(--measure);
     }
 
-    /* The text pages' lead is set like verse, line by line. */
     & .invocation {
-      line-height: 1.8;
+      font-size: var(--fs-1);
+      line-height: 1.6;
       text-wrap: balance;
       margin-block-end: 3.5rem;
     }
@@ -1150,6 +1149,28 @@
     line-height: 1.7;
     text-wrap: pretty;
     margin-block-end: 1.5rem;
+  }
+
+  .collection-intro {
+    max-width: var(--measure);
+    color: var(--prose-ink);
+    font-family: var(--font-prose);
+    font-weight: 400;
+
+    & > p {
+      margin-block-end: 0;
+      font-size: var(--fs-1);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    & > p + p {
+      margin-block-start: 1em;
+    }
+  }
+
+  .code > .collection-intro {
+    margin-block-end: 3.5rem;
   }
 
   /* Headings inside a text page: a small-caps label over what it names. */
@@ -1209,7 +1230,7 @@
   }
 
   /* ── /poems ──
-     A collection, not an archive: the invocation and one quiet line, then
+     A collection, not an archive: the introduction, then
      the pieces, read slowly. There is no index of years at the top; time is
      marked in the reading instead. Each year opens with its
      figure set large and light, a chapter mark rather than a heading; each
@@ -1218,11 +1239,6 @@
      ornaments; the pace comes from whitespace alone, close to a screen of it
      between pieces and more between years, so one poem is read at a time.
      Each title links to its own poem, the way to pass one on. */
-
-  .poems-note {
-    max-width: 42ch;
-    text-wrap: balance;
-  }
 
   /* The header slides back in on scroll up, so a link to a year or a piece
      lands clear of it either way. */
@@ -1234,7 +1250,7 @@
   .poems-year {
     margin-block-start: clamp(9rem, 30vh, 15rem);
 
-    /* The first year follows the opening line, not a poem: a pause, not a
+    /* The first year follows the introduction, not a poem: a pause, not a
        chapter break. */
     &:first-of-type {
       margin-block-start: clamp(4.5rem, 12vh, 7rem);
@@ -1272,9 +1288,7 @@
     text-box: trim-start cap alphabetic;
   }
 
-  /* The year's title, a line from its own pieces, takes the note role (as
-     the line under the invocation does): a voice beside the poems, a step
-     under the verse, so the margin never competes with what is read. */
+  /* Each year's title quotes a line from one of its poems. */
   .poems-year-title {
     text-wrap: balance;
     margin-block: 0.8rem 0;
@@ -1560,8 +1574,6 @@
     margin-block-start: 1.2rem;
   }
 
-  /* A note in roman, as the English bird names are: it says what the site
-     is, and the italic above it is kept for the page's own voice. */
   .code-desc {
     margin-block-start: 0.35rem;
     max-width: 48ch;
@@ -1574,7 +1586,7 @@
      they are underlined at rest, the lone-link line: among the site's other
      small capitals, which are labels, these are links, and there is no hover
      to say so. With a pointer the line stays bare until one is reached for,
-     so nine Sources don't rule nine lines under the notes. The padding makes
+     so the GitHub links don’t rule nine lines under the notes. The padding makes
      each a 44px target without adding to the gap below; the paragraph's
      own margin is dropped for the same reason. On a phone only its own
      store is left (the script on the page). The line fades in with its
@@ -1584,7 +1596,8 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 1.1em;
-    margin-block: 0;
+    /* Keep links level when one note wraps onto an extra line. */
+    margin-block: auto 0;
     line-height: 1.4;
     font-family: var(--font);
     font-size: var(--fs--2);
@@ -1637,6 +1650,8 @@
      would otherwise have to reach for it, already in its colours. */
   .code-wall > li {
     position: relative;
+    display: flex;
+    flex-direction: column;
     container-type: inline-size;
     scroll-margin-block-start: calc(var(--header-h) + env(safe-area-inset-top) + 1.5rem);
   }
@@ -2082,7 +2097,7 @@
       gap: calc(var(--gap) * 1.6);
     }
 
-    .gallery-intro {
+    .gallery-wall > .collection-intro {
       margin-block-end: 0.5rem;
     }
 
@@ -2107,7 +2122,7 @@
       --view-y: 20dvh;
     }
 
-    .detail-img {
+    .detail-frame {
       inset-block-end: 2.5rem;
     }
 
@@ -2225,7 +2240,7 @@
       --view-y: 6rem;
     }
 
-    .detail-img {
+    .detail-frame {
       inset-block-end: 0;
     }
   }
@@ -2239,7 +2254,7 @@
       margin-block-start: calc(44px + max(1rem, env(safe-area-inset-top)));
     }
 
-    .detail-img {
+    .detail-frame {
       inset: 0;
       width: min(100%, 100cqh * var(--ar), var(--print-width));
     }

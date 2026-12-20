@@ -27,13 +27,13 @@ const last = years[0].year;
 >
   <main id="main-content" class="page-content poems" tabindex="-1">
     <h1 class="sr-only">Poems</h1>
-    <p class="invocation">
-      In the name of Allāh,<br>
-      the Most Gracious, the Most Merciful.
-    </p>
-    <p class="poems-note">
-      Poems from my diaries, {first} to {last}, most of them first written in Swedish.
-    </p>
+    <header class="collection-intro">
+      <p>
+        I’ve spent much of my working life in engineering. I can explain how a phone works.
+        It’s harder to explain how free I feel when I put it away on a Sunday
+        and sit with my children.
+      </p>
+    </header>
 
     {years.map(({ year, title, pieces }) => (
       <section class="poems-year" id={`y${year}`} aria-labelledby={`y${year}-label`}>

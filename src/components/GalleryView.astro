@@ -70,7 +70,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
             id={cell.slug}
             type="button"
             disabled
-            class:list={['gallery-item', cell.early && 'is-early']}
+            class:list={['gallery-item', cell.slug === 'pastoral-hills' && 'has-vignette', cell.early && 'is-early']}
             commandfor="detail-view"
             command="show-modal"
             aria-haspopup="dialog"
@@ -111,23 +111,27 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
   <button class="detail-close" type="button" commandfor="detail-view" command="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="detail-image-wrap">
     <button class="detail-nav-prev" type="button" commandfor="detail-view" command="--prev" aria-label="Previous image"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></button>
-    <img class="detail-img" alt="" draggable="false" aria-hidden="true" />
-    {linked ? (
-      <Image
-        class="detail-img"
-        src={linked.meta}
-        alt={linked.img.title}
-        widths={linked.widths}
-        sizes={viewerSizes(linked.ar, linked.meta.width)}
-        format="avif"
-        quality={AVIF_QUALITY}
-        draggable="false"
-        aria-hidden="true"
-        priority
-      />
-    ) : (
+    <div class="detail-frame">
       <img class="detail-img" alt="" draggable="false" aria-hidden="true" />
-    )}
+    </div>
+    <div class="detail-frame">
+      {linked ? (
+        <Image
+          class="detail-img"
+          src={linked.meta}
+          alt={linked.img.title}
+          widths={linked.widths}
+          sizes={viewerSizes(linked.ar, linked.meta.width)}
+          format="avif"
+          quality={AVIF_QUALITY}
+          draggable="false"
+          aria-hidden="true"
+          priority
+        />
+      ) : (
+        <img class="detail-img" alt="" draggable="false" aria-hidden="true" />
+      )}
+    </div>
     <button class="detail-nav-next" type="button" commandfor="detail-view" command="--next" aria-label="Next image"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span></button>
   </div>
   {/* A museum label for sighted visitors; the status line says the same to
@@ -173,8 +177,10 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
   // The print's proportions and full size go to CSS, which sizes the frame from
   // them: the frame is right before any pixels arrive, whichever copy they are.
   function hang(img: HTMLImageElement, print: Print) {
-    img.style.setProperty('--ar', String(print.ar));
-    img.style.setProperty('--print-width', `${print.fullWidth}px`);
+    const frame = img.parentElement!;
+    frame.classList.toggle('has-vignette', print.item.classList.contains('has-vignette'));
+    frame.style.setProperty('--ar', String(print.ar));
+    frame.style.setProperty('--print-width', `${print.fullWidth}px`);
     img.alt = print.alt;
   }
 
@@ -241,12 +247,14 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
     }
 
     let currentNav = 0;
-    let opener: HTMLButtonElement | undefined;
 
     // Bumped whenever the print changes, so a decode that finishes after the
     // user has moved on can't swap a stale image in.
     let loadToken = 0;
     signal.addEventListener('abort', () => { ++loadToken; }, { once: true });
+    // Back changes the URL before Astro swaps the page. A late image decode
+    // must not replace the destination URL while that navigation is pending.
+    window.addEventListener('popstate', () => { ++loadToken; }, { signal });
 
     // Load the print's right-sized source into a hidden <img>.
     function load(img: HTMLImageElement, print: Print) {
@@ -334,7 +342,6 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       currentNav = index;
       const print = prints[index];
       const token = ++loadToken;
-      opener = fromWall ? print.item : undefined;
       activeImg.classList.remove('is-active', 'is-under');
       nextImg.classList.remove('is-active', 'is-under');
       title.textContent = place.textContent = count.textContent = '';
@@ -352,6 +359,14 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       }
 
       const show = () => {
+        if (token !== loadToken) return;
+        if (fromWall) {
+          // Keep the original wall position and one entry for the entire visit
+          // to the viewer. announce() replaces only the current print's URL.
+          const wall = { ...history.state, scrollX, scrollY, galleryOpener: print.slug };
+          history.replaceState(wall, '');
+          history.pushState({ ...wall, galleryViewer: true }, '', `/${print.slug}/`);
+        }
         overlay!.showModal();
         // Not every engine honours `autofocus` on the dialog yet: hold focus on
         // the dialog rather than its first button.
@@ -370,13 +385,13 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
         const transition = document.startViewTransition({
           update() {
             print.item.style.viewTransitionName = '';
-            openingImage.style.viewTransitionName = 'print';
+            openingImage.parentElement!.style.viewTransitionName = 'print';
             show();
           },
           types: ['print'],
         });
         settled = transition.finished.catch(() => {}).then(() => {
-          openingImage.style.viewTransitionName = '';
+          openingImage.parentElement!.style.viewTransitionName = '';
         });
       } else {
         show();
@@ -398,15 +413,15 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       preloadNeighbours();
     }
 
-    // Back on the wall, you stand in front of the print you were last looking
-    // at: scrolled to it if you walked away from where you opened, and with the
-    // keyboard's focus on it, whichever way you got there.
+    // A shared link has no opening thumbnail or previous wall position.
     function returnToWall() {
-      const { item } = prints[currentNav];
+      const { item } = prints.find(p => p.slug === history.state?.galleryOpener) ?? prints[currentNav];
       item.classList.add('is-visible');
-      const { top, bottom } = item.getBoundingClientRect();
-      if (item !== opener && (top < 0 || bottom > innerHeight)) {
-        item.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (history.state?.galleryOpener) {
+        window.scrollTo({ top: history.state.scrollY, behavior: 'instant' });
+      } else {
+        const { top, bottom } = item.getBoundingClientRect();
+        if (top < 0 || bottom > innerHeight) item.scrollIntoView({ block: 'center', behavior: 'instant' });
       }
       if (document.activeElement !== item) item.focus({ preventScroll: true });
     }
@@ -414,14 +429,15 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
     function closeViewer() {
       if (!overlay!.open) return;
       const { item, thumb } = prints[currentNav];
-      if (!canMorph() || !activeImg.classList.contains('is-active')) {
+      const changedPrint = history.state?.galleryOpener && item.id !== history.state.galleryOpener;
+      if (changedPrint || !canMorph() || !activeImg.classList.contains('is-active')) {
         overlay!.close();
         return;
       }
-      activeImg.style.viewTransitionName = 'print';
+      activeImg.parentElement!.style.viewTransitionName = 'print';
       const transition = document.startViewTransition({
         async update() {
-          activeImg.style.viewTransitionName = '';
+          activeImg.parentElement!.style.viewTransitionName = '';
           overlay!.close();
           returnToWall();
           item.style.viewTransitionName = 'print';
@@ -478,8 +494,12 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       status.textContent = '';
       clearTimeout(idleTimer);
       overlay.classList.remove('is-idle');
-      returnToWall();
-      history.replaceState(history.state, '', '/');
+      if (history.state?.galleryViewer) {
+        history.back();
+      } else {
+        returnToWall();
+        history.replaceState(history.state, '', '/');
+      }
       document.title = main.dataset.wallTitle!;
     }, { signal });
 
@@ -555,6 +575,12 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
     // Enable only when the viewer is ready. With scripting disabled the wall
     // remains readable without opening an empty native dialog.
     for (const item of galleryItems) item.disabled = false;
+
+    // ClientRouter has restored the wall scroll position. Restore keyboard
+    // focus too, without scrolling back to the last print seen in the viewer.
+    if (!history.state?.galleryViewer && history.state?.galleryOpener) {
+      prints.find(p => p.slug === history.state.galleryOpener)?.item.focus({ preventScroll: true });
+    }
 
     // Each print has its own page (/the-lone-boat/): the wall, opened onto
     // it. The viewer keeps that address while the print is open, so it can be

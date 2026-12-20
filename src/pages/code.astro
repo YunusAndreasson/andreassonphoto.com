@@ -31,11 +31,24 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
 
 <BaseLayout title={pageTitle('Code')} description={`Websites and apps by ${PERSON_NAME}, including Open Arabic, Zuhd News and the website for Markaryd’s bird club.`}
   ogImage="/og/code.jpg"
-  ogImageAlt="A black-and-white screenshot of zuhd.news beside the text “I also write code.”">
+  ogImageAlt="A black-and-white screenshot of zuhd.news beside “I also write code prompts.” with “code” crossed out.">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(collectionSchema)} slot="head" />
   <main id="main-content" class="page-content code" tabindex="-1">
     <h1 class="sr-only">Code</h1>
-    <p class="invocation">I also write code.</p>
+    <header class="collection-intro">
+      <p>I also write <s aria-hidden="true">code</s> prompts.</p>
+      <p>
+        Most of my projects start with a question.
+        How do I translate the <a href="#islam-se">prayer times</a> described in the <i lang="ar-Latn">ahadith</i> into lines on a map?
+        Why do I have to grade my own answers when I use <a href="#edenmind">spaced repetition</a>?
+        Could <a href="#qamar360">the moon</a> do the work of a notification?
+      </p>
+      <p>
+        I like figuring things out. I’ll take something apart to see how else I could
+        put it together. I care more about finding something new than about how many
+        people use what I build.
+      </p>
+    </header>
 
     {/* Each site hangs as a print: in black and white on the wall, in its
         own colours when you reach for it. */}
@@ -55,7 +68,9 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
               />
             </span>
             <span class="code-name">{new URL(site.url).hostname}</span>
-            <span class="code-desc">{site.desc}</span>
+            <span class="code-desc">{site.desc.split('*').map((part, index) =>
+              index % 2 ? <i lang="ar-Latn">{part}</i> : part
+            )}</span>
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
           {/* One line of links under the note: the app's stores first, for
@@ -72,7 +87,7 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
             ))}
             {site.repo && (
               <a href={site.repo} rel="noopener noreferrer" target="_blank">
-                <span>Source</span><span class="sr-only"> of {new URL(site.url).hostname} on GitHub (opens in a new tab)</span>
+                <span>GitHub</span><span class="sr-only"> repository for {new URL(site.url).hostname} (opens in a new tab)</span>
               </a>
             )}
           </p>

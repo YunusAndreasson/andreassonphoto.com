@@ -3,7 +3,7 @@
     "id": "islam-se",
     "url": "https://islam.se",
     "repo": "https://github.com/YunusAndreasson/islam.se",
-    "desc": "Essays and answers about Islam in Swedish, with prayer times and a mosque map.",
+    "desc": "I used the signs described in the *ahadith* to map where each prayer time begins across Sweden. We also write in Swedish about our future as Muslims. What does *amānah*, the trust we carry, mean in an age of AI?",
     "app": {
       "ios": "https://apps.apple.com/se/app/islam-se/id6774383118",
       "android": "https://play.google.com/store/apps/details?id=se.islam.mobile"
@@ -17,7 +17,7 @@
     "id": "open-arabic",
     "url": "https://openarabic.io",
     "repo": "https://github.com/YunusAndreasson/openarabic.io",
-    "desc": "Classical Arabic texts with English translations. You can listen to each word and save it for practice.",
+    "desc": "Even if you can sound out the *Qur’an*, reading a book in Arabic can feel like a leap. Start with a story from the Islamic classics. Read as far as you can in Arabic, then tap for English when you need it.",
     "app": {
       "ios": "https://apps.apple.com/app/openarabic/id1594031029",
       "android": "https://play.google.com/store/apps/details?id=com.edenmind.OpenArabic"
@@ -29,7 +29,7 @@
     "id": "al-ibadah",
     "url": "https://al-ibadah.com",
     "repo": "https://github.com/YunusAndreasson/al-ibadah.com",
-    "desc": "Scholars’ answers to questions about Islam, translated into Swedish.",
+    "desc": "When I look up a ruling on a matter of faith, I want to know who gave it and why. Al-Ibadah collects answers from established Muslim scholars, translated into Swedish with sources you can check.",
     "image": "../../assets/code/al-ibadah.jpg",
     "captureTheme": "dark",
     "dark": true,
@@ -39,7 +39,7 @@
     "id": "zuhd-news",
     "url": "https://zuhd.news",
     "repo": "https://github.com/YunusAndreasson/zuhd.news",
-    "desc": "Two weeks of world news plotted on a globe.",
+    "desc": "During the genocide in Gaza, I kept wondering how journalists could rely more on data and leave less room for bias. That question led me to build Zuhd News, where you can explore world news on a globe.",
     "app": {
       "ios": "https://apps.apple.com/app/zuhd-news/id6760964753",
       "android": "https://play.google.com/store/apps/details?id=news.zuhd.app"
@@ -52,7 +52,11 @@
     "id": "qamar360",
     "url": "https://qamar360.com",
     "repo": "https://github.com/YunusAndreasson/qamar360.com",
-    "desc": "Daily practices from the Sunnah, grouped by prayer time.",
+    "app": {
+      "ios": "https://apps.apple.com/app/id6797297008",
+      "android": "https://play.google.com/store/apps/details?id=com.qamar360.app"
+    },
+    "desc": "What if the moon could take the place of streaks and alerts? Tie a habit to a daily prayer, like reading a page of the *Qur’an* after *Fajr*. Each time you do, you fill in more of a 360° circle for that *Hijri* month.",
     "image": "../../assets/code/qamar360.jpg",
     "dark": true,
     "order": 5
@@ -60,8 +64,9 @@
   {
     "id": "edenmind",
     "url": "https://edenmind.com",
-    "desc": "Articles on science and history, with questions you answer out loud.",
+    "desc": "The part of spaced repetition I find awkward is grading myself. In EdenMind, you answer questions aloud about what you’ve read. Your phone transcribes each answer and grades it locally using a small language model.",
     "app": {
+      "ios": "https://apps.apple.com/app/id1451644685",
       "android": "https://play.google.com/store/apps/details?id=com.edenmind.mobile"
     },
     "image": "../../assets/code/edenmind.jpg",
@@ -73,7 +78,7 @@
     "id": "mygjakova",
     "url": "https://mygjakova.com",
     "repo": "https://github.com/YunusAndreasson/mygjakova.com",
-    "desc": "A guide to the old bazaar and mosques of Gjakova, Kosovo.",
+    "desc": "In Gjakova, I was struck by how well people knew their town’s history. I rarely hear it told in such detail back home in Sweden. Those conversations inspired these reflections on the old town.",
     "image": "../../assets/code/mygjakova.jpg",
     "captureTheme": "auto-dark",
     "dark": true,
@@ -85,7 +90,7 @@
     "repo": "https://github.com/YunusAndreasson/markarydsfagelklubb.nu",
     "capture": "https://mafk-web.jonas-268.workers.dev/",
     "captureTheme": "dark",
-    "desc": "Sightings and field trips from the bird club in Markaryd, Sweden.",
+    "desc": "I took up birdwatching as a child. It shaped the way I see the world, and a morning out with binoculars still clears my head. Our club in Markaryd uses this site to share sightings and plan field trips.",
     "app": {
       "ios": "https://apps.apple.com/se/app/id6778564624",
       "android": "https://play.google.com/store/apps/details?id=nu.markarydsfagelklubb.mafk"
@@ -98,7 +103,7 @@
     "id": "safina",
     "url": "https://safina.run",
     "repo": "https://github.com/YunusAndreasson/safina",
-    "desc": "A terminal tool for checking Kubernetes clusters and fixing problems. AI agents can use it too.",
+    "desc": "I built Safina for the fun of seeing how far I could push Go. It lets you explore Kubernetes clusters from the terminal. My favourite part is shaving milliseconds off the time it takes the screen to respond to a keystroke.",
     "image": "../../assets/code/safina.jpg",
     "dark": true,
     "order": 9
@@ -108,7 +113,7 @@
     "url": "https://bismillah.ink",
     "repo": "https://github.com/YunusAndreasson/bismillah",
     "captureTheme": "dark",
-    "desc": "A writing app that saves plain Markdown files. It checks English and Arabic spelling offline.",
+    "desc": "I wanted to bring the quiet of a typewriter to writing in English and Arabic. In Bismillah, you can dim everything except the sentence you’re writing. There are no AI prompts. The next sentence is yours.",
     "image": "../../assets/code/bismillah.jpg",
     "dark": true,
     "order": 10

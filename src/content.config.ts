@@ -92,14 +92,14 @@ const code = defineCollection({
     capture: z.url().optional(),
     // Request the site's dark theme or use Chromium's automatic darkening.
     captureTheme: z.enum(['dark', 'auto-dark']).optional(),
-    // The public repository, when there is one; it hangs as "Source" on the
-    // name's line, right-aligned.
+    // The GitHub link below the description, alongside the app stores.
     repo: z.url().optional(),
-    desc: z.string(),
+    // Asterisks mark transliterated Arabic terms in the English copy.
+    desc: z.string().regex(/^[^*]*(?:\*[^*]+\*[^*]*)*$/),
     // The site's phone app, when it has one: its store listings, hung as one
     // small-caps line under the note. Its code is reached through `repo`:
     // where the app has a repository of its own, the site's README links it,
-    // so each site keeps a single Source.
+    // so each site keeps a single GitHub link.
     app: z.object({
       ios: z.url().optional(),
       android: z.url().optional(),

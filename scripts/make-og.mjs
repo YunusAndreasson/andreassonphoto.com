@@ -217,7 +217,7 @@ const cards = [
   ['code', page('Code', `
     <main>
       <div class="text">
-        <p class="lead">I also write code.</p>
+        <p class="lead" style="font-style: normal">I also write<br><s>code</s> prompts.</p>
       </div>
       <div class="print" style="width: 620px; aspect-ratio: 1440 / 900">
         <img src="${asset('src/assets/code/zuhd-news.jpg')}" alt="" style="filter: grayscale(1)">

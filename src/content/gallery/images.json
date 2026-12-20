@@ -66,24 +66,13 @@
     "edgeColor": "#f3f3f3"
   },
   {
-    "id": "20_morning_reflections",
-    "file": "../../assets/gallery_bw/20_morning_reflections.jpg",
-    "title": "Morning Reflections",
-    "tone": "mid",
-    "aspect": "portrait",
-    "featured": false,
-    "order": 7,
-    "row": 3,
-    "edgeColor": "#4d4d4d"
-  },
-  {
     "id": "12_man_and_pigeons",
     "file": "../../assets/gallery_bw/12_man_and_pigeons.jpg",
     "title": "Man and Pigeons",
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 8,
+    "order": 7,
     "row": 4,
     "edgeColor": "#202020"
   },
@@ -94,7 +83,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 9,
+    "order": 8,
     "row": 4,
     "edgeColor": "#0d0d0d"
   },
@@ -105,7 +94,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 10,
+    "order": 9,
     "row": 5,
     "edgeColor": "#373737"
   },
@@ -116,20 +105,20 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 11,
+    "order": 10,
     "row": 6,
     "edgeColor": "#030303"
   },
   {
-    "id": "59_snowy_forest",
-    "file": "../../assets/gallery_bw/59_snowy_forest.jpg",
-    "title": "Snowy Forest",
+    "id": "66_night_alley",
+    "file": "../../assets/gallery_bw/66_night_alley.jpg",
+    "title": "Night Alley",
     "tone": "dark",
-    "aspect": "square",
+    "aspect": "portrait",
     "featured": true,
-    "order": 12,
+    "order": 11,
     "row": 6,
-    "edgeColor": "#414141"
+    "edgeColor": "#0a0a0a"
   },
   {
     "id": "10_two_posts",
@@ -138,7 +127,7 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": true,
-    "order": 13,
+    "order": 12,
     "row": 7,
     "edgeColor": "#f7f7f7"
   },
@@ -149,7 +138,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 14,
+    "order": 13,
     "row": 7,
     "edgeColor": "#050505"
   },
@@ -160,31 +149,9 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 15,
+    "order": 14,
     "row": 7,
     "edgeColor": "#fefefe"
-  },
-  {
-    "id": "45_light_in_alley",
-    "file": "../../assets/gallery_bw/45_light_in_alley.jpg",
-    "title": "Light in Alley",
-    "tone": "dark",
-    "aspect": "landscape",
-    "featured": true,
-    "order": 16,
-    "row": 8,
-    "edgeColor": "#1b1b1b"
-  },
-  {
-    "id": "85_two_lights_one_pole",
-    "file": "../../assets/gallery_bw/85_two_lights_one_pole.jpg",
-    "title": "Two Lights, One Pole",
-    "tone": "dark",
-    "aspect": "portrait",
-    "featured": true,
-    "order": 17,
-    "row": 8,
-    "edgeColor": "#292929"
   },
   {
     "id": "54_barn_in_snow",
@@ -193,8 +160,8 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 18,
-    "row": 9,
+    "order": 15,
+    "row": 8,
     "edgeColor": "#ffffff"
   },
   {
@@ -204,19 +171,19 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 19,
-    "row": 9,
+    "order": 16,
+    "row": 8,
     "edgeColor": "#272727"
   },
   {
     "id": "11_geese_in_mist",
-    "file": "../../assets/gallery_bw/11_geese_in_mist.jpg",
+    "file": "../../assets/gallery_bw/11_geese_in_mist.png",
     "title": "Geese in Mist",
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 20,
-    "row": 10,
+    "order": 17,
+    "row": 9,
     "edgeColor": "#3c3c3c"
   },
   {
@@ -226,8 +193,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 21,
-    "row": 11,
+    "order": 18,
+    "row": 10,
     "edgeColor": "#252525"
   },
   {
@@ -237,8 +204,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 22,
-    "row": 11,
+    "order": 19,
+    "row": 10,
     "edgeColor": "#5a5a5a"
   },
   {
@@ -248,8 +215,8 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 23,
-    "row": 11,
+    "order": 20,
+    "row": 10,
     "edgeColor": "#373737"
   },
   {
@@ -259,8 +226,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 24,
-    "row": 12,
+    "order": 21,
+    "row": 11,
     "edgeColor": "#141414"
   },
   {
@@ -270,8 +237,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 25,
-    "row": 12,
+    "order": 22,
+    "row": 11,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -281,8 +248,8 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 26,
-    "row": 13,
+    "order": 23,
+    "row": 12,
     "edgeColor": "#717171"
   },
   {
@@ -292,8 +259,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 27,
-    "row": 13,
+    "order": 24,
+    "row": 12,
     "edgeColor": "#787878"
   },
   {
@@ -303,8 +270,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 28,
-    "row": 14,
+    "order": 25,
+    "row": 13,
     "edgeColor": "#303030"
   },
   {
@@ -314,8 +281,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 29,
-    "row": 14,
+    "order": 26,
+    "row": 13,
     "edgeColor": "#0b0b0b"
   },
   {
@@ -325,8 +292,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 30,
-    "row": 15,
+    "order": 27,
+    "row": 14,
     "edgeColor": "#474747"
   },
   {
@@ -336,8 +303,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 31,
-    "row": 16,
+    "order": 28,
+    "row": 15,
     "edgeColor": "#171717"
   },
   {
@@ -347,8 +314,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 32,
-    "row": 16,
+    "order": 29,
+    "row": 15,
     "edgeColor": "#151515"
   },
   {
@@ -358,8 +325,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 33,
-    "row": 16,
+    "order": 30,
+    "row": 15,
     "edgeColor": "#131313"
   },
   {
@@ -369,8 +336,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 34,
-    "row": 17,
+    "order": 31,
+    "row": 16,
     "edgeColor": "#222222"
   },
   {
@@ -380,8 +347,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 35,
-    "row": 17,
+    "order": 32,
+    "row": 16,
     "edgeColor": "#232323"
   },
   {
@@ -391,8 +358,8 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 36,
-    "row": 18,
+    "order": 33,
+    "row": 17,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -402,8 +369,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 37,
-    "row": 18,
+    "order": 34,
+    "row": 17,
     "edgeColor": "#1e1e1e"
   },
   {
@@ -413,8 +380,8 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 38,
-    "row": 18,
+    "order": 35,
+    "row": 17,
     "edgeColor": "#373737"
   },
   {
@@ -424,8 +391,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 39,
-    "row": 19,
+    "order": 36,
+    "row": 18,
     "edgeColor": "#444444"
   },
   {
@@ -435,8 +402,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 40,
-    "row": 19,
+    "order": 37,
+    "row": 18,
     "edgeColor": "#040404"
   },
   {
@@ -446,8 +413,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 41,
-    "row": 19,
+    "order": 38,
+    "row": 18,
     "edgeColor": "#232323"
   },
   {
@@ -457,8 +424,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 42,
-    "row": 20,
+    "order": 39,
+    "row": 19,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -468,8 +435,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 43,
-    "row": 20,
+    "order": 40,
+    "row": 19,
     "edgeColor": "#2f2f2f"
   },
   {
@@ -479,8 +446,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 44,
-    "row": 21,
+    "order": 41,
+    "row": 20,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -490,8 +457,8 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 45,
-    "row": 21,
+    "order": 42,
+    "row": 20,
     "edgeColor": "#d4d4d4"
   },
   {
@@ -501,8 +468,8 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 46,
-    "row": 21,
+    "order": 43,
+    "row": 20,
     "edgeColor": "#383838"
   },
   {
@@ -512,8 +479,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 47,
-    "row": 22,
+    "order": 44,
+    "row": 21,
     "edgeColor": "#353535"
   },
   {
@@ -523,8 +490,8 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 48,
-    "row": 23,
+    "order": 45,
+    "row": 22,
     "edgeColor": "#a0a0a0"
   },
   {
@@ -534,8 +501,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 49,
-    "row": 23,
+    "order": 46,
+    "row": 22,
     "edgeColor": "#090909"
   },
   {
@@ -545,8 +512,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 50,
-    "row": 23,
+    "order": 47,
+    "row": 22,
     "edgeColor": "#3b3b3b"
   },
   {
@@ -556,8 +523,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 51,
-    "row": 24,
+    "order": 48,
+    "row": 23,
     "edgeColor": "#5e5e5e"
   },
   {
@@ -567,31 +534,9 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 52,
-    "row": 24,
+    "order": 49,
+    "row": 23,
     "edgeColor": "#1c1c1c"
-  },
-  {
-    "id": "56_hepatica",
-    "file": "../../assets/gallery_bw/56_hepatica.jpg",
-    "title": "Hepatica",
-    "tone": "dark",
-    "aspect": "landscape",
-    "featured": true,
-    "order": 53,
-    "row": 25,
-    "edgeColor": "#070707"
-  },
-  {
-    "id": "66_night_alley",
-    "file": "../../assets/gallery_bw/66_night_alley.jpg",
-    "title": "Night Alley",
-    "tone": "dark",
-    "aspect": "portrait",
-    "featured": true,
-    "order": 54,
-    "row": 25,
-    "edgeColor": "#0a0a0a"
   },
   {
     "id": "74_beyond_the_ridge",
@@ -600,8 +545,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 55,
-    "row": 26,
+    "order": 50,
+    "row": 24,
     "edgeColor": "#787878"
   },
   {
@@ -611,8 +556,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 56,
-    "row": 27,
+    "order": 51,
+    "row": 25,
     "edgeColor": "#0a0a0a"
   },
   {
@@ -622,8 +567,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 57,
-    "row": 27,
+    "order": 52,
+    "row": 25,
     "edgeColor": "#090909"
   },
   {
@@ -633,8 +578,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 58,
-    "row": 28,
+    "order": 53,
+    "row": 26,
     "edgeColor": "#191919"
   },
   {
@@ -644,8 +589,8 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 59,
-    "row": 28,
+    "order": 54,
+    "row": 26,
     "edgeColor": "#e3e3e3"
   },
   {
@@ -655,8 +600,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 60,
-    "row": 29,
+    "order": 55,
+    "row": 27,
     "edgeColor": "#646464"
   },
   {
@@ -666,8 +611,8 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 61,
-    "row": 30,
+    "order": 56,
+    "row": 28,
     "edgeColor": "#fafafa"
   },
   {
@@ -677,8 +622,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 62,
-    "row": 30,
+    "order": 57,
+    "row": 28,
     "edgeColor": "#202020"
   },
   {
@@ -688,8 +633,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 63,
-    "row": 31,
+    "order": 58,
+    "row": 29,
     "edgeColor": "#2e2e2e"
   },
   {
@@ -699,8 +644,8 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 64,
-    "row": 31,
+    "order": 59,
+    "row": 29,
     "edgeColor": "#535353"
   },
   {
@@ -710,8 +655,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 65,
-    "row": 32,
+    "order": 60,
+    "row": 30,
     "edgeColor": "#040404"
   },
   {
@@ -721,8 +666,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 66,
-    "row": 32,
+    "order": 61,
+    "row": 30,
     "edgeColor": "#000000"
   },
   {
@@ -732,20 +677,9 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 67,
-    "row": 32,
+    "order": 62,
+    "row": 30,
     "edgeColor": "#1b1b1b"
-  },
-  {
-    "id": "58_mist_at_dawn",
-    "file": "../../assets/gallery_bw/58_mist_at_dawn.jpg",
-    "title": "Mist at Dawn",
-    "tone": "dark",
-    "aspect": "landscape",
-    "featured": true,
-    "order": 68,
-    "row": 33,
-    "edgeColor": "#0f0f0f"
   },
   {
     "id": "18_white_anemones",
@@ -754,8 +688,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": false,
-    "order": 69,
-    "row": 34,
+    "order": 63,
+    "row": 31,
     "edgeColor": "#101010"
   },
   {
@@ -765,8 +699,8 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 70,
-    "row": 34,
+    "order": 64,
+    "row": 31,
     "edgeColor": "#2f2f2f"
   },
   {
@@ -776,8 +710,8 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 71,
-    "row": 35,
+    "order": 65,
+    "row": 32,
     "edgeColor": "#0b0b0b"
   },
   {
@@ -787,20 +721,9 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 72,
-    "row": 35,
+    "order": 66,
+    "row": 32,
     "edgeColor": "#060606"
-  },
-  {
-    "id": "81_best_day_ever",
-    "file": "../../assets/gallery_bw/81_best_day_ever.jpg",
-    "title": "Best Day Ever",
-    "tone": "dark",
-    "aspect": "landscape",
-    "featured": true,
-    "order": 73,
-    "row": 35,
-    "edgeColor": "#242424"
   },
   {
     "id": "01_pilgrims_at_night",
@@ -809,8 +732,8 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 74,
-    "row": 36,
+    "order": 67,
+    "row": 33,
     "edgeColor": "#171717"
   },
   {
@@ -820,8 +743,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 75,
-    "row": 36,
+    "order": 68,
+    "row": 33,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -831,8 +754,8 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 76,
-    "row": 37,
+    "order": 69,
+    "row": 34,
     "edgeColor": "#0e0e0e"
   }
 ]
