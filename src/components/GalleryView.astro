@@ -94,12 +94,6 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
   ))}
 </main>
 
-<button type="button" class="back-to-top" aria-label="Back to top" hidden>
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 20V4m-7 7 7-7 7 7" />
-  </svg>
-</button>
-
 {/* Every control here is declarative: invoker commands (command/commandfor)
     arrive as `command` events on the dialog, including the two custom ones
     (--prev/--next), and the script carries them out. `autofocus` focuses the

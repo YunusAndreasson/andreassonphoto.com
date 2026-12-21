@@ -99,6 +99,8 @@ const page = (here, body, script = '') => `<!doctype html>
     text-decoration: underline 1px color-mix(in oklab, #f4f2ec 55%, transparent); text-underline-offset: 7px;
   }
   main { flex: 1; min-height: 0; display: flex; align-items: center; gap: 88px; padding-top: 28px; }
+  /* A tall poem fills its card: keep its title clear of the name above it. */
+  main.poem { padding-top: 56px; }
   .text { flex: 1; }
   .lead { font-style: italic; font-size: 40px; line-height: 1.45; }
   .title { font-family: Cormorant, serif; font-weight: 500; font-size: 62px; line-height: 1; }
@@ -164,7 +166,7 @@ function poemCard(piece) {
   </script>`;
   return page(
     'Poems',
-    `<main><div class="text">
+    `<main class="poem"><div class="text">
       <p class="title">${esc(piece.title)}</p>
       <p class="date">${month(piece.date)} ${piece.date.slice(0, 4)}</p>
       <div class="verse${prose ? ' is-prose' : ''}">${stanzas.join('')}</div>

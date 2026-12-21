@@ -25,6 +25,11 @@ const rarities = groups.reduce((sum, group) => sum + group.rare, 0);
 // Ibises" → herons-storks-ibises; a bird keeps its id, the Latin name.
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 
+// The names too long for a phone's column break where the compound joins, by a
+// soft hyphen: a browser without a Swedish dictionary cuts the last letters
+// loose (Halsbandsflugsnappa|re), and one with it can split a "ck".
+const breakable = (name: string) => name.replace(/(?<=\p{L})(flugsnappare|trädkrypare|snäppa)$/u, '\u00AD$1');
+
 // The few birds that appear elsewhere on the site. Most were gone before the
 // camera was up, so the list is names; these open onto where they stayed.
 const elsewhere: Record<string, { href: string; label: string }> = {
@@ -90,7 +95,7 @@ const collectionSchema = collectionPageSchema(
           <ul class="bird-list">
             {group.birds.map((bird) => (
               <li class:list={['bird', { 'is-rare': !bird.regular }]} id={bird.id}>
-                <span class="bird-sv" lang="sv">{bird.sv}{!bird.regular && <span class="sr-only" lang="en"> (a rarity)</span>}</span>
+                <span class="bird-sv" lang="sv">{breakable(bird.sv)}{!bird.regular && <span class="sr-only" lang="en"> (a rarity)</span>}</span>
                 <span class="bird-meta">{bird.en.replaceAll("'", '’')}<i lang="la">{bird.la}</i></span>
                 {elsewhere[bird.id] && <a class="bird-elsewhere" href={elsewhere[bird.id].href}>{elsewhere[bird.id].label}</a>}
               </li>

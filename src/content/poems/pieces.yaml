@@ -8,7 +8,9 @@
 
     Restrain.
     Refrain.
-    Remain human.
+    Remain.
+
+    Human.
 
 - id: asphalt
   title: Asphalt
@@ -19,7 +21,7 @@
     and get coffee.
 
     Ẓuhr and ‘Aṣr.
-    Milk. No sugar.
+    Milk without sugar.
 
     But there is a sweetness
     in touching the asphalt,
@@ -168,9 +170,6 @@
     I missed her,
     and it was so good to come home.
 
-    Now I am so much older,
-    and I need to be strong.
-
 - id: stay
   title: Stay
   date: 2023-02
@@ -282,15 +281,6 @@
     It turned out
     it was not a silver calla.
 
-- id: colours-we-cannot-see
-  title: Colours We Cannot See
-  date: 2020-05
-  text: |-
-    If there are colours other animals can see
-    but we cannot,
-    what else has Allāh created
-    that we cannot see?
-
 - id: the-plastic-bag
   title: The Plastic Bag
   date: 2019-12
@@ -298,7 +288,7 @@
     Worry feels like a plastic bag
     filled with water,
     with small holes I cannot find,
-    and the water keeps running out.
+    and the water keeps leaking out.
 
 - id: the-maze
   title: The Maze

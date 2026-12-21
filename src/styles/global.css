@@ -680,35 +680,59 @@
     }
   }
 
-  /* ── Detail View (native <dialog>) ── */
+  /* Shown with the header, on turning back, and at the end of a page (the
+     script in BaseLayout). The tap target is a little larger than the circle. */
+  .back-to-top {
+    position: fixed;
+    inset-inline-end: calc(0.75rem + env(safe-area-inset-right));
+    inset-block-end: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--prose-ink);
+    cursor: pointer;
 
-  @media screen {
-    .back-to-top:not([hidden]) {
-      position: fixed;
-      inset-inline-end: calc(1rem + env(safe-area-inset-right));
-      inset-block-end: calc(1rem + env(safe-area-inset-bottom));
-      z-index: 10;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 1px solid rgb(255 255 255 / 0.3);
-      border-radius: 50%;
-      background: rgb(var(--scrim) / 0.72);
-      color: var(--prose-ink);
-      cursor: pointer;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      z-index: -1;
+      border: 1px solid rgb(255 255 255 / 0.22);
+      border-radius: inherit;
+      background: rgb(var(--scrim) / 0.6);
+      backdrop-filter: blur(6px);
+    }
 
-      &:is(:hover, :focus-visible) {
-        background: var(--viewer-bg);
-        color: var(--ink-bright);
+    &[hidden] {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    &:is(:hover, :focus-visible)::before {
+      background: var(--viewer-bg);
+      border-color: rgb(255 255 255 / 0.45);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 180ms ease, visibility 180ms;
+
+      &::before {
+        transition: background-color 180ms ease, border-color 180ms ease;
       }
+    }
+
+    @media print {
+      display: none;
     }
   }
 
-  @media print {
-    .back-to-top { display: none; }
-  }
+  /* ── Detail View (native <dialog>) ── */
 
   /* Stepping up to a print (the script in GalleryView): the print itself travels
      between its place on the wall and the viewer, one view transition named
@@ -1167,6 +1191,12 @@
     & > p + p {
       margin-block-start: 1em;
     }
+
+    /* A lead of one short paragraph evens its lines, so none ends on a lone
+       word (Firefox has no text-wrap: pretty). */
+    & > p:only-child {
+      text-wrap: balance;
+    }
   }
 
   .code > .collection-intro {
@@ -1226,7 +1256,7 @@
     max-width: 38ch;
     margin-block-start: 1.75rem;
     font-style: normal;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   /* ── /poems ──
@@ -1974,9 +2004,12 @@
   .bird-sv {
     line-height: 1.25;
     text-wrap: balance;
-    /* Swedish compounds can exceed a phone column. Use the element's lang
-       for hyphenation, with wrapping as a fallback when no dictionary exists. */
+    /* Swedish compounds can exceed a phone column. The longest carry a soft
+       hyphen at the joint (birds.astro); for the rest, at larger text sizes,
+       use the element's lang, never leaving a stub ("bec-kasinsnäppa"), with
+       wrapping as a fallback when no dictionary exists. */
     hyphens: auto;
+    hyphenate-limit-chars: 10 6 5;
     overflow-wrap: anywhere;
   }
 
