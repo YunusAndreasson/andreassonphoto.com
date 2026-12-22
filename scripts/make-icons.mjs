@@ -3,8 +3,8 @@
 // it if the wall colour changes: node scripts/make-icons.mjs
 import sharp from 'sharp';
 
-const WALL = '#4f4d49';
-const INK = '#d3d0c8';
+const WALL = '#504d49';
+const INK = '#d4cfc9';
 
 for (const [file, size] of [
   ['apple-touch-icon.png', 180],

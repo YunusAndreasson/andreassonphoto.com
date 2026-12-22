@@ -6,8 +6,6 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": true,
-    "order": 1,
-    "row": 1,
     "edgeColor": "#adadad"
   },
   {
@@ -17,8 +15,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 2,
-    "row": 1,
     "edgeColor": "#0a0a0a"
   },
   {
@@ -28,8 +24,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 3,
-    "row": 2,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -39,8 +33,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 4,
-    "row": 2,
     "edgeColor": "#090909"
   },
   {
@@ -50,8 +42,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 5,
-    "row": 2,
     "edgeColor": "#4b4b4b"
   },
   {
@@ -61,8 +51,6 @@
     "tone": "light",
     "aspect": "landscape",
     "featured": true,
-    "order": 6,
-    "row": 3,
     "edgeColor": "#f3f3f3"
   },
   {
@@ -72,8 +60,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 7,
-    "row": 4,
     "edgeColor": "#202020"
   },
   {
@@ -83,8 +69,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 8,
-    "row": 4,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -94,8 +78,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 9,
-    "row": 5,
     "edgeColor": "#373737"
   },
   {
@@ -105,8 +87,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 10,
-    "row": 6,
     "edgeColor": "#030303"
   },
   {
@@ -116,8 +96,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 11,
-    "row": 6,
     "edgeColor": "#0a0a0a"
   },
   {
@@ -127,8 +105,6 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": true,
-    "order": 12,
-    "row": 7,
     "edgeColor": "#f7f7f7"
   },
   {
@@ -138,8 +114,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 13,
-    "row": 7,
     "edgeColor": "#050505"
   },
   {
@@ -149,8 +123,6 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 14,
-    "row": 7,
     "edgeColor": "#fefefe"
   },
   {
@@ -160,8 +132,6 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 15,
-    "row": 8,
     "edgeColor": "#ffffff"
   },
   {
@@ -171,8 +141,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 16,
-    "row": 8,
     "edgeColor": "#272727"
   },
   {
@@ -182,8 +150,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 17,
-    "row": 9,
     "edgeColor": "#3c3c3c"
   },
   {
@@ -193,8 +159,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 18,
-    "row": 10,
     "edgeColor": "#252525"
   },
   {
@@ -204,8 +168,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 19,
-    "row": 10,
     "edgeColor": "#5a5a5a"
   },
   {
@@ -215,8 +177,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 20,
-    "row": 10,
     "edgeColor": "#373737"
   },
   {
@@ -226,8 +186,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 21,
-    "row": 11,
     "edgeColor": "#141414"
   },
   {
@@ -237,8 +195,6 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 22,
-    "row": 11,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -248,8 +204,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 23,
-    "row": 12,
     "edgeColor": "#717171"
   },
   {
@@ -259,8 +213,6 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 24,
-    "row": 12,
     "edgeColor": "#787878"
   },
   {
@@ -270,8 +222,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 25,
-    "row": 13,
     "edgeColor": "#303030"
   },
   {
@@ -281,8 +231,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 26,
-    "row": 13,
     "edgeColor": "#0b0b0b"
   },
   {
@@ -292,8 +240,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 27,
-    "row": 14,
     "edgeColor": "#474747"
   },
   {
@@ -303,8 +249,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 28,
-    "row": 15,
     "edgeColor": "#171717"
   },
   {
@@ -314,8 +258,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 29,
-    "row": 15,
     "edgeColor": "#151515"
   },
   {
@@ -325,8 +267,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 30,
-    "row": 15,
     "edgeColor": "#131313"
   },
   {
@@ -336,8 +276,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 31,
-    "row": 16,
     "edgeColor": "#222222"
   },
   {
@@ -347,8 +285,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 32,
-    "row": 16,
     "edgeColor": "#232323"
   },
   {
@@ -358,8 +294,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "order": 33,
-    "row": 17,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -369,8 +303,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 34,
-    "row": 17,
     "edgeColor": "#1e1e1e"
   },
   {
@@ -380,8 +312,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 35,
-    "row": 17,
     "edgeColor": "#373737"
   },
   {
@@ -391,8 +321,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 36,
-    "row": 18,
     "edgeColor": "#444444"
   },
   {
@@ -402,8 +330,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 37,
-    "row": 18,
     "edgeColor": "#040404"
   },
   {
@@ -413,8 +339,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 38,
-    "row": 18,
     "edgeColor": "#232323"
   },
   {
@@ -424,8 +348,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 39,
-    "row": 19,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -435,8 +357,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 40,
-    "row": 19,
     "edgeColor": "#2f2f2f"
   },
   {
@@ -446,8 +366,6 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 41,
-    "row": 20,
     "edgeColor": "#3d3d3d"
   },
   {
@@ -457,8 +375,6 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 42,
-    "row": 20,
     "edgeColor": "#d4d4d4"
   },
   {
@@ -468,8 +384,6 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "order": 43,
-    "row": 20,
     "edgeColor": "#383838"
   },
   {
@@ -479,8 +393,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 44,
-    "row": 21,
     "edgeColor": "#353535"
   },
   {
@@ -490,8 +402,6 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 45,
-    "row": 22,
     "edgeColor": "#a0a0a0"
   },
   {
@@ -501,8 +411,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "order": 46,
-    "row": 22,
     "edgeColor": "#090909"
   },
   {
@@ -512,8 +420,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 47,
-    "row": 22,
     "edgeColor": "#3b3b3b"
   },
   {
@@ -523,8 +429,6 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 48,
-    "row": 23,
     "edgeColor": "#5e5e5e"
   },
   {
@@ -534,8 +438,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 49,
-    "row": 23,
     "edgeColor": "#1c1c1c"
   },
   {
@@ -545,8 +447,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 50,
-    "row": 24,
     "edgeColor": "#787878"
   },
   {
@@ -556,8 +456,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 51,
-    "row": 25,
     "edgeColor": "#0a0a0a"
   },
   {
@@ -567,8 +465,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 52,
-    "row": 25,
     "edgeColor": "#090909"
   },
   {
@@ -578,8 +474,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 53,
-    "row": 26,
     "edgeColor": "#191919"
   },
   {
@@ -589,8 +483,6 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "order": 54,
-    "row": 26,
     "edgeColor": "#e3e3e3"
   },
   {
@@ -600,8 +492,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 55,
-    "row": 27,
     "edgeColor": "#646464"
   },
   {
@@ -611,8 +501,6 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "order": 56,
-    "row": 28,
     "edgeColor": "#fafafa"
   },
   {
@@ -622,8 +510,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 57,
-    "row": 28,
     "edgeColor": "#202020"
   },
   {
@@ -633,8 +519,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 58,
-    "row": 29,
     "edgeColor": "#2e2e2e"
   },
   {
@@ -644,8 +528,6 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "order": 59,
-    "row": 29,
     "edgeColor": "#535353"
   },
   {
@@ -655,8 +537,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 60,
-    "row": 30,
     "edgeColor": "#040404"
   },
   {
@@ -666,8 +546,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "order": 61,
-    "row": 30,
     "edgeColor": "#000000"
   },
   {
@@ -677,8 +555,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "order": 62,
-    "row": 30,
     "edgeColor": "#1b1b1b"
   },
   {
@@ -688,8 +564,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": false,
-    "order": 63,
-    "row": 31,
     "edgeColor": "#101010"
   },
   {
@@ -699,8 +573,6 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "order": 64,
-    "row": 31,
     "edgeColor": "#2f2f2f"
   },
   {
@@ -710,8 +582,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 65,
-    "row": 32,
     "edgeColor": "#0b0b0b"
   },
   {
@@ -721,8 +591,6 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "order": 66,
-    "row": 32,
     "edgeColor": "#060606"
   },
   {
@@ -732,8 +600,6 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "order": 67,
-    "row": 33,
     "edgeColor": "#171717"
   },
   {
@@ -743,8 +609,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 68,
-    "row": 33,
     "edgeColor": "#0d0d0d"
   },
   {
@@ -754,8 +618,6 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "order": 69,
-    "row": 34,
     "edgeColor": "#0e0e0e"
   }
 ]

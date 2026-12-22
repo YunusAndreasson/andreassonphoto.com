@@ -84,8 +84,8 @@ const page = (here, body, script = '') => `<!doctype html>
   body {
     width: ${W}px; height: ${H}px; padding: 64px 88px 72px;
     display: flex; flex-direction: column;
-    background: linear-gradient(180deg, #57554f 0%, #4f4d49 ${H * 0.45}px);
-    color: #f1eee7; font-family: Garamond, serif;
+    background: linear-gradient(180deg, #585551 0%, #504d49 ${H * 0.45}px);
+    color: #f2ede7; font-family: Garamond, serif;
     font-kerning: normal; font-variant-ligatures: common-ligatures contextual;
     font-variant-numeric: lining-nums; text-wrap: balance;
   }
@@ -106,7 +106,7 @@ const page = (here, body, script = '') => `<!doctype html>
   .title { font-family: Cormorant, serif; font-weight: 500; font-size: 62px; line-height: 1; }
   .date, .caption, .label {
     font-family: Cormorant, serif; font-weight: 500; font-size: 17px;
-    letter-spacing: 0.15em; text-transform: uppercase; color: #d3d0c8;
+    letter-spacing: 0.15em; text-transform: uppercase; color: #d4cfc9;
   }
   .date { margin: 18px 0 36px; }
   .verse { font-size: 44px; line-height: 1.5; }
@@ -119,10 +119,10 @@ const page = (here, body, script = '') => `<!doctype html>
   .print { flex: none; box-shadow: 0 22px 56px -14px rgb(0 0 0 / 0.6), 0 3px 12px -6px rgb(0 0 0 / 0.4); }
   .print img { display: block; height: 100%; width: 100%; object-fit: cover; }
   .hung { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
-  .label { font-size: 19px; color: #f1eee7; }
+  .label { font-size: 19px; color: #f2ede7; }
   .where {
     margin-left: 0.85em; font-family: Garamond, serif; font-style: italic; font-weight: 400;
-    font-size: 21px; letter-spacing: normal; text-transform: none; color: #d3d0c8;
+    font-size: 21px; letter-spacing: normal; text-transform: none; color: #d4cfc9;
   }
 </style>
 <body>

@@ -103,8 +103,6 @@
   date: 2024-11
   text: |-
     It survives the winter without growing.
-    Patience,
-    and knowing that everything has its time.
 
     What does it do in winter?
     Nothing, perhaps.
@@ -130,6 +128,11 @@
   title: Rhythm
   date: 2024-11
   text: |-
+    On my father’s bookshelf this weekend
+    I found the poems of Karin Boye
+    and wanted to know
+    how her rhythm works.
+
     The Qur’ān is beyond comparison
     with human poetry.
 
@@ -138,8 +141,8 @@
     more deeply.
     I had never given them their due.
 
-- id: a-dark-room
-  title: A Dark Room
+- id: is-it-the-bed
+  title: Is It the Bed?
   date: 2023-02
   text: |-
     There are feelings
@@ -196,10 +199,9 @@
     But who do I become then?
     I lose my grip.
 
-    Trial strengthens and sharpens.
     Can I even be strong,
     and on the right path,
-    without it?
+    without the trial?
 
     It is so much harder
     to be a good servant
@@ -227,7 +229,7 @@
   text: |-
     When I write, I grow calm.
 
-    What is brewing inside
+    What is sprouting inside
     comes out.
 
     Things I push down,
@@ -243,8 +245,9 @@
     I wonder how far
     my own faith may be tested.
 
-    How beautiful, the way he endured,
-    and how great his reward.
+    How beautiful, the way he endured.
+
+    Aḥad. Aḥad.
 
 - id: a-heart-filled-with-the-quran
   title: A Heart Filled with the Qur’ān
@@ -266,7 +269,7 @@
   date: 2021-05
   text: |-
     It feels good to water the flowers.
-    Something alive, not digital,
+    Something alive, not ones and zeros,
     that asks for regular, measured care,
     attention without spoiling.
 
@@ -281,11 +284,11 @@
     It turned out
     it was not a silver calla.
 
-- id: the-plastic-bag
-  title: The Plastic Bag
+- id: worry
+  title: Worry
   date: 2019-12
   text: |-
-    Worry feels like a plastic bag
+    A plastic bag
     filled with water,
     with small holes I cannot find,
     and the water keeps leaking out.
@@ -294,6 +297,7 @@
   title: The Maze
   date: 2019-11
   text: |-
+    I was studying my own personality.
     It was like wandering in a maze.
     When I should have looked up,
     I only went deeper in.
@@ -324,13 +328,13 @@
 
     The cord hangs on the inside.
 
-- id: the-pendulum
-  title: The Pendulum
+- id: the-commuter
+  title: The Commuter
   date: 2018-12
   text: |-
     I have tried to reach an ideal state.
     Perhaps I should accept
-    that I swing between states.
+    that I commute between states.
 
     Becoming sad is stronger than being sad.
 
@@ -347,7 +351,7 @@
     You do not know what it will show.
 
     The harder part
-    is not looking away.
+    is to keep looking.
 
 - id: before-the-pupils-narrow
   title: Before the Pupils Narrow
@@ -358,10 +362,8 @@
     it strikes so hard you feel it
     before the pupils have narrowed.
 
-    Coming out of a dark time
-    into joy,
-    you feel it far more strongly
-    than if you had always lived in joy.
+    So it is with joy
+    after a dark time.
 
 - id: a-knot-of-thoughts
   title: A Knot of Thoughts
@@ -373,9 +375,6 @@
 
     It is not a matter of intelligence.
     More of it would only pull the knot tighter.
-
-    What loosens it
-    is a pure and open heart.
 
 - id: inner-conversations
   title: Inner Conversations
@@ -393,7 +392,8 @@
   date: 2018-11
   text: |-
     I turn inward and feel low,
-    and thoughts come down on me
+    and it sets off loops
+    that come down on me
     like bricks.
 
     Allāh, save me from myself.
@@ -412,7 +412,6 @@
     are the same fog,
     only brighter.
 
-    Neither shows things as they are.
     The dark fog is unfair to others.
     The bright one flatters me.
 
@@ -429,7 +428,6 @@
   text: |-
     You do not find the one.
     You make the one.
-    Together.
 
     Like two woodcarvers
     who walk through the forest
@@ -495,7 +493,6 @@
 
     But when I write
     I have to put a full stop.
-    And I can leave the thoughts behind.
 
 - id: the-news
   title: The News
@@ -509,8 +506,8 @@
     with what is good,
     it turns against me.
 
-- id: to-the-surface
-  title: To the Surface
+- id: finding-the-one
+  title: Finding the One
   date: 2018-05
   text: |-
     A drop falls deep into a well,
@@ -521,8 +518,8 @@
     To the surface of the earth.
     To reality.
 
-- id: the-fast-as-a-shield
-  title: The Fast as a Shield
+- id: interface
+  title: Interface
   date: 2018-05
   text: |-
     Music reaches inward.
@@ -571,15 +568,6 @@
     The downcast heart that lives
     is worth more.
 
-    Perhaps not even the pure heart
-    will be full of joy,
-    since it sees what is to come in the next life
-    and is troubled.
-
-    Perhaps the question is this.
-    Which way is the heart turned —
-    towards this life, or the next?
-
     Troubled and downcast,
     it may still be on the right path.
 
@@ -620,8 +608,8 @@
     can make us forget
     where we are going.
 
-- id: glasses-that-fog
-  title: Glasses That Fog
+- id: back-at-work
+  title: Back at Work
   date: 2016-07
   text: |-
     After four weeks away
@@ -629,7 +617,8 @@
     as if you had been given
     clear glasses to see through.
 
-    After a while back at work
+    After a while,
+    with everyone talking,
     they fog up again.
 
 - id: after-dhikr
@@ -656,16 +645,15 @@
     Somehow my style was there
     without any editing.
 
-    A calm Sunday afternoon,
-    the pace turned down a little,
+    The pace turned down a little,
     time to reflect.
 
     So my style is that feeling:
     a Sunday afternoon in November,
     a rain-heavy day in summer.
 
-- id: orange-falling-asleep-in-mist
-  title: Orange Falling Asleep in Mist
+- id: my-style
+  title: My Style
   date: 2015-11
   text: |-
     I like the modest orange
@@ -680,26 +668,6 @@
 
     Not because Monday and the new week are near,
     but because the old week is so far away.
-
-- id: close-by
-  title: Close By
-  date: 2015-01
-  text: |-
-    Our gaze is drawn instinctively
-    to bright colours, bold contrasts,
-    and all that places itself
-    at the centre.
-
-    Perhaps, if we take the time
-    to look twice,
-    we find beauty in what at first glance
-    slipped quietly by.
-
-    We need not climb the hilltop
-    nor travel far
-    to find the beautiful.
-    We may discover it
-    close by, right here.
 
 - id: the-measure-of-a-journey
   title: The Measure of a Journey
@@ -733,7 +701,6 @@
   title: A Long Struggle
   date: 2013-07
   text: |-
-    This life is a long struggle.
     The trials go on.
 
     I am sitting now in a place
@@ -756,7 +723,7 @@
   date: 2006-01
   text: |-
     My grandfather has died,
-    just after we came home from Hajj.
+    just after we came home from Ḥajj.
     It feels so strange,
     after this journey.
 

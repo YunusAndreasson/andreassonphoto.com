@@ -1,4 +1,4 @@
-// The wall's geometry for build-time estimates (row breaks, `sizes` hints).
+// The wall's geometry for build-time estimates (`sizes` hints).
 // The browser lays the pages out from the CSS tokens in global.css (:root
 // --wall-max, --gap, and the 768px breakpoint); these mirror them, so change
 // both together.
@@ -13,6 +13,27 @@ const WIDEST_CONTENT_W = 1600 - 2 * 56; // --wall-max at its largest, inside its
 
 // How much bigger a print renders on the widest wall than on the resting one.
 export const WIDEST_SCALE = WIDEST_CONTENT_W / CONTENT_W;
+
+// How a row of prints fills the wall. Each column is one print or a stack, given
+// by aspect ratios (width / height). Every row spans the full width and all its
+// columns end level, so the wall's edges are straight from top to bottom.
+//
+// A column of width w stands w / ar tall, plus the gaps inside a stack. Setting
+// those heights equal gives each column a share of the row (`grow`) and, where
+// a neighbour spends height on a gap, a little width to make up for it
+// (`gaps`, in units of --gap). The stylesheet hands both to flex, which then
+// does this sum exactly at every width; `width` is its answer on the resting
+// wall.
+export function hangRow(columns: number[][]) {
+  const most = Math.max(...columns.map((ars) => ars.length));
+  const shares = columns.map((ars) => {
+    const grow = 1 / ars.reduce((sum, ar) => sum + 1 / ar, 0);
+    return { grow, gaps: (most - ars.length) * grow };
+  });
+  const spent = columns.length - 1 + shares.reduce((sum, c) => sum + c.gaps, 0);
+  const unit = (CONTENT_W - spent * GAP) / shares.reduce((sum, c) => sum + c.grow, 0);
+  return shares.map((c) => ({ ...c, width: c.grow * unit + c.gaps * GAP }));
+}
 
 // The `sizes` value for something `px` wide on the resting wall, following the
 // wall through each of its states: a full column on a phone, a share of the

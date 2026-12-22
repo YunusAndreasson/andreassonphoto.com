@@ -1,22 +1,30 @@
 import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { HANG } from '../content/gallery/hang';
 
-// The gallery in its curated order. The homepage and the image sitemap both
-// read it from here, so they can never list the prints differently.
-export async function getGalleryImages() {
-  const images = (await getCollection('gallery'))
-    .map((entry) => entry.data)
-    .sort((a, b) => a.order - b.order);
-  // Two prints with the same `order` would hang in whichever order the
-  // collection happened to load them; fail the build instead.
-  for (let i = 1; i < images.length; i++) {
-    if (images[i].order === images[i - 1].order) {
-      throw new Error(`Gallery: "${images[i - 1].title}" and "${images[i].title}" share order ${images[i].order}.`);
-    }
-  }
-  return images;
+// Single source of truth: inferred from the gallery collection schema
+// (src/content.config.ts).
+export type GalleryImage = CollectionEntry<'gallery'>['data'];
+
+// The wall as it hangs (src/content/gallery/hang.ts): rooms of rows of columns,
+// a column being one print or a stack of two.
+export async function getRooms(): Promise<GalleryImage[][][][]> {
+  const waiting = new Map((await getCollection('gallery')).map(({ data }) => [data.id, data]));
+  const take = (id: string) => {
+    const image = waiting.get(id);
+    if (!image) throw new Error(`Gallery: "${id}" in hang.ts hangs twice or is not in images.json.`);
+    waiting.delete(id);
+    return image;
+  };
+  const rooms = HANG.map((room) => room.map((row) => row.map((column) => [column].flat().map(take))));
+  if (waiting.size) throw new Error(`Gallery: not hung in hang.ts: ${[...waiting.keys()].join(', ')}.`);
+  return rooms;
 }
+
+// The same prints as one sequence, for the print pages and the image sitemap.
+export const getGalleryImages = async () => (await getRooms()).flat(3);
 
 // A print's address: 65_whooper_swan → /whooper-swan/, the wall opened on it.
 export const printSlug = (id: string) => id.replace(/^\d+_/, '').replaceAll('_', '-');

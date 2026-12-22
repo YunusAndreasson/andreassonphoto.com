@@ -54,7 +54,7 @@ const photographSchema = {
   ogImageAlt={`${label}. A black-and-white photograph by ${PERSON_NAME}, hung on the wall.`}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(photographSchema)} slot="head" />
-  <GalleryView images={await getGalleryImages()} open={slug}>
+  <GalleryView open={slug}>
     <HomeIntro />
   </GalleryView>
 </BaseLayout>

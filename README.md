@@ -24,14 +24,15 @@
 
 <br>
 
-<img src=".github/readme/wall.jpg" alt="The home page: the line “I’m Yūnus. These are my black-and-white photographs, mostly of landscapes and the small things people walk past.” over the first row of the wall, The Lone Boat in fog beside Storm over Mountains, with the next row coming in below.">
+<img src=".github/readme/wall.jpg" alt="The home page: a short introduction over the first row of the wall, The Lone Boat in fog beside The Lone Tree under a dark sky, their horizons meeting across the gap.">
 
 ## What's on it
 
-- **The wall.** The home page, hung by hand. Prints that share a `row` in
-  `src/content/gallery/images.json` hang together as a diptych or triptych,
-  a print alone on its row is a pause, and two prints with the same `order`
-  fail the build rather than hang in whatever order they loaded.
+- **The wall.** The home page, hung by hand in six unnamed rooms, from a boat
+  in morning fog to two pilgrims at night. The hang is one list,
+  `src/content/gallery/hang.ts`, laid out the way it hangs: prints on a line
+  share a row, a print alone is a pause, and a bracketed pair is stacked beside
+  a taller one. Every print hangs exactly once, or the build fails.
 - **The viewer.** Every print has its own address, such as
   [/whooper-swan/](https://andreassonphoto.com/whooper-swan/), which opens
   the wall onto it, so a shared link lands on the photograph. Prints are AVIF

@@ -1,93 +1,97 @@
 ---
 import { Image } from 'astro:assets';
 import { PERSON_NAME, WALL_TITLE } from '../utils/site';
-import { AVIF_QUALITY, printPlace, printSlug } from '../utils/gallery';
-import { composeRows, rowHeight, type GalleryImage } from '../utils/composeRows';
-import { viewerSizes, wallSizes, widthsFor } from '../utils/layout';
+import { AVIF_QUALITY, getRooms, printPlace, printSlug } from '../utils/gallery';
+import { hangRow, viewerSizes, wallSizes, widthsFor } from '../utils/layout';
 
 interface Props {
-  images: GalleryImage[];
   // On a print's own page (/whooper-swan/), the print the wall opens onto.
   open?: string;
 }
 
-const { images, open } = Astro.props;
+const { open } = Astro.props;
 
-// `img.file` is already ImageMetadata (the collection's image() schema), so the
-// real dimensions are known up front: the justified layout sizes every row from
-// true aspect ratios so each row fills the full width at a common height — see
-// composeRows.
-const rows = composeRows(images.map((img) => ({ img, ar: img.file.width / img.file.height })));
-
-// Each print renders at the row's common height, so its width is that height
-// times its aspect ratio; `sizes`/`widths` request a right-sized resolution from
-// it. (No global image `layout` in astro.config: these explicit widths/sizes
-// keep the gallery CSS in full control of image sizing.)
-const renderRows = rows.map((row, ri) => {
-  const sumAr = row.cells.reduce((s, c) => s + c.ar, 0);
-  const rowH = rowHeight(sumAr, row.cells.length);
-  const cells = row.cells.map((cell) => {
-    const meta = cell.img.file;
-    const px = Math.max(1, Math.round(cell.ar * rowH));
+// Each print's width on the wall follows from the real aspect ratios in its row
+// (`img.file` is already ImageMetadata), so `sizes`/`widths` can request a
+// right-sized resolution. (No global image `layout` in astro.config: these
+// explicit widths/sizes keep the gallery CSS in full control of image sizing.)
+const rooms = (await getRooms()).map((room, roomIndex) =>
+  room.map((columns, rowIndex) => {
+    const ars = columns.map((column) => column.map(({ file }) => file.width / file.height));
+    const shares = hangRow(ars);
     // Only the first row competes for bandwidth on the homepage. On a
     // shared link the viewer gets priority over the entire wall.
-    const priority = !open && ri === 0;
+    const priority = !open && roomIndex === 0 && rowIndex === 0;
     return {
-      img: cell.img,
-      meta,
-      ar: cell.ar,
-      // The print's address: /the-lone-boat/ is the wall opened on it.
-      slug: printSlug(cell.img.id),
-      // The label's second line, for the viewer: "Halland, 2021".
-      place: printPlace(cell.img) || undefined,
-      widths: widthsFor(px, meta.width),
-      // Lazy prints let the browser use their real laid-out width
-      // (`sizes="auto"`); the estimate after it is the fallback for browsers
-      // without it. Eager ones are fetched before layout, so they keep the
-      // estimate alone.
-      sizes: priority ? wallSizes(px) : `auto, ${wallSizes(px)}`,
-      priority,
-      early: ri < 2,
+      // A print hanging alone at full width is a pause in the rhythm of pairs.
+      isHero: columns.flat().length === 1,
+      columns: columns.map((column, c) => {
+        const { grow, gaps, width } = shares[c];
+        const px = Math.max(1, Math.round(width));
+        return {
+          style: `--grow:${grow.toFixed(4)};--gaps:${gaps.toFixed(4)}`,
+          cells: column.map((img, i) => ({
+            img,
+            meta: img.file,
+            ar: ars[c][i],
+            // The print's address: /the-lone-boat/ is the wall opened on it.
+            slug: printSlug(img.id),
+            // The label's second line, for the viewer: "Halland, 2021".
+            place: printPlace(img) || undefined,
+            widths: widthsFor(px, img.file.width),
+            // Lazy prints let the browser use their real laid-out width
+            // (`sizes="auto"`); the estimate after it is the fallback for browsers
+            // without it. Eager ones are fetched before layout, so they keep the
+            // estimate alone.
+            sizes: priority ? wallSizes(px) : `auto, ${wallSizes(px)}`,
+            priority,
+            early: roomIndex === 0 && rowIndex < 2,
+          })),
+        };
+      }),
     };
-  });
-  // A print hanging alone at full width is a pause in the rhythm of pairs.
-  const isHero = row.cells.length === 1;
-  return { cells, isHero };
-});
+  }),
+);
 
 // Let the parser fetch the shared print while the viewer script is loading.
-const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.slug === open);
+const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column => column.cells).find(cell => cell.slug === open);
 ---
 
 <main id="main-content" class="gallery-wall" tabindex="-1" data-open={open} data-wall-title={WALL_TITLE}>
   <h1 class="sr-only">{PERSON_NAME} — black-and-white photography</h1>
   <slot />
-  {renderRows.map((row) => (
-    <div class:list={['gallery-row', row.isHero && 'is-hero']}>
-      {row.cells.map((cell) => (
-        <div class="gallery-cell" style={`--ar:${cell.ar.toFixed(4)}`}>
-          <button
-            id={cell.slug}
-            type="button"
-            disabled
-            class:list={['gallery-item', cell.slug === 'pastoral-hills' && 'has-vignette', cell.early && 'is-early']}
-            commandfor="detail-view"
-            command="show-modal"
-            aria-haspopup="dialog"
-            data-place={cell.place}
-            style={`background-color:${cell.img.edgeColor}`}
-          >
-            <Image
-              src={cell.meta}
-              alt={cell.img.title}
-              widths={cell.widths}
-              sizes={cell.sizes}
-              format="avif"
-              quality={AVIF_QUALITY}
-              priority={cell.priority}
-              fetchpriority={open ? 'low' : undefined}
-            />
-          </button>
+  {rooms.map((room) => (
+    <div class="gallery-room">
+      {room.map((row) => (
+        <div class:list={['gallery-row', row.isHero && 'is-hero']}>
+          {row.columns.map((column) => (
+            <div class="gallery-column" style={column.style}>
+              {column.cells.map((cell) => (
+                <button
+                  id={cell.slug}
+                  type="button"
+                  disabled
+                  class:list={['gallery-item', cell.slug === 'pastoral-hills' && 'has-vignette', cell.early && 'is-early']}
+                  commandfor="detail-view"
+                  command="show-modal"
+                  aria-haspopup="dialog"
+                  data-place={cell.place}
+                  style={`--ar:${cell.ar.toFixed(4)};--edge:${cell.img.edgeColor}`}
+                >
+                  <Image
+                    src={cell.meta}
+                    alt={cell.img.title}
+                    widths={cell.widths}
+                    sizes={cell.sizes}
+                    format="avif"
+                    quality={AVIF_QUALITY}
+                    priority={cell.priority}
+                    fetchpriority={open ? 'low' : undefined}
+                  />
+                </button>
+              ))}
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -144,6 +148,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
     thumb: HTMLImageElement;
     alt: string;
     place: string;
+    edge: string;
     slug: string;
     srcset: string;
     sizes: string;
@@ -221,6 +226,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
         thumb,
         alt: thumb.alt,
         place: item.dataset.place ?? '',
+        edge: item.style.getPropertyValue('--edge'),
         slug: item.id,
         full,
         fullWidth,
@@ -287,6 +293,21 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
       wake();
     }
 
+    // The room takes its shade from the print (--viewer-bg in the CSS), and the
+    // browser's own bar goes down with it. Without a print, both are the wall's.
+    const root = document.documentElement;
+    const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+    const wallTint = bar.content;
+    function dim(print?: Print) {
+      if (!print) {
+        bar.content = wallTint;
+        return;
+      }
+      root.style.setProperty('--edge', print.edge);
+      bar.content = getComputedStyle(root).getPropertyValue('--viewer-bg');
+    }
+    signal.addEventListener('abort', () => dim(), { once: true });
+
     // The print fades up over what is there, then the two change places. The
     // old one holds full strength underneath when the new one is only a
     // sharper copy of it (`keep`), so the swap shows no dip in the light.
@@ -318,6 +339,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
         return;
       }
       if (token !== loadToken) return;
+      dim(print);
       swapIn(img);
       announce();
       preloadNeighbours();
@@ -361,6 +383,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
           history.replaceState(wall, '');
           history.pushState({ ...wall, galleryViewer: true }, '', `/${print.slug}/`);
         }
+        dim(print);
         overlay!.showModal();
         // Not every engine honours `autofocus` on the dialog yet: hold focus on
         // the dialog rather than its first button.
@@ -483,6 +506,7 @@ const linked = open && renderRows.flatMap(row => row.cells).find(cell => cell.sl
 
     overlay.addEventListener('close', () => {
       if (overlay.open) return; // A queued close can arrive after a quick reopen.
+      dim();
       ++loadToken;
       status.classList.add('sr-only');
       status.textContent = '';

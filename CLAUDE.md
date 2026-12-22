@@ -15,9 +15,17 @@ runs; it never overwrites a file that exists.
 
 Shared UI tokens, type roles, component states and responsive rules live in
 `src/styles/global.css`. Identity and navigation live in `src/utils/site.ts`;
-gallery ordering and fullscreen transforms live in `src/utils/gallery.ts`.
+fullscreen transforms live in `src/utils/gallery.ts`. Where each print hangs, and
+why, is one list, `src/content/gallery/hang.ts`: rooms of rows, where a bracketed
+pair is a stack. Look at the rendered wall, desktop and phone, after changing it.
 Use the existing warm grey wall, Garamond faces and restrained spacing
 consistently.
+
+Every tone derives from `--hue` and `--wall-bg`; add no loose greys. The viewer
+takes its shade from each print's `edgeColor` in `images.json` (the mean tone
+along its border), so recompute that when a print is replaced. The wall and ink
+are repeated in the favicon, manifest, `theme-color` and the icon and card
+scripts; `tests/palette.test.ts` fails if they drift or a contrast drops.
 
 Cloudflare Web Analytics (cookieless, no personal data) is the one
 third-party script: a single beacon tag in `src/layouts/BaseLayout.astro`,

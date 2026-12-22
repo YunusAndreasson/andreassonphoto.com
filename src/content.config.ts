@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// The photographs themselves. Where each one hangs is in
+// src/content/gallery/hang.ts.
 const gallery = defineCollection({
   loader: file('src/content/gallery/images.json'),
   // `file` is a path relative to images.json; image() validates it exists at
@@ -13,14 +15,6 @@ const gallery = defineCollection({
     tone: z.enum(['dark', 'light', 'mid']),
     aspect: z.enum(['square', 'portrait', 'landscape']),
     featured: z.boolean().default(false),
-    // Opt-in: give this print a full-width row of its own (see composeRows).
-    hero: z.boolean().default(false),
-    // Position on the wall; unique, so the sequence is never left to chance.
-    order: z.number(),
-    // The curated hang: prints sharing a row number hang side by side as one
-    // row (a diptych or triptych, or a lone print as a pause). Prints without
-    // one are broken into rows automatically.
-    row: z.number().int().positive().optional(),
     edgeColor: z.string(),
     // The rest of a museum label, as far as it is known: the year the
     // photograph was taken and where ("Halland", "Prizren, Kosovo"). Either
