@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryView from '../../components/GalleryView.astro';
+import HomeIntro from '../../components/HomeIntro.astro';
+import { WALL_TITLE } from '../../utils/site';
+
+// A fixed path lets cookieless analytics distinguish each Search landing.
+// Keep these copies of the portfolio out of the organic index and sitemap.
+export function getStaticPaths() {
+  return ['se', 'in', 'ng', 'pk'].map(market => ({ params: { market } }));
+}
+---
+<BaseLayout noindex title={WALL_TITLE}>
+  <GalleryView>
+    <HomeIntro />
+  </GalleryView>
+</BaseLayout>

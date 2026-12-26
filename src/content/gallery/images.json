@@ -1,6 +1,7 @@
 [
   {
     "id": "03_the_lone_boat",
+    "description": "A small boat floats near a reed bed beneath a blank sky.",
     "file": "../../assets/gallery_bw/03_the_lone_boat.jpg",
     "title": "The Lone Boat",
     "tone": "light",
@@ -10,6 +11,7 @@
   },
   {
     "id": "19_storm_over_mountains",
+    "description": "Light breaks through storm clouds above low mountain ridges.",
     "file": "../../assets/gallery_bw/19_storm_over_mountains.jpg",
     "title": "Storm over Mountains",
     "tone": "mid",
@@ -19,6 +21,7 @@
   },
   {
     "id": "04_drooping_bloom",
+    "description": "A pale flower hangs from the tip of a curved stem.",
     "file": "../../assets/gallery_bw/04_drooping_bloom.jpg",
     "title": "Drooping Bloom",
     "tone": "mid",
@@ -28,6 +31,7 @@
   },
   {
     "id": "09_birds_on_lamp",
+    "description": "Two birds perch close together on the arm of a streetlamp.",
     "file": "../../assets/gallery_bw/09_birds_on_lamp.jpg",
     "title": "Birds on Lamp",
     "tone": "dark",
@@ -37,6 +41,7 @@
   },
   {
     "id": "83_out_of_reach",
+    "description": "A cat sits below a door handle and looks up.",
     "file": "../../assets/gallery_bw/83_out_of_reach.jpg",
     "title": "Out of Reach",
     "tone": "dark",
@@ -46,6 +51,7 @@
   },
   {
     "id": "24_winter_reflections",
+    "description": "A line of bare trees along a snowy bank is mirrored in still water.",
     "file": "../../assets/gallery_bw/24_winter_reflections.jpg",
     "title": "Winter Reflections",
     "tone": "light",
@@ -55,6 +61,7 @@
   },
   {
     "id": "12_man_and_pigeons",
+    "description": "Pigeons take flight as a man walks across a paved square.",
     "file": "../../assets/gallery_bw/12_man_and_pigeons.jpg",
     "title": "Man and Pigeons",
     "tone": "mid",
@@ -64,6 +71,7 @@
   },
   {
     "id": "13_pastoral_hills",
+    "description": "A track winds across hills dotted with grazing animals beneath towering clouds.",
     "file": "../../assets/gallery_bw/13_pastoral_hills.jpg",
     "title": "Pastoral Hills",
     "tone": "dark",
@@ -73,6 +81,7 @@
   },
   {
     "id": "62_peaks_under_cloud",
+    "description": "Dark peaks overlap beneath a bright bank of clouds.",
     "file": "../../assets/gallery_bw/62_peaks_under_cloud.jpg",
     "title": "Peaks under Cloud",
     "tone": "mid",
@@ -82,6 +91,7 @@
   },
   {
     "id": "02_the_reader",
+    "description": "A seated reader bends over an open book in a shaft of light.",
     "file": "../../assets/gallery_bw/02_the_reader.jpg",
     "title": "The Reader",
     "tone": "dark",
@@ -91,6 +101,7 @@
   },
   {
     "id": "66_night_alley",
+    "description": "A streetlight illuminates a parked car and cobblestones in a narrow alley.",
     "file": "../../assets/gallery_bw/66_night_alley.jpg",
     "title": "Night Alley",
     "tone": "dark",
@@ -100,6 +111,7 @@
   },
   {
     "id": "10_two_posts",
+    "description": "Two posts break the surface of pale water beneath a faint horizon.",
     "file": "../../assets/gallery_bw/10_two_posts.jpg",
     "title": "Two Posts",
     "tone": "light",
@@ -109,6 +121,7 @@
   },
   {
     "id": "06_two_mushrooms",
+    "description": "Two slender mushrooms of different heights stand against a dark background.",
     "file": "../../assets/gallery_bw/06_two_mushrooms.jpg",
     "title": "Two Mushrooms",
     "tone": "dark",
@@ -118,6 +131,7 @@
   },
   {
     "id": "15_two_trees",
+    "description": "Two bare trees stand side by side on white ground.",
     "file": "../../assets/gallery_bw/15_two_trees.jpg",
     "title": "Two Trees",
     "tone": "light",
@@ -127,6 +141,7 @@
   },
   {
     "id": "54_barn_in_snow",
+    "description": "A barn stands among tall bare trees in a snowy field.",
     "file": "../../assets/gallery_bw/54_barn_in_snow.jpg",
     "title": "Barn in Snow",
     "tone": "light",
@@ -136,6 +151,7 @@
   },
   {
     "id": "28_mountain_village",
+    "description": "Houses crowd a hillside below a steep mountain peak.",
     "file": "../../assets/gallery_bw/28_mountain_village.jpg",
     "title": "Mountain Village",
     "tone": "mid",
@@ -145,6 +161,7 @@
   },
   {
     "id": "11_geese_in_mist",
+    "description": "Geese swim across a band of mist rising from the water.",
     "file": "../../assets/gallery_bw/11_geese_in_mist.png",
     "title": "Geese in Mist",
     "tone": "mid",
@@ -154,6 +171,7 @@
   },
   {
     "id": "53_black_sand",
+    "description": "A narrow ridge of light curves across rippled black sand.",
     "file": "../../assets/gallery_bw/53_black_sand.jpg",
     "title": "Black Sand",
     "tone": "dark",
@@ -163,6 +181,7 @@
   },
   {
     "id": "25_the_winding_road",
+    "description": "Two wheel tracks curve across open ground under heavy clouds.",
     "file": "../../assets/gallery_bw/25_the_winding_road.jpg",
     "title": "The Winding Road",
     "tone": "dark",
@@ -172,6 +191,7 @@
   },
   {
     "id": "47_silver_tide",
+    "description": "Foam traces the edge of a beach curving toward hazy hills.",
     "file": "../../assets/gallery_bw/47_silver_tide.jpg",
     "title": "Silver Tide",
     "tone": "mid",
@@ -181,6 +201,7 @@
   },
   {
     "id": "61_rain_over_ridges",
+    "description": "Rain and sunlight cross successive mountain ridges.",
     "file": "../../assets/gallery_bw/61_rain_over_ridges.jpg",
     "title": "Rain over Ridges",
     "tone": "dark",
@@ -190,6 +211,7 @@
   },
   {
     "id": "35_mosque_silhouette",
+    "description": "Two minarets stand in silhouette beneath a break in heavy clouds.",
     "file": "../../assets/gallery_bw/35_mosque_silhouette.jpg",
     "title": "Mosque Silhouette",
     "tone": "mid",
@@ -199,6 +221,7 @@
   },
   {
     "id": "17_ghost_flower",
+    "description": "A flower appears in soft focus above dark leaves.",
     "file": "../../assets/gallery_bw/17_ghost_flower.jpg",
     "title": "Ghost Flower",
     "tone": "mid",
@@ -208,6 +231,7 @@
   },
   {
     "id": "34_misty_bog",
+    "description": "Reeds and a dark mound emerge from still water in the mist.",
     "file": "../../assets/gallery_bw/34_misty_bog.jpg",
     "title": "Misty Bog",
     "tone": "mid",
@@ -217,6 +241,7 @@
   },
   {
     "id": "44_sleeping_cat",
+    "description": "A striped cat sleeps with one foreleg hanging over a ledge.",
     "file": "../../assets/gallery_bw/44_sleeping_cat.jpg",
     "title": "Sleeping Cat",
     "tone": "dark",
@@ -226,6 +251,7 @@
   },
   {
     "id": "23_the_sleeper",
+    "description": "A person lies on the pavement beside an ornate building facade.",
     "file": "../../assets/gallery_bw/23_the_sleeper.jpg",
     "title": "The Sleeper",
     "tone": "dark",
@@ -235,6 +261,7 @@
   },
   {
     "id": "57_bridge_at_dusk",
+    "description": "A bridge stretches from the left shore across the water beyond foreground rocks.",
     "file": "../../assets/gallery_bw/57_bridge_at_dusk.jpg",
     "title": "Bridge at Dusk",
     "tone": "mid",
@@ -244,6 +271,7 @@
   },
   {
     "id": "49_the_sentinels",
+    "description": "Jagged rock formations rise against bright clouds.",
     "file": "../../assets/gallery_bw/49_the_sentinels.jpg",
     "title": "The Sentinels",
     "tone": "dark",
@@ -253,6 +281,7 @@
   },
   {
     "id": "27_twin_minarets",
+    "description": "Two illuminated minarets rise above dark rooftops and low clouds.",
     "file": "../../assets/gallery_bw/27_twin_minarets.jpg",
     "title": "Twin Minarets",
     "tone": "dark",
@@ -262,6 +291,7 @@
   },
   {
     "id": "21_the_old_alley",
+    "description": "A car stands beside a narrow alley leading toward a distant tower.",
     "file": "../../assets/gallery_bw/21_the_old_alley.jpg",
     "title": "The Old Alley",
     "tone": "dark",
@@ -271,6 +301,7 @@
   },
   {
     "id": "55_twisted_beeches",
+    "description": "Twisting beech branches cross above a dark forest floor.",
     "file": "../../assets/gallery_bw/55_twisted_beeches.jpg",
     "title": "Twisted Beeches",
     "tone": "dark",
@@ -280,6 +311,7 @@
   },
   {
     "id": "73_cherry_in_blossom",
+    "description": "A cherry tree spreads its flowering branches against a dark sky.",
     "file": "../../assets/gallery_bw/73_cherry_in_blossom.jpg",
     "title": "Cherry in Blossom",
     "tone": "dark",
@@ -289,6 +321,7 @@
   },
   {
     "id": "68_lone_sail",
+    "description": "A small sailboat crosses an otherwise empty horizon.",
     "file": "../../assets/gallery_bw/68_lone_sail.jpg",
     "title": "Lone Sail",
     "tone": "mid",
@@ -298,6 +331,7 @@
   },
   {
     "id": "76_flat_iron",
+    "description": "An iron with an upright handle casts a long shadow on a tabletop.",
     "file": "../../assets/gallery_bw/76_flat_iron.jpg",
     "title": "Flat Iron",
     "tone": "dark",
@@ -307,6 +341,7 @@
   },
   {
     "id": "38_the_lone_pole",
+    "description": "A single pole stands on a distant horizon below a wide band of light.",
     "file": "../../assets/gallery_bw/38_the_lone_pole.jpg",
     "title": "The Lone Pole",
     "tone": "mid",
@@ -316,6 +351,7 @@
   },
   {
     "id": "64_two_walkers",
+    "description": "Two people walk down a cobbled street toward a mosque.",
     "file": "../../assets/gallery_bw/64_two_walkers.jpg",
     "title": "Two Walkers",
     "tone": "dark",
@@ -325,6 +361,7 @@
   },
   {
     "id": "08_night_restaurant",
+    "description": "A lit restaurant entrance faces a shadowy street where three people stand together.",
     "file": "../../assets/gallery_bw/08_night_restaurant.jpg",
     "title": "Night Restaurant",
     "tone": "dark",
@@ -334,6 +371,7 @@
   },
   {
     "id": "50_valley_light",
+    "description": "Sunlight falls on a distant valley between dark mountain slopes.",
     "file": "../../assets/gallery_bw/50_valley_light.jpg",
     "title": "Valley Light",
     "tone": "dark",
@@ -343,6 +381,7 @@
   },
   {
     "id": "67_through_the_gate",
+    "description": "An open gate frames a sunlit courtyard and a row of columns.",
     "file": "../../assets/gallery_bw/67_through_the_gate.jpg",
     "title": "Through the Gate",
     "tone": "dark",
@@ -352,6 +391,7 @@
   },
   {
     "id": "69_passing_rain",
+    "description": "A rain shower falls on distant hills beyond a field of tall grass.",
     "file": "../../assets/gallery_bw/69_passing_rain.jpg",
     "title": "Passing Rain",
     "tone": "mid",
@@ -361,6 +401,7 @@
   },
   {
     "id": "79_dressed_for_the_weather",
+    "description": "Two people in patterned coats stand in front of a striped stone facade.",
     "file": "../../assets/gallery_bw/79_dressed_for_the_weather.jpg",
     "title": "Dressed for the Weather",
     "tone": "mid",
@@ -370,6 +411,7 @@
   },
   {
     "id": "43_misty_island",
+    "description": "Trees on a small island are reflected in a misty lake.",
     "file": "../../assets/gallery_bw/43_misty_island.jpg",
     "title": "Misty Island",
     "tone": "light",
@@ -379,6 +421,7 @@
   },
   {
     "id": "48_the_cape",
+    "description": "Waves roll toward a beach below a low headland.",
     "file": "../../assets/gallery_bw/48_the_cape.jpg",
     "title": "The Cape",
     "tone": "mid",
@@ -388,6 +431,7 @@
   },
   {
     "id": "78_the_bench_cat",
+    "description": "A black and white cat curls up at one end of a wooden bench.",
     "file": "../../assets/gallery_bw/78_the_bench_cat.jpg",
     "title": "The Bench Cat",
     "tone": "mid",
@@ -397,6 +441,7 @@
   },
   {
     "id": "77_tree_in_fog",
+    "description": "A slender bare tree leans to one side in dense fog.",
     "file": "../../assets/gallery_bw/77_tree_in_fog.jpg",
     "title": "Tree in Fog",
     "tone": "light",
@@ -406,6 +451,7 @@
   },
   {
     "id": "70_the_minbar",
+    "description": "Light from an arched window falls across the steps of a mosque pulpit.",
     "file": "../../assets/gallery_bw/70_the_minbar.jpg",
     "title": "The Minbar",
     "tone": "dark",
@@ -415,6 +461,7 @@
   },
   {
     "id": "72_broom_and_bucket",
+    "description": "A broom leans against a wall beside a dark bucket.",
     "file": "../../assets/gallery_bw/72_broom_and_bucket.jpg",
     "title": "Broom and Bucket",
     "tone": "dark",
@@ -424,6 +471,7 @@
   },
   {
     "id": "87_you",
+    "description": "A painted arrow points along a narrow street toward a car.",
     "file": "../../assets/gallery_bw/87_you.jpg",
     "title": "You",
     "tone": "mid",
@@ -433,6 +481,7 @@
   },
   {
     "id": "86_the_invitation",
+    "description": "A patch of sunlight crosses the threshold of an open doorway.",
     "file": "../../assets/gallery_bw/86_the_invitation.jpg",
     "title": "The Invitation",
     "tone": "dark",
@@ -442,6 +491,7 @@
   },
   {
     "id": "74_beyond_the_ridge",
+    "description": "A strip of low cloud separates two mountain ridges.",
     "file": "../../assets/gallery_bw/74_beyond_the_ridge.jpg",
     "title": "Beyond the Ridge",
     "tone": "mid",
@@ -451,6 +501,7 @@
   },
   {
     "id": "14_ethereal_bloom",
+    "description": "A single white flower catches the light against a softly blurred background.",
     "file": "../../assets/gallery_bw/14_ethereal_bloom.jpg",
     "title": "Ethereal Bloom",
     "tone": "mid",
@@ -460,6 +511,7 @@
   },
   {
     "id": "16_rocks_in_mist",
+    "description": "Water swirls around a group of dark rocks.",
     "file": "../../assets/gallery_bw/16_rocks_in_mist.jpg",
     "title": "Rocks in Mist",
     "tone": "dark",
@@ -469,6 +521,7 @@
   },
   {
     "id": "60_light_over_the_peaks",
+    "description": "Shafts of light fall through broken cloud onto a row of peaks.",
     "file": "../../assets/gallery_bw/60_light_over_the_peaks.jpg",
     "title": "Light over the Peaks",
     "tone": "dark",
@@ -478,6 +531,7 @@
   },
   {
     "id": "31_blooming_tree",
+    "description": "A tree covered in blossom stands in a bright field.",
     "file": "../../assets/gallery_bw/31_blooming_tree.jpg",
     "title": "Blooming Tree",
     "tone": "light",
@@ -487,6 +541,7 @@
   },
   {
     "id": "82_the_procession",
+    "description": "A person walks beside a flock of pigeons along a stone wall.",
     "file": "../../assets/gallery_bw/82_the_procession.jpg",
     "title": "The Procession",
     "tone": "mid",
@@ -496,6 +551,7 @@
   },
   {
     "id": "07_three_posts",
+    "description": "Three dark posts rise in a line from nearly white water.",
     "file": "../../assets/gallery_bw/07_three_posts.jpg",
     "title": "Three Posts",
     "tone": "light",
@@ -505,6 +561,7 @@
   },
   {
     "id": "52_quiet_shore",
+    "description": "A smooth ribbon of surf follows a dark beach toward a headland.",
     "file": "../../assets/gallery_bw/52_quiet_shore.jpg",
     "title": "Quiet Shore",
     "tone": "dark",
@@ -514,6 +571,7 @@
   },
   {
     "id": "84_standing_room_only",
+    "description": "A curled cat sleeps on the ground among the feet of standing people.",
     "file": "../../assets/gallery_bw/84_standing_room_only.jpg",
     "title": "Standing Room Only",
     "tone": "dark",
@@ -523,6 +581,7 @@
   },
   {
     "id": "80_the_look_back",
+    "description": "A hooded figure stands in silhouette beneath an arch.",
     "file": "../../assets/gallery_bw/80_the_look_back.jpg",
     "title": "The Look Back",
     "tone": "mid",
@@ -532,6 +591,7 @@
   },
   {
     "id": "65_whooper_swan",
+    "description": "A white swan and its reflection stand out against dark water.",
     "file": "../../assets/gallery_bw/65_whooper_swan.jpg",
     "title": "Whooper Swan",
     "tone": "dark",
@@ -541,6 +601,7 @@
   },
   {
     "id": "41_water_lilies",
+    "description": "Clusters of lily pads float on dark water.",
     "file": "../../assets/gallery_bw/41_water_lilies.jpg",
     "title": "Water Lilies",
     "tone": "dark",
@@ -550,6 +611,7 @@
   },
   {
     "id": "26_the_vessel",
+    "description": "A bright oval rim outlines a dark vessel and its long shadow.",
     "file": "../../assets/gallery_bw/26_the_vessel.jpg",
     "title": "The Vessel",
     "tone": "dark",
@@ -559,6 +621,7 @@
   },
   {
     "id": "18_white_anemones",
+    "description": "White anemones on curved stems lean toward a patch of light.",
     "file": "../../assets/gallery_bw/18_white_anemones.jpg",
     "title": "White Anemones",
     "tone": "mid",
@@ -568,6 +631,7 @@
   },
   {
     "id": "30_the_lone_tree",
+    "description": "A lone tree with a spreading crown stands against a streaked sky.",
     "file": "../../assets/gallery_bw/30_the_lone_tree.jpg",
     "title": "The Lone Tree",
     "tone": "mid",
@@ -577,6 +641,7 @@
   },
   {
     "id": "36_stormy_shore",
+    "description": "A line of white surf meets a dark shore under a stormy sky.",
     "file": "../../assets/gallery_bw/36_stormy_shore.jpg",
     "title": "Stormy Shore",
     "tone": "dark",
@@ -586,6 +651,7 @@
   },
   {
     "id": "37_town_at_night",
+    "description": "Light from buildings along a river reflects in the water at night.",
     "file": "../../assets/gallery_bw/37_town_at_night.jpg",
     "title": "Town at Night",
     "tone": "dark",
@@ -595,6 +661,7 @@
   },
   {
     "id": "01_pilgrims_at_night",
+    "description": "Two figures walk side by side toward a mosque lit against the night sky.",
     "file": "../../assets/gallery_bw/01_pilgrims_at_night.jpg",
     "title": "Pilgrims at Night",
     "tone": "dark",
@@ -604,6 +671,7 @@
   },
   {
     "id": "39_sea_stones",
+    "description": "Waves break around scattered stones beneath a cloudy horizon.",
     "file": "../../assets/gallery_bw/39_sea_stones.jpg",
     "title": "Sea Stones",
     "tone": "dark",
@@ -613,6 +681,7 @@
   },
   {
     "id": "22_night_road",
+    "description": "A car passes beneath two rows of lights on a dark road.",
     "file": "../../assets/gallery_bw/22_night_road.jpg",
     "title": "Night Road",
     "tone": "dark",

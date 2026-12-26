@@ -12,6 +12,7 @@ const gallery = defineCollection({
     id: z.string(),
     file: image(),
     title: z.string(),
+    description: z.string().min(1),
     tone: z.enum(['dark', 'light', 'mid']),
     aspect: z.enum(['square', 'portrait', 'landscape']),
     featured: z.boolean().default(false),

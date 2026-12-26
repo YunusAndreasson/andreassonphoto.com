@@ -2,11 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GalleryView from '../components/GalleryView.astro';
 import HomeIntro from '../components/HomeIntro.astro';
-import { PERSON_ID, PERSON_NAME, WALL_TITLE } from '../utils/site';
+import { PERSON_ID, PERSON_NAME, SITE_NAME, SITE_ORIGIN, WALL_TITLE } from '../utils/site';
 
 // The intro below is where Yunus says who he is, so the home page is the hub
 // for his identity: a ProfilePage whose mainEntity is the canonical Person
 // (defined in BaseLayout). dateModified is the build time, regenerated each build.
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: SITE_ORIGIN + '/',
+};
+
 const profilePageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -19,6 +26,7 @@ const profilePageSchema = {
   title={WALL_TITLE}
   description={`Black-and-white photographs by ${PERSON_NAME}, mostly of landscapes, with a few street scenes and close-ups of flowers.`}
 >
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} slot="head" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(profilePageSchema)} slot="head" />
   <GalleryView>
     <HomeIntro />

@@ -1,0 +1,17 @@
+---
+import MarketerPage from '../../layouts/MarketerPage.astro';
+import { PERSON_NAME } from '../../utils/site';
+---
+<MarketerPage title="Marketer Ads" description="How Jonas Yūnus Andrèasson uses Google Ads reports to compare search traffic for his own websites and apps.">
+  <p>I’m {PERSON_NAME}. I built Marketer Ads to find out which Google searches bring people to <a href="https://openarabic.io/">OpenArabic</a>, <a href="https://zuhd.news/">zuhd.news</a> and my other sites.</p>
+  <h2>What I measure</h2>
+  <p>For OpenArabic, I want to know whether a reader who clicks an ad goes on to practise Arabic.
+    A click tells me how much it cost to reach someone. It takes a separate measurement to know
+    whether they used the app.</p>
+  <p>Marketer Ads uses the Google Ads API to read my campaign reports. I compare costs, clicks and
+    reported conversions by country, keyword and advertising network. I also check which goals
+    Google Ads is counting before I use the results to plan a campaign.</p>
+  <h2>Who can use it</h2>
+  <p>This is a private reporting tool for my own advertising account. It has read-only access.
+    Visitors to this site don’t need to sign in or connect a Google account.</p>
+</MarketerPage>

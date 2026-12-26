@@ -75,12 +75,13 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
                   commandfor="detail-view"
                   command="show-modal"
                   aria-haspopup="dialog"
+                  data-title={cell.img.title}
                   data-place={cell.place}
                   style={`--ar:${cell.ar.toFixed(4)};--edge:${cell.img.edgeColor}`}
                 >
                   <Image
                     src={cell.meta}
-                    alt={cell.img.title}
+                    alt={cell.img.description}
                     widths={cell.widths}
                     sizes={cell.sizes}
                     format="avif"
@@ -117,7 +118,7 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
         <Image
           class="detail-img"
           src={linked.meta}
-          alt={linked.img.title}
+          alt={linked.img.description}
           widths={linked.widths}
           sizes={viewerSizes(linked.ar, linked.meta.width)}
           format="avif"
@@ -147,6 +148,7 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
     item: HTMLButtonElement;
     thumb: HTMLImageElement;
     alt: string;
+    label: string;
     place: string;
     edge: string;
     slug: string;
@@ -225,6 +227,7 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
         item,
         thumb,
         alt: thumb.alt,
+        label: item.dataset.title!,
         place: item.dataset.place ?? '',
         edge: item.style.getPropertyValue('--edge'),
         slug: item.id,
@@ -281,13 +284,13 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
 
     // Sets the label and the address (the page's own history state is kept).
     function announce() {
-      const { alt, place: where, slug } = prints[currentNav];
-      status.textContent = `${currentNav + 1} of ${prints.length} · ${[alt, where].filter(Boolean).join(', ')}`;
-      title.textContent = alt;
+      const { label, place: where, slug } = prints[currentNav];
+      status.textContent = `${currentNav + 1} of ${prints.length} · ${[label, where].filter(Boolean).join(', ')}`;
+      title.textContent = label;
       place.textContent = where;
       count.textContent = `${currentNav + 1} / ${prints.length}`;
       history.replaceState(history.state, '', `/${slug}/`);
-      document.title = pageTitle(alt);
+      document.title = pageTitle(label);
       // A label has just arrived, by click, key or a slow direct link: it is
       // shown, and the time it stays is counted from now.
       wake();
