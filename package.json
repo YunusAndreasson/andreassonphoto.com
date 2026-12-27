@@ -14,7 +14,7 @@
     "dev": "astro dev",
     "build": "node scripts/capture-sites.mjs --build && astro build && node scripts/prune-orphan-images.mjs",
     "check": "astro check",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.ts",
     "verify": "pnpm check && pnpm test && pnpm build",
     "preview": "astro preview",
     "stand-ins": "node scripts/stand-in-prints.mjs",

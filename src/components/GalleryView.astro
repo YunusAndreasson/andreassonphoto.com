@@ -198,6 +198,13 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
   onPageLoad((signal) => {
     const overlay = document.querySelector<HTMLDialogElement>('#detail-view');
     if (!overlay) return;
+    // Record at most the first deliberate viewer open per tagged landing.
+    // The viewer changes the URL, so read the label before that happens.
+    const params = new URLSearchParams(location.search);
+    const campaign = params.get('utm_campaign') ?? '';
+    let reportOpen = params.get('utm_source') === 'google' && params.get('utm_medium') === 'cpc'
+      && /^gs-andreassonphoto-[a-z]{2}-[0-9]{2}$/.test(campaign)
+      && location.pathname === '/photographs/' + campaign.split('-')[2] + '/';
     const main = document.querySelector<HTMLElement>('.gallery-wall')!;
     const status = overlay.querySelector<HTMLElement>('.detail-status')!;
     const title = overlay.querySelector<HTMLElement>('.detail-title')!;
@@ -388,6 +395,13 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
         }
         dim(print);
         overlay!.showModal();
+        if (fromWall && reportOpen) {
+          reportOpen = false;
+          void fetch('/api/engagement', {
+            method: 'POST', credentials: 'omit', referrerPolicy: 'origin',
+            keepalive: true, body: 'viewer/' + campaign,
+          }).catch(() => {});
+        }
         // Not every engine honours `autofocus` on the dialog yet: hold focus on
         // the dialog rather than its first button.
         if (document.activeElement !== overlay) overlay!.focus();
