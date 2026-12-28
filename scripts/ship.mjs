@@ -187,7 +187,13 @@ async function check(origin, { indexable, self = origin }) {
     card.header('cache-control') === 'public, max-age=2592000',
     `/og/the-lone-tree.jpg is cached as "${card.header('cache-control')}", not for 30 days`,
   );
-  for (const name of ['/robots.txt', '/llms.txt', '/sitemap-index.xml', '/sitemap-0.xml', '/sitemap-images.xml']) {
+  // On the domain, the zone's AI crawler setting puts Cloudflare's own rules before the file.
+  const robots = await get('/robots.txt');
+  expect(
+    robots.status === 200 && robots.body.toString().endsWith(read('/robots.txt').toString()),
+    "/robots.txt doesn't end with this build's file",
+  );
+  for (const name of ['/llms.txt', '/sitemap-index.xml', '/sitemap-0.xml', '/sitemap-images.xml']) {
     await file(name);
   }
 
