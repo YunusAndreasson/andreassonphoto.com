@@ -1,4 +1,4 @@
-# Cloudflare Pages Headers
+# Read by Cloudflare's asset server, which puts these on files and redirects.
 
 # Astro hashed assets (incl. Fonts API files) - cache forever
 /_astro/*
@@ -8,10 +8,29 @@
 /og/*
   Cache-Control: public, max-age=2592000
 
-# Pages already revalidates HTML by default. Do not put Cache-Control on
+# These keep their name across builds: four hours in the browser. On Pages that came
+# from a setting on the zone, which doesn't reach a Worker.
+/apple-touch-icon.png
+  Cache-Control: public, max-age=14400, must-revalidate
+/favicon.svg
+  Cache-Control: public, max-age=14400, must-revalidate
+/icon-192.png
+  Cache-Control: public, max-age=14400, must-revalidate
+/icon-512.png
+  Cache-Control: public, max-age=14400, must-revalidate
+/robots.txt
+  Cache-Control: public, max-age=14400, must-revalidate
+
+# HTML is already revalidated by default. Do not put Cache-Control on
 # this catch-all: matching values are joined, conflicting with immutable fonts.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Access-Control-Allow-Origin: *
+
+# The copy on workers.dev stays out of search engines. src/worker.ts does the same
+# for the answers it makes itself.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

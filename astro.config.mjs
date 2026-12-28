@@ -1,11 +1,12 @@
 // @ts-check
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import pageRedirects from './scripts/page-redirects.mjs';
 
 export default defineConfig({
   site: 'https://andreassonphoto.com',
   output: 'static',
-  integrations: [sitemap({ filter: url => !new URL(url).pathname.startsWith('/photographs/') })],
+  integrations: [sitemap({ filter: url => !new URL(url).pathname.startsWith('/photographs/') }), pageRedirects()],
   // Self-hosted through the Fonts API: Astro emits the @font-face rules, hashed
   // (immutable-cached) files, and metric-matched fallbacks so the swap from
   // Times to Garamond doesn't shift the layout. Only faces the CSS uses.
