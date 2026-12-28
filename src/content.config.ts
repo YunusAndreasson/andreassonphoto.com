@@ -65,7 +65,7 @@ const poems = defineCollection({
 
 // A title for each year of poems, a line taken from that year's own pieces
 // (never a piece's title, so nothing shows twice). Kept by hand, apart from
-// the generated pieces.json; `id` is the year.
+// the generated pieces.yaml; `id` is the year.
 const poemYears = defineCollection({
   loader: file('src/content/poems/years.json'),
   schema: z.object({
