@@ -1,9 +1,11 @@
 # Security policy
 
 andreassonphoto.com is static: HTML, CSS, a little JavaScript and images on
-Cloudflare Pages. There are no accounts, no forms, no database and no server
-code, so a hole here would be one that changes what the site serves or what
-runs in a visitor's browser. Please report one privately.
+Cloudflare Pages. There are no accounts, no forms and no database, and the only
+server code is one small function that counts opened photographs
+(`functions/api/engagement.js`). A hole here would be one that changes what
+the site serves, what runs in a visitor's browser or what that function
+accepts. Please report one privately.
 
 ## Reporting a vulnerability
 
@@ -27,6 +29,7 @@ In scope:
 - the pages, scripts and images served from andreassonphoto.com
 - the response headers and redirects in `public/_headers` and
   `public/_redirects`
+- the function at `/api/engagement`
 - the build scripts and this repository's workflows
 
 Out of scope: Cloudflare's platform, the other sites linked from

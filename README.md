@@ -85,7 +85,7 @@ pnpm stand-ins
 pnpm dev
 ```
 
-Astro 7 needs Node 22.23.4 or newer; CI runs 26.13.0, with the pnpm in
+Astro 7 needs Node 22.23.4 or newer; CI runs Node 26, with the pnpm in
 `packageManager`. `pnpm verify` runs `astro check`, the tests in `tests/` and
 the build, as [CI](.github/workflows/verify.yml) does, and `pnpm preview`
 serves the result. Deploys are direct uploads to Cloudflare Pages with
@@ -110,13 +110,17 @@ For zuhd.news the script waits for visible story markers before saving.
   AVIF prints
 - [Cloudflare Pages](https://pages.cloudflare.com), with headers and
   redirects in `public/_headers` and `public/_redirects`
+- One Pages Function, `functions/api/engagement.js`. When a visitor from a
+  Google ad opens a first photograph on `/photographs/<country>/`, it adds one
+  to that campaign's count, with no cookie or visitor ID
 - [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
   and an image sitemap from `src/pages/sitemap-images.xml.ts`
 - [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) and
   [EB Garamond](https://github.com/octaviopardo/EBGaramond12), cut down by
   `scripts/make-fonts.py` with [fontTools](https://github.com/fonttools/fonttools)
 - Headless Chrome for the link previews and the screenshots on /code
-- `node:test` for the page lifecycle in `src/scripts/lifecycle.ts`
+- `node:test` for the hang, the image sizes, the palette's contrasts, the
+  site's addresses, the page lifecycle and the function
 
 ## License
 
