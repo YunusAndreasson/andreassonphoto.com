@@ -8,6 +8,11 @@
 /og/*
   Cache-Control: public, max-age=2592000
 
+# Workers names no character set for text files, and a reader that guesses can get the
+# special letters wrong.
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+
 # These keep their name across builds: four hours in the browser. On Pages that came
 # from a setting on the zone, which doesn't reach a Worker.
 /apple-touch-icon.png
