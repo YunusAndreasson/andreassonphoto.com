@@ -2,3 +2,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+overrides:
+  # svgo 4.1.0 (through astro) still pulls in css-select 6 and css-what 7,
+  # which have open advisories. Drop these when svgo asks for the fixed ones.
+  css-select: ^7.0.0
+  svgo>css-what: ^8.1.0
