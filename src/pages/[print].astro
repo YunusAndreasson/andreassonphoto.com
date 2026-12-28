@@ -13,7 +13,7 @@ import { PERSON_ID, PERSON_NAME, SITE_ORIGIN, pageTitle } from '../utils/site';
 // Closing the viewer leaves the visitor on the wall, at /.
 export async function getStaticPaths() {
   // Addresses that belong to something else; a print never takes one.
-  const TAKEN = new Set(['poems', 'birds', 'code', 'og', '404', '_astro']);
+  const TAKEN = new Set(['poems', 'birds', 'code', 'og', '404', '_astro', 'contact', 'marketer', 'photographs', 'api']);
   const images = await getGalleryImages();
   return images.map((img) => {
     const slug = printSlug(img.id);
