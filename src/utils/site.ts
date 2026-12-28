@@ -7,6 +7,7 @@ export const PERSON_NAME = 'Jonas Yūnus Andrèasson';
 export const SITE_ORIGIN = new URL(import.meta.env.SITE).origin;
 export const PERSON_ID = `${SITE_ORIGIN}/#person`;
 
+export const EMAIL = 'yunus@edenmind.com';
 export const GITHUB_URL = 'https://github.com/YunusAndreasson';
 
 // Profiles that are the same person, for the Person node's `sameAs`.
@@ -20,9 +21,11 @@ export const SAME_AS = [
 // With the trailing slash: Cloudflare Pages serves each page at its folder
 // URL and answers /poems with a 308 to /poems/, a round trip per click.
 export const NAV = [
+  { href: '/', label: 'Photos' },
   { href: '/poems/', label: 'Poems' },
   { href: '/birds/', label: 'Birds' },
   { href: '/code/', label: 'Code' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 // The home page's title: the wall, and the tab's title again when the viewer

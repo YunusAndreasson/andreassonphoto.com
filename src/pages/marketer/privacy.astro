@@ -1,0 +1,28 @@
+---
+import MarketerPage from '../../layouts/MarketerPage.astro';
+import { EMAIL, PERSON_NAME } from '../../utils/site';
+---
+<MarketerPage privacy title="Marketer Ads privacy policy" description="What Marketer Ads reads from Google Ads, how reports are used and how to ask about your data.">
+  <p>I’m {PERSON_NAME}. I run Marketer Ads to review advertising for the websites and apps I make.
+    This policy covers the reporting tool and these public information pages.</p>
+  <h2>Access to Google data</h2>
+  <p>Marketer Ads uses a read-only service account to access my Google Ads account. It reads
+    account and campaign settings, conversion goals, keywords and aggregate figures for impressions,
+    clicks, costs and conversions. I use these reports to compare campaigns and check measurement.
+    Marketer Ads does not request access to visitors’ Google accounts.</p>
+  <h2>Storage and sharing</h2>
+  <p>The tool processes Google Ads reports in memory when I request them. I keep selected totals
+    and campaign comparisons in private planning notes while I need them to evaluate the campaigns.
+    I may use an AI assistant to review these summaries and suggest search phrases.
+    I don’t sell Google data or upload lists of app users to Google Ads.</p>
+  <p>Access to the reporting server is restricted. It uses short-lived credentials for Google Ads.
+    I can revoke the connection by removing the service account’s access in Google Ads.</p>
+  <h2>Visits to these pages</h2>
+  <p>Cloudflare hosts this website and provides cookieless Web Analytics. Visiting these pages
+    does not connect your Google account to Marketer Ads. Each advertised website or app has
+    its own privacy policy.</p>
+  <h2>Questions and deletion requests</h2>
+  <p>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to ask about access, correction or deletion.
+    Please name the site or app involved. Aggregate advertising reports don’t identify individual
+    visitors, so I may be unable to isolate a particular visit.</p>
+</MarketerPage>

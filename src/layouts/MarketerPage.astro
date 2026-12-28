@@ -1,0 +1,33 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { EMAIL, pageTitle } from '../utils/site';
+
+interface Props {
+  title: string;
+  description: string;
+  privacy?: boolean;
+}
+const { title, description, privacy } = Astro.props;
+---
+<BaseLayout title={pageTitle(title)} description={description} leadStyle="normal">
+  <main id="main-content" class="page-content" tabindex="-1">
+    <article>
+      <h1>{title}</h1>
+      <slot />
+      <footer>
+        <a href={privacy ? '/marketer/' : '/marketer/privacy/'}>{privacy ? 'Marketer Ads' : 'Privacy policy'}</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </footer>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  article { margin-inline: auto; }
+  h1, article :global(h2) { font-weight: 400; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-block: 0 1.5rem; }
+  article :global(h2) { font-size: 1.75rem; margin-block: 2rem .65rem; }
+  article :global(a) { text-decoration: underline; text-underline-offset: .2em; }
+  article :global(a:hover) { color: var(--ink-bright); }
+  footer { display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-size: var(--fs-1); margin-top: 2rem; }
+</style>

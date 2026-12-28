@@ -2,5 +2,6 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "andreassonphoto",
   "compatibility_date": "2025-01-01",
-  "pages_build_output_dir": "dist"
+  "pages_build_output_dir": "dist",
+  "analytics_engine_datasets": [{ "binding": "SEARCH_COUNTS", "dataset": "andreassonphoto_search_counts" }]
 }

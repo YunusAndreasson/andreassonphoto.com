@@ -8,7 +8,7 @@ first, so we can agree on the shape before you write the code.
 
 ## Build and check
 
-You need Node 22.23.4 or newer (CI runs 26.13.0) and the pnpm in
+You need Node 22.23.4 or newer (CI runs Node 26) and the pnpm in
 `package.json`'s `packageManager`.
 The photographs aren't in the repository, so a fresh clone builds against
 stand-ins: each print's own link preview, copied into the ignored `photos/`.
@@ -34,9 +34,10 @@ Before a pull request:
 Some behaviour is deliberate and changes to it need a strong case:
 
 - The photographs stay out of git. Only what the wall needs is versioned:
-  titles, order, rows and edge colours in `src/content/gallery/images.json`.
-- The hang is set by hand. Every print has its own `order`, and the build
-  fails on a tie or a split row rather than pick one.
+  titles, descriptions and edge colours in `src/content/gallery/images.json`,
+  and the hang in `src/content/gallery/hang.ts`.
+- The hang is set by hand. Every print hangs exactly once in `hang.ts`, and
+  the build fails on one that is missing or hangs twice.
 - A print's year and place come from the photographer or aren't shown. The
   files carry no EXIF, so nothing is guessed.
 - Prints are AVIF at quality 70. The encoder's default of 50 smooths away

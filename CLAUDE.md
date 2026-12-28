@@ -15,15 +15,30 @@ runs; it never overwrites a file that exists.
 
 Shared UI tokens, type roles, component states and responsive rules live in
 `src/styles/global.css`. Identity and navigation live in `src/utils/site.ts`;
-gallery ordering and fullscreen transforms live in `src/utils/gallery.ts`.
+fullscreen transforms live in `src/utils/gallery.ts`. Where each print hangs, and
+why, is one list, `src/content/gallery/hang.ts`: rooms of rows, where a bracketed
+pair is a stack. Look at the rendered wall, desktop and phone, after changing it.
 Use the existing warm grey wall, Garamond faces and restrained spacing
 consistently.
+
+Every tone derives from `--hue` and `--wall-bg`, and the wall and ink are
+repeated in the favicon, manifest, `theme-color` and the icon and card scripts.
+`tests/palette.test.ts` holds all of it. The viewer takes its shade from each
+print's `edgeColor` in `images.json` (the mean tone along its border), so
+recompute that when a print is replaced.
+
+Cloudflare Web Analytics (cookieless, no personal data) is the one
+third-party script: a single beacon tag in `src/layouts/BaseLayout.astro`,
+persisted across `<ClientRouter />` navigations. Disclosed by one quiet `.footer-note` line
+in the footer; keep it that low-key. The only server code is
+`functions/api/engagement.js`, which counts the first print opened by a visitor
+from an ad on `/photographs/<country>/`.
 
 ## Commands
 
 ```bash
 pnpm dev       # Start Astro dev server (read its output for the port; 4321 may be taken)
-pnpm build     # astro build + scripts/prune-orphan-images.mjs
+pnpm build     # refresh /code screenshots + astro build + scripts/prune-orphan-images.mjs
 pnpm check     # astro check
 pnpm test      # node --test tests/
 pnpm preview   # Preview the built site locally

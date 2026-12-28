@@ -4,7 +4,7 @@
 // one's heading, and from the heading back into its place among the rest.
 //
 // Only the title being followed carries the view-transition name, and only
-// for that one navigation: named, all 83 titles on /poems would be captured on
+// for that one navigation: named, every title on /poems would be captured on
 // every page change. A poem's own heading is named `poem` in the CSS; the
 // script names the title on the other side to match, and clears it after.
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';

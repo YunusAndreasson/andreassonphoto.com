@@ -84,8 +84,8 @@ const page = (here, body, script = '') => `<!doctype html>
   body {
     width: ${W}px; height: ${H}px; padding: 64px 88px 72px;
     display: flex; flex-direction: column;
-    background: linear-gradient(180deg, #57554f 0%, #4f4d49 ${H * 0.45}px);
-    color: #f1eee7; font-family: Garamond, serif;
+    background: linear-gradient(180deg, #585551 0%, #504d49 ${H * 0.45}px);
+    color: #f2ede7; font-family: Garamond, serif;
     font-kerning: normal; font-variant-ligatures: common-ligatures contextual;
     font-variant-numeric: lining-nums; text-wrap: balance;
   }
@@ -99,12 +99,14 @@ const page = (here, body, script = '') => `<!doctype html>
     text-decoration: underline 1px color-mix(in oklab, #f4f2ec 55%, transparent); text-underline-offset: 7px;
   }
   main { flex: 1; min-height: 0; display: flex; align-items: center; gap: 88px; padding-top: 28px; }
+  /* A tall poem fills its card: keep its title clear of the name above it. */
+  main.poem { padding-top: 56px; }
   .text { flex: 1; }
   .lead { font-style: italic; font-size: 40px; line-height: 1.45; }
   .title { font-family: Cormorant, serif; font-weight: 500; font-size: 62px; line-height: 1; }
   .date, .caption, .label {
     font-family: Cormorant, serif; font-weight: 500; font-size: 17px;
-    letter-spacing: 0.15em; text-transform: uppercase; color: #d3d0c8;
+    letter-spacing: 0.15em; text-transform: uppercase; color: #d4cfc9;
   }
   .date { margin: 18px 0 36px; }
   .verse { font-size: 44px; line-height: 1.5; }
@@ -117,10 +119,10 @@ const page = (here, body, script = '') => `<!doctype html>
   .print { flex: none; box-shadow: 0 22px 56px -14px rgb(0 0 0 / 0.6), 0 3px 12px -6px rgb(0 0 0 / 0.4); }
   .print img { display: block; height: 100%; width: 100%; object-fit: cover; }
   .hung { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
-  .label { font-size: 19px; color: #f1eee7; }
+  .label { font-size: 19px; color: #f2ede7; }
   .where {
     margin-left: 0.85em; font-family: Garamond, serif; font-style: italic; font-weight: 400;
-    font-size: 21px; letter-spacing: normal; text-transform: none; color: #d3d0c8;
+    font-size: 21px; letter-spacing: normal; text-transform: none; color: #d4cfc9;
   }
 </style>
 <body>
@@ -164,7 +166,7 @@ function poemCard(piece) {
   </script>`;
   return page(
     'Poems',
-    `<main><div class="text">
+    `<main class="poem"><div class="text">
       <p class="title">${esc(piece.title)}</p>
       <p class="date">${month(piece.date)} ${piece.date.slice(0, 4)}</p>
       <div class="verse${prose ? ' is-prose' : ''}">${stanzas.join('')}</div>
@@ -217,7 +219,7 @@ const cards = [
   ['code', page('Code', `
     <main>
       <div class="text">
-        <p class="lead">I also write code,<br>mostly for the web.</p>
+        <p class="lead" style="font-style: normal">I also write<br><s>code</s> prompts.</p>
       </div>
       <div class="print" style="width: 620px; aspect-ratio: 1440 / 900">
         <img src="${asset('src/assets/code/zuhd-news.jpg')}" alt="" style="filter: grayscale(1)">

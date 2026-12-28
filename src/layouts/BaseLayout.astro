@@ -2,14 +2,14 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-import { NAV, PERSON_ID, PERSON_NAME, SAME_AS, SITE_NAME, SITE_ORIGIN } from '../utils/site';
+import { EMAIL, GITHUB_URL, NAV, PERSON_ID, PERSON_NAME, SAME_AS, SITE_NAME, SITE_ORIGIN } from '../utils/site';
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   ogImageAlt?: string;
-  preloadProse?: boolean;
+  leadStyle?: 'normal' | 'italic';
   // A page with no address of its own (the 404, served for any unknown URL):
   // kept out of search, and naming no canonical URL for crawlers to follow.
   noindex?: boolean;
@@ -20,7 +20,7 @@ const {
   description = `Black-and-white photographs by ${PERSON_NAME}`,
   ogImage = '/og/the-lone-tree.jpg',
   ogImageAlt = `The Lone Tree, a black-and-white photograph by ${PERSON_NAME}`,
-  preloadProse = false,
+  leadStyle = 'italic',
   noindex = false,
 } = Astro.props;
 
@@ -30,7 +30,8 @@ const ogImageUrl = new URL(ogImage, SITE_ORIGIN).href;
 // Current page, so the nav can show "you are here" (Nielsen #1 / aria-current):
 // `page` on the section itself, `true` on a page inside it (a poem's own page).
 // Folder form, as the nav links are, whether or not the request had the slash.
-const navPath = Astro.url.pathname.replace(/\/*$/, '/');
+// A direct photo link opens the viewer over the home page.
+const navPath = Astro.params.print ? '/' : Astro.url.pathname.replace(/\/*$/, '/');
 
 // The maker's identity node — canonical across every site Yunus builds; this
 // personal site is the hub, so the Person stands alone (no Organization node).
@@ -60,14 +61,17 @@ const personSchema = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" transition:persist="viewport" />
     <meta name="description" content={description} />
     <meta name="author" content={PERSON_NAME} />
     {/* The top of the wall (--wall-glow), so the browser's bar runs into the
-        page without a seam. */}
-    <meta name="theme-color" content="#57554f" />
+        page without a seam. Keep the tint in the head throughout a router
+        swap so Safari never has to fall back to a sampled colour. */}
+    <meta name="theme-color" content="#585551" transition:persist="theme-color" />
     {/* Paints the first frame dark, before the stylesheet arrives. */}
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark" transition:persist="color-scheme" />
     {/* The manifest (display: standalone) is the standard home-screen opt-in,
         replacing the deprecated apple-mobile-web-app-capable. */}
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -96,37 +100,62 @@ const personSchema = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
-    {/* The shared navigation always needs Medium. Text pages also preload
-        their italic lead; other faces stay on demand beside the photographs. */}
+    {/* Preload only the navigation and the first text on this page. */}
     <Font cssVariable="--font-cormorant" preload={[{ weight: 500, style: 'normal' }]} />
-    <Font cssVariable="--font-eb-garamond" preload={preloadProse ? [{ weight: 400, style: 'italic' }] : false} />
+    <Font cssVariable="--font-eb-garamond" preload={[{ weight: 400, style: leadStyle }]} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
     <slot name="head" />
     {/* Page transitions via startViewTransition (same-document). Kept over
         native cross-document @view-transition, which Firefox/Zen lack. */}
     <ClientRouter />
+    {/* Cloudflare Web Analytics: cookieless, stores no personal data.
+        transition:persist keeps the one tag in <head> across ClientRouter
+        navigations (never dropped or duplicated); the beacon counts those
+        soft navigations itself from history.pushState. */}
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "fed5fbf501914a92af0e890ca0705e46"}'
+      transition:persist="cf-web-analytics"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      {/* The four ways around are fetched as soon as the header is on screen,
+      {/* Visible links are fetched as soon as the header is on screen,
           not on hover (ClientRouter's default): a touch screen never hovers,
           and each page is ~11 KB. Astro skips this on a data saver. */}
-      <a href="/" class="site-name" data-astro-prefetch="viewport" aria-current={navPath === '/' ? 'page' : undefined}>{SITE_NAME}</a>
-      <nav class="site-nav" aria-label="Main">
+      <a href="/" class="site-name" data-astro-prefetch="viewport">{SITE_NAME}</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+          <path d="M2 5.5h20 M2 12h20 M2 18.5h20" />
+          <path d="M5 5l14 14 M5 19L19 5" />
+        </svg>
+      </button>
+      <nav id="main-nav" class="site-nav" aria-label="Main">
         {NAV.map(({ href, label }) => (
-          <a href={href} data-astro-prefetch="viewport" aria-current={navPath === href ? 'page' : navPath.startsWith(href) ? 'true' : undefined}>{label}</a>
+          <a href={href} data-astro-prefetch="viewport" aria-current={navPath === href ? 'page' : href !== '/' && navPath.startsWith(href) ? 'true' : undefined}>{label}</a>
         ))}
       </nav>
     </header>
 
     <slot />
 
+    {['/', '/poems/', '/code/', '/birds/'].includes(navPath) && (
+      <button type="button" class="back-to-top" aria-label="Back to top" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </button>
+    )}
+
     <footer class="site-footer">
       <a href="/" class="footer-byline">{PERSON_NAME}</a>
       <nav class="footer-social" aria-label="Contact">
-        <a href="mailto:yunus@edenmind.com">Email</a>
+        <a href={`mailto:${EMAIL}`}>Email</a>
+        <a href={GITHUB_URL} rel="me noopener noreferrer">GitHub</a>
       </nav>
+      <p class="footer-note">Visits are counted anonymously by Cloudflare Web Analytics, without cookies.</p>
     </footer>
 
     <script>
@@ -136,6 +165,44 @@ const personSchema = {
       onPageLoad((signal) => {
         const header = document.querySelector<HTMLElement>('.site-header');
         if (!header) return;
+
+        const toggle = header.querySelector<HTMLButtonElement>('.nav-toggle')!;
+        const nav = header.querySelector<HTMLElement>('.site-nav')!;
+        const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+        const setOpen = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+        matchMedia('screen and (width <= 768px)').addEventListener('change', () => setOpen(false), { signal });
+        toggle.addEventListener('click', () => setOpen(!isOpen()), { signal });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            toggle.focus();
+          }
+        }, { signal });
+        const dismiss = (event: Event) => {
+          if (isOpen() && !toggle.contains(event.target as Node) &&
+              (event.type === 'click' || !nav.contains(event.target as Node))) setOpen(false);
+        };
+        document.addEventListener('click', dismiss, { signal });
+        document.addEventListener('focusin', dismiss, { signal });
+        document.addEventListener('pointerdown', dismiss, { signal });
+
+        const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top');
+        if (backToTop) {
+          const main = document.getElementById('main-content')!;
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+          const returnToTop = () => {
+            main.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          };
+          backToTop.addEventListener('click', returnToTop, { signal });
+          if (main.classList.contains('gallery-wall')) {
+            header.querySelector<HTMLAnchorElement>('.site-name')!.addEventListener('click', (event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              event.preventDefault();
+              returnToTop();
+            }, { signal });
+          }
+        }
 
         // Keep page starts and anchor offsets clear of the real header even
         // when larger text makes its name or navigation wrap. The CSS tokens
@@ -168,10 +235,14 @@ const personSchema = {
         let direction = 0;
         const update = () => {
           const y = scrollPosition();
+          header.classList.toggle('is-scrolled', y > 16);
+          turn(y);
+          placeBackToTop(y);
+        };
+        const turn = (y: number) => {
           const delta = y - lastY;
           lastY = y;
-          header.classList.toggle('is-scrolled', y > 16);
-          if (y <= headerHeight) {
+          if (isOpen() || y <= headerHeight) {
             header.classList.remove('is-hidden');
             travel = direction = 0;
             return;
@@ -186,30 +257,20 @@ const personSchema = {
             travel = 0;
           }
         };
+        // The way back up comes with the header, once someone turns around, and
+        // waits at the end of the page. Reading on, nothing lies over a print or
+        // a line of text.
+        const placeBackToTop = (y: number) => {
+          if (!backToTop) return;
+          const atEnd = document.documentElement.scrollHeight - window.innerHeight - y < 80;
+          backToTop.hidden = y < window.innerHeight ||
+            (header.classList.contains('is-hidden') && !atEnd && !backToTop.matches(':focus-visible'));
+        };
         header.classList.remove('is-hidden');
         update();
-        window.addEventListener('scroll', frameQueue(update, signal), { passive: true, signal });
-      });
-
-      // Each page loads only the faces it sets, so the next page could open in
-      // the fallback and change its letters a beat later as its own faces
-      // arrive. Once this page has loaded and the browser is idle, fetch the
-      // rest (four small subsets in all) so the next page opens in its own
-      // type. Not on a data saver; after the first page this finds nothing
-      // left to load.
-      const warmFonts = () => {
-        if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-        const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 200));
-        idle(() => {
-          document.fonts.forEach((face) => {
-            if (face.status === 'unloaded') face.load().catch(() => {});
-          });
-        });
-      };
-
-      document.addEventListener('astro:page-load', () => {
-        if (document.readyState === 'complete') warmFonts();
-        else window.addEventListener('load', warmFonts, { once: true });
+        const queueUpdate = frameQueue(update, signal);
+        window.addEventListener('scroll', queueUpdate, { passive: true, signal });
+        window.addEventListener('resize', queueUpdate, { signal });
       });
     </script>
   </body>

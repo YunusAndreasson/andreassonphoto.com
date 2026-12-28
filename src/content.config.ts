@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// The photographs themselves. Where each one hangs is in
+// src/content/gallery/hang.ts.
 const gallery = defineCollection({
   loader: file('src/content/gallery/images.json'),
   // `file` is a path relative to images.json; image() validates it exists at
@@ -10,17 +12,10 @@ const gallery = defineCollection({
     id: z.string(),
     file: image(),
     title: z.string(),
+    description: z.string().min(1),
     tone: z.enum(['dark', 'light', 'mid']),
     aspect: z.enum(['square', 'portrait', 'landscape']),
     featured: z.boolean().default(false),
-    // Opt-in: give this print a full-width row of its own (see composeRows).
-    hero: z.boolean().default(false),
-    // Position on the wall; unique, so the sequence is never left to chance.
-    order: z.number(),
-    // The curated hang: prints sharing a row number hang side by side as one
-    // row (a diptych or triptych, or a lone print as a pause). Prints without
-    // one are broken into rows automatically.
-    row: z.number().int().positive().optional(),
     edgeColor: z.string(),
     // The rest of a museum label, as far as it is known: the year the
     // photograph was taken and where ("Halland", "Prizren, Kosovo"). Either
@@ -70,7 +65,7 @@ const poems = defineCollection({
 
 // A title for each year of poems, a line taken from that year's own pieces
 // (never a piece's title, so nothing shows twice). Kept by hand, apart from
-// the generated pieces.json; `id` is the year.
+// the generated pieces.yaml; `id` is the year.
 const poemYears = defineCollection({
   loader: file('src/content/poems/years.json'),
   schema: z.object({
@@ -90,11 +85,25 @@ const code = defineCollection({
     // Where to photograph the site when that differs from the link, e.g. a
     // new version not yet live at `url`.
     capture: z.url().optional(),
-    // The public repository, when there is one; it hangs as "Source" on the
-    // name's line, right-aligned.
+    // Request the site's dark theme or use Chromium's automatic darkening.
+    captureTheme: z.enum(['dark', 'auto-dark']).optional(),
+    // The GitHub link below the description, alongside the app stores.
     repo: z.url().optional(),
-    desc: z.string(),
+    // Asterisks mark transliterated Arabic terms in the English copy.
+    desc: z.string().regex(/^[^*]*(?:\*[^*]+\*[^*]*)*$/),
+    // The site's phone app, when it has one: its store listings, hung as one
+    // small-caps line under the note. Its code is reached through `repo`:
+    // where the app has a repository of its own, the site's README links it,
+    // so each site keeps a single GitHub link.
+    app: z.object({
+      ios: z.url().optional(),
+      android: z.url().optional(),
+    }).optional(),
     image: image(),
+    // A screenshot that is mostly dark. The pale ones are taken down a step
+    // at rest (see .code-frame); a dark one would only lose its few lights.
+    // Check it again when scripts/capture-sites.mjs retakes the picture.
+    dark: z.boolean().default(false),
     order: z.number(),
   }),
 });

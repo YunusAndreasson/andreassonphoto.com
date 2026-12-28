@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { AVIF_QUALITY } from '../utils/gallery';
@@ -13,6 +14,10 @@ const collectionSchema = collectionPageSchema('/code/', `Code — ${PERSON_NAME}
 
 // The sites in page order, each with a screenshot of its front page
 // (scripts/capture-sites.mjs retakes them).
+const latest = import.meta.glob<ImageMetadata>('../assets/code/latest/*.jpg', {
+  eager: true,
+  import: 'default',
+});
 const sites = (await getCollection('code'))
   .map((entry) => entry.data)
   .sort((a, b) => a.order - b.order);
@@ -24,30 +29,36 @@ const printSizes = wallSizes(column);
 const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
 ---
 
-<BaseLayout preloadProse title={pageTitle('Code')} description={`Code by ${PERSON_NAME}, most of it for the web: sites for prayer and reading, the news, a town in Kosovo and the birds of Markaryd, and two apps, for Kubernetes and for writing.`}
+<BaseLayout title={pageTitle('Code')} description={`Websites and apps by ${PERSON_NAME}, including Open Arabic, Zuhd News and the website for Markaryd’s bird club.`}
   ogImage="/og/code.jpg"
-  ogImageAlt="zuhd.news hung in black and white beside the words: I also write code, mostly for the web.">
+  ogImageAlt="A black-and-white screenshot of zuhd.news beside “I also write code prompts.” with “code” crossed out.">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(collectionSchema)} slot="head" />
   <main id="main-content" class="page-content code" tabindex="-1">
     <h1 class="sr-only">Code</h1>
-    <p class="invocation">
-      I also write code,<br>
-      mostly for the web.<br>
-      A few sites for prayer and reading.<br>
-      One for the news, one for a town in Kosovo,<br>
-      and one for the birds of Markaryd.<br>
-      Two apps, too: one for Kubernetes, one for writing.
-    </p>
+    <header class="collection-intro">
+      <p>I also write <s aria-hidden="true">code</s> prompts.</p>
+      <p>
+        Most of my projects start with a question.
+        Can I show <a href="#islam-se">prayer times</a> without showing the time?
+        Why do I have to grade my own answers when I use <a href="#edenmind">spaced repetition</a>?
+        Could <a href="#qamar360">the moon</a> do the work of a notification?
+      </p>
+      <p>
+        I like figuring things out. I’ll take something apart to see how else I could
+        put it together. I care more about finding something new than about how many
+        people use what I build.
+      </p>
+    </header>
 
     {/* Each site hangs as a print: in black and white on the wall, in its
         own colours when you reach for it. */}
     <ul class="code-wall">
       {sites.map((site, i) => (
-        <li id={site.id}>
+        <li id={site.id} class:list={{ 'is-dark': site.dark }}>
           <a class:list={['code-print', i < 2 && 'is-early']} href={site.url} rel="noopener noreferrer" target="_blank">
             <span class="code-frame">
               <Image
-                src={site.image}
+                src={latest[`../assets/code/latest/${site.id}.jpg`] ?? site.image}
                 alt=""
                 widths={printWidths}
                 sizes={printSizes}
@@ -57,17 +68,52 @@ const printWidths = [column, Math.round(column * 1.5), column * 2, 1440];
               />
             </span>
             <span class="code-name">{new URL(site.url).hostname}</span>
-            <span class="code-desc">{site.desc}</span>
+            <span class="code-desc">{site.desc.split('*').map((part, index) =>
+              index % 2 ? <i lang="ar-Latn">{part}</i> : part
+            )}</span>
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
-          {site.repo && (
-            <a class="code-source" href={site.repo} rel="noopener noreferrer" target="_blank">
-              <span>Source</span><span class="sr-only"> of {new URL(site.url).hostname} on GitHub (opens in a new tab)</span>
-            </a>
-          )}
+          {/* One line of links under the note: the app's stores first, for
+              most visitors, then the code. The print itself is the link to
+              the site. */}
+          <p class="code-links">
+            {[
+              ['ios', site.app?.ios, 'iPhone', 'App Store'],
+              ['android', site.app?.android, 'Android', 'Google Play'],
+            ].filter(([, href]) => href).map(([platform, href, device, store]) => (
+              <a href={href} data-platform={platform} data-store={store} rel="noopener noreferrer" target="_blank">
+                <span>{device}</span><span class="sr-only"> app for {new URL(site.url).hostname} on {store} (opens in a new tab)</span>
+              </a>
+            ))}
+            {site.repo && (
+              <a href={site.repo} rel="noopener noreferrer" target="_blank">
+                <span>GitHub</span><span class="sr-only"> repository for {new URL(site.url).hostname} (opens in a new tab)</span>
+              </a>
+            )}
+          </p>
         </li>
       ))}
     </ul>
+
+    {/* A phone can only use its own store, so there a site's links keep that
+        one, named the way the phone names it (App Store, Google Play), and
+        a line left with none goes. Everywhere else, an iPad included (it
+        calls itself a Mac), both stay under the device names. Inline, so it
+        runs before the first row is painted; without it every link shows. */}
+    <script is:inline data-astro-rerun>
+      (() => {
+        const ua = navigator.userAgent;
+        const phone = /iPhone|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : null;
+        if (!phone) return;
+        for (const line of document.querySelectorAll('.code-links')) {
+          for (const link of line.querySelectorAll('a[data-platform]')) {
+            if (link.dataset.platform === phone) link.firstElementChild.textContent = link.dataset.store;
+            else link.hidden = true;
+          }
+          if (!line.querySelector('a:not([hidden])')) line.hidden = true;
+        }
+      })();
+    </script>
   </main>
 
   <script>

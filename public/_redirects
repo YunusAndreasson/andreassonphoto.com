@@ -2,3 +2,65 @@
 # other sites, which pointed at /projects) still land.
 /about     /poems/  301
 /projects  /code/   301
+
+# Prints taken down from the wall (2026-12-19). Shared links land on the wall.
+/forest-path/     /  301
+/forest-path      /  301
+/spruce-in-mist/  /  301
+/spruce-in-mist   /  301
+
+# Taken down 2026-12-20.
+/morning-reflections/             /        301
+/morning-reflections              /        301
+/snowy-forest/                    /        301
+/snowy-forest                     /        301
+/light-in-alley/                  /        301
+/light-in-alley                   /        301
+/mist-at-dawn/                    /        301
+/mist-at-dawn                     /        301
+/two-lights-one-pole/             /        301
+/two-lights-one-pole              /        301
+/hepatica/                        /        301
+/hepatica                         /        301
+/best-day-ever/                   /        301
+/best-day-ever                    /        301
+
+# Poems taken out of the collection (2026-12). Shared links land on the rest.
+/poems/walking-alone/             /poems/  301
+/poems/walking-alone              /poems/  301
+/poems/smallness/                 /poems/  301
+/poems/smallness                  /poems/  301
+/poems/in-the-dark/               /poems/  301
+/poems/in-the-dark                /poems/  301
+/poems/presence/                  /poems/  301
+/poems/presence                   /poems/  301
+/poems/to-vote/                   /poems/  301
+/poems/to-vote                    /poems/  301
+/poems/poets/                     /poems/  301
+/poems/poets                      /poems/  301
+/poems/a-word-that-moves/         /poems/  301
+/poems/a-word-that-moves          /poems/  301
+/poems/a-human-enemy/             /poems/  301
+/poems/a-human-enemy              /poems/  301
+/poems/for-the-people-of-today/   /poems/  301
+/poems/for-the-people-of-today    /poems/  301
+/poems/colours-we-cannot-see/     /poems/  301
+/poems/colours-we-cannot-see      /poems/  301
+/poems/close-by/                  /poems/                     301
+/poems/close-by                   /poems/                     301
+
+# Poems renamed after their diary headings (2026-12-22).
+/poems/a-dark-room/               /poems/is-it-the-bed/       301
+/poems/a-dark-room                /poems/is-it-the-bed/       301
+/poems/the-plastic-bag/           /poems/worry/               301
+/poems/the-plastic-bag            /poems/worry/               301
+/poems/the-pendulum/              /poems/the-commuter/        301
+/poems/the-pendulum               /poems/the-commuter/        301
+/poems/to-the-surface/            /poems/finding-the-one/     301
+/poems/to-the-surface             /poems/finding-the-one/     301
+/poems/the-fast-as-a-shield/      /poems/interface/           301
+/poems/the-fast-as-a-shield       /poems/interface/           301
+/poems/glasses-that-fog/          /poems/back-at-work/        301
+/poems/glasses-that-fog           /poems/back-at-work/        301
+/poems/orange-falling-asleep-in-mist/  /poems/my-style/  301
+/poems/orange-falling-asleep-in-mist   /poems/my-style/  301

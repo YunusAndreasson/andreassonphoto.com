@@ -12,28 +12,23 @@ const species = (await getCollection('birds'))
   .sort((a, b) => a.order - b.order);
 
 const total = species.length;
-let rarities = 0;
 
-// Families in order of first appearance; species keep their list order within.
-const groups: { name: string; birds: typeof species; rare: number }[] = [];
-const byFamily = new Map<string, (typeof groups)[number]>();
-for (const bird of species) {
-  let group = byFamily.get(bird.group);
-  if (!group) {
-    group = { name: bird.group, birds: [], rare: 0 };
-    groups.push(group);
-    byFamily.set(bird.group, group);
-  }
-  group.birds.push(bird);
-  if (!bird.regular) {
-    group.rare += 1;
-    rarities += 1;
-  }
-}
+// Map preserves the first appearance of each family and the order within it.
+const groups = Array.from(Map.groupBy(species, (bird) => bird.group), ([name, birds]) => ({
+  name,
+  birds,
+  rare: birds.filter((bird) => !bird.regular).length,
+}));
+const rarities = groups.reduce((sum, group) => sum + group.rare, 0);
 
 // Anchors for linking straight to a family or a bird: "Herons, Storks &
 // Ibises" → herons-storks-ibises; a bird keeps its id, the Latin name.
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+
+// The names too long for a phone's column break where the compound joins, by a
+// soft hyphen: a browser without a Swedish dictionary cuts the last letters
+// loose (Halsbandsflugsnappa|re), and one with it can split a "ck".
+const breakable = (name: string) => name.replace(/(?<=\p{L})(flugsnappare|trädkrypare|snäppa)$/u, '\u00AD$1');
 
 // The few birds that appear elsewhere on the site. Most were gone before the
 // camera was up, so the list is names; these open onto where they stayed.
@@ -49,7 +44,7 @@ const collectionSchema = collectionPageSchema(
 );
 ---
 
-<BaseLayout preloadProse
+<BaseLayout
   title={pageTitle('Birds')}
   description={`Every bird species ${PERSON_NAME} has seen in Sweden: ${total} so far, ${rarities} of them rarities.`}
   ogImage="/og/birds.jpg"
@@ -60,9 +55,7 @@ const collectionSchema = collectionPageSchema(
     <h1 class="sr-only">Birds</h1>
     <p class="invocation">
       Every bird I have seen in Sweden.<br>
-      Most of them heard before they were seen,<br>
-      and gone before the camera was up.<br>
-      So I keep them here instead, as names.
+      I usually hear them before I see them.
     </p>
 
     <section class="bird-tally" aria-label="Tally">
@@ -84,9 +77,9 @@ const collectionSchema = collectionPageSchema(
       <label class="bird-toggle-label" for="rarities-only">
         <input type="checkbox" id="rarities-only" class="sr-only" />
         <span class="bird-toggle-dot" aria-hidden="true"></span>
-        <span>Show only the {rarities} rarities</span>
+        <span>Show rarities only</span>
       </label>
-      <p class="bird-legend">Birds that stray to Sweden, rather than live here.</p>
+      <p class="bird-legend">A circle marks each rarity.</p>
     </div>
 
     <div class="bird-ledger">
@@ -102,7 +95,7 @@ const collectionSchema = collectionPageSchema(
           <ul class="bird-list">
             {group.birds.map((bird) => (
               <li class:list={['bird', { 'is-rare': !bird.regular }]} id={bird.id}>
-                <span class="bird-sv" lang="sv">{bird.sv}{!bird.regular && <span class="sr-only" lang="en"> (a rarity)</span>}</span>
+                <span class="bird-sv" lang="sv">{breakable(bird.sv)}{!bird.regular && <span class="sr-only" lang="en"> (a rarity)</span>}</span>
                 <span class="bird-meta">{bird.en.replaceAll("'", '’')}<i lang="la">{bird.la}</i></span>
                 {elsewhere[bird.id] && <a class="bird-elsewhere" href={elsewhere[bird.id].href}>{elsewhere[bird.id].label}</a>}
               </li>
@@ -113,7 +106,7 @@ const collectionSchema = collectionPageSchema(
     </div>
 
     <p class="bird-source">
-      Names and order follow the Swedish list. An open circle marks a rarity.
+      Names and order follow the Swedish list.
     </p>
   </main>
 </BaseLayout>

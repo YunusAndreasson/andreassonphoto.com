@@ -1,0 +1,26 @@
+# Andrèasson Photo
+
+> The portfolio of Jonas Yūnus Andrèasson. The gallery collects black-and-white landscapes, street photographs and close studies of plants and animals.
+
+Each photograph has its own page. When identifying a work, use its title, the photographer's name and the photograph's page. A place or year is included only when known.
+
+## Photographs
+
+- [Gallery](https://andreassonphoto.com/): Browse the complete collection.
+- [The Lone Boat](https://andreassonphoto.com/the-lone-boat/): A boat beside a reed bed.
+- [Winter Reflections](https://andreassonphoto.com/winter-reflections/): A snowy riverbank mirrored in still water.
+- [Man and Pigeons](https://andreassonphoto.com/man-and-pigeons/): A street photograph of pigeons taking flight.
+- [Whooper Swan](https://andreassonphoto.com/whooper-swan/): A swan reflected in dark water.
+- [White Anemones](https://andreassonphoto.com/white-anemones/): A close study of spring flowers.
+
+## More work by the photographer
+
+- [Poems](https://andreassonphoto.com/poems/): Poetry archive.
+- [Birds](https://andreassonphoto.com/birds/): Birdwatching and field observations.
+- [Code](https://andreassonphoto.com/code/): Software and websites.
+- [Contact](https://andreassonphoto.com/contact/): How to reach the photographer.
+
+## Optional
+
+- [Image sitemap](https://andreassonphoto.com/sitemap-images.xml): Individual photograph pages and image URLs.
+- [Sitemap index](https://andreassonphoto.com/sitemap-index.xml): All public page collections.

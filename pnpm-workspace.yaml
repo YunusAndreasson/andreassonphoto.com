@@ -1,17 +1,9 @@
 allowBuilds:
   esbuild: true
+  sharp: true
   workerd: true
-minimumReleaseAgeExclude:
-  - astro@6.4.7
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - workerd
-# astro2tsx 0.1.3 (used by @astrojs/check) pins @emnapi/core 1.11.3 but leaves
-# @emnapi/runtime to pnpm, which picks the 2.0 beta that rolldown 1.3 brings in.
-# The mismatched pair makes `astro check` crash. Remove once astro2tsx declares it.
-packageExtensions:
-  '@astrojs/astro2tsx@0.1.3':
-    dependencies:
-      '@emnapi/runtime': 1.11.3
-verifyDepsBeforeRun: false
+overrides:
+  # svgo 4.1.0 (through astro) still pulls in css-select 6 and css-what 7,
+  # which have open advisories. Drop these when svgo asks for the fixed ones.
+  css-select: ^7.0.0
+  svgo>css-what: ^8.1.0

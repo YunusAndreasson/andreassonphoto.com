@@ -24,14 +24,15 @@
 
 <br>
 
-<img src=".github/readme/wall.jpg" alt="The home page: the line “I’m Yūnus. These are my black-and-white photographs, mostly of landscapes and the small things people walk past.” over the first row of the wall, The Lone Boat in fog beside Storm over Mountains, with the next row coming in below.">
+<img src=".github/readme/wall.jpg" alt="The home page: a short introduction over the first row of the wall, The Lone Boat in fog beside The Lone Tree under a dark sky, their horizons meeting across the gap.">
 
 ## What's on it
 
-- **The wall.** The home page, hung by hand. Prints that share a `row` in
-  `src/content/gallery/images.json` hang together as a diptych or triptych,
-  a print alone on its row is a pause, and two prints with the same `order`
-  fail the build rather than hang in whatever order they loaded.
+- **The wall.** The home page, hung by hand in six unnamed rooms, from a boat
+  in morning fog to two pilgrims at night. The hang is one list,
+  `src/content/gallery/hang.ts`, laid out the way it hangs: prints on a line
+  share a row, a print alone is a pause, and a bracketed pair is stacked beside
+  a taller one. Every print hangs exactly once, or the build fails.
 - **The viewer.** Every print has its own address, such as
   [/whooper-swan/](https://andreassonphoto.com/whooper-swan/), which opens
   the wall onto it, so a shared link lands on the photograph. Prints are AVIF
@@ -84,12 +85,22 @@ pnpm stand-ins
 pnpm dev
 ```
 
-Astro 7 needs Node 22.23.4 or newer; CI runs 26.13.0, with the pnpm in
+Astro 7 needs Node 22.23.4 or newer; CI runs Node 26, with the pnpm in
 `packageManager`. `pnpm verify` runs `astro check`, the tests in `tests/` and
 the build, as [CI](.github/workflows/verify.yml) does, and `pnpm preview`
 serves the result. Deploys are direct uploads to Cloudflare Pages with
 Wrangler, from the owner's machine. Pull requests:
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Each `pnpm build` (including `pnpm run deploy`) refreshes the screenshots on
+`/code/` with headless Chromium. Set `CHROME` to use another Chrome binary.
+If Chromium or a site is unavailable, the build uses the last successful
+capture in `src/assets/code/latest/`, falling back to the checked-in JPEG.
+To refresh the checked-in copies, run `pnpm capture-sites` with optional
+site IDs from `src/content/code/sites.json`. Set `captureTheme` to `dark`
+for a site's own dark mode or `auto-dark` for Chromium's automatic darkening.
+The separate `dark` flag controls brightness on the portfolio page.
+For zuhd.news the script waits for visible story markers before saving.
 
 ## Under the hood
 
@@ -99,13 +110,17 @@ Wrangler, from the owner's machine. Pull requests:
   AVIF prints
 - [Cloudflare Pages](https://pages.cloudflare.com), with headers and
   redirects in `public/_headers` and `public/_redirects`
+- One Pages Function, `functions/api/engagement.js`. When a visitor from a
+  Google ad opens a first photograph on `/photographs/<country>/`, it adds one
+  to that campaign's count, with no cookie or visitor ID
 - [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
   and an image sitemap from `src/pages/sitemap-images.xml.ts`
 - [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) and
   [EB Garamond](https://github.com/octaviopardo/EBGaramond12), cut down by
   `scripts/make-fonts.py` with [fontTools](https://github.com/fonttools/fonttools)
 - Headless Chrome for the link previews and the screenshots on /code
-- `node:test` for the page lifecycle in `src/scripts/lifecycle.ts`
+- `node:test` for the hang, the image sizes, the palette's contrasts, the
+  site's addresses, the page lifecycle and the function
 
 ## License
 
