@@ -21,16 +21,18 @@ pair is a stack. Look at the rendered wall, desktop and phone, after changing it
 Use the existing warm grey wall, Garamond faces and restrained spacing
 consistently.
 
-Every tone derives from `--hue` and `--wall-bg`; add no loose greys. The viewer
-takes its shade from each print's `edgeColor` in `images.json` (the mean tone
-along its border), so recompute that when a print is replaced. The wall and ink
-are repeated in the favicon, manifest, `theme-color` and the icon and card
-scripts; `tests/palette.test.ts` fails if they drift or a contrast drops.
+Every tone derives from `--hue` and `--wall-bg`, and the wall and ink are
+repeated in the favicon, manifest, `theme-color` and the icon and card scripts.
+`tests/palette.test.ts` holds all of it. The viewer takes its shade from each
+print's `edgeColor` in `images.json` (the mean tone along its border), so
+recompute that when a print is replaced.
 
 Cloudflare Web Analytics (cookieless, no personal data) is the one
 third-party script: a single beacon tag in `src/layouts/BaseLayout.astro`,
 persisted across `<ClientRouter />` navigations. Disclosed by one quiet `.footer-note` line
-in the footer; keep it that low-key.
+in the footer; keep it that low-key. The only server code is
+`functions/api/engagement.js`, which counts the first print opened by a visitor
+from an ad on `/photographs/<country>/`.
 
 ## Commands
 

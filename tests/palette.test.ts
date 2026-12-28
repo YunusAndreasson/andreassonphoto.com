@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -42,6 +42,11 @@ function contrast(...pair: [RGB, RGB]) {
   return (light + 0.05) / (dark + 0.05);
 }
 
+function readable(what: string, ink: RGB, ground: RGB, least: number) {
+  const ratio = contrast(ink, ground);
+  assert.ok(ratio >= least, `${what} on ${toHex(ground)} is ${ratio.toFixed(2)}:1, and needs ${least}:1`);
+}
+
 const lit = (wall: RGB) => wall.map((c) => c + 8) as RGB;
 const mix = (over: RGB, under: RGB, alpha: number) => over.map((c, i) => c * alpha + under[i] * (1 - alpha)) as RGB;
 
@@ -51,21 +56,34 @@ const wall = room('--wall-bg');
 
 test('every ink is readable on the wall and under its light', () => {
   for (const ground of [wall, lit(wall)]) {
-    assert.ok(contrast(room('--prose-ink'), ground) >= 6);
-    assert.ok(contrast(room('--ink'), ground) >= 4.5);
+    readable('--prose-ink', room('--prose-ink'), ground, 6);
+    readable('--ink', room('--ink'), ground, 4.5);
     // The margin's large figures (a mix, so near enough in sRGB).
-    assert.ok(contrast(mix(room('--ink'), wall, 0.75), ground) >= 3);
+    readable('--ink-faint', mix(room('--ink'), wall, 0.75).map(Math.round) as RGB, ground, 3);
   }
   for (const ground of [more('--wall-bg'), lit(more('--wall-bg'))]) {
-    assert.ok(contrast(more('--prose-ink'), ground) >= 7);
-    assert.ok(contrast(more('--ink'), ground) >= 7);
+    readable('--prose-ink, more contrast,', more('--prose-ink'), ground, 7);
+    readable('--ink, more contrast,', more('--ink'), ground, 7);
   }
 });
 
 test('the navigation is readable over a pure white print', () => {
   // 66% shade where the letters stand; a link at rest is at 92% strength.
-  const shaded = mix(room('--shade'), [255, 255, 255], 0.66);
-  assert.ok(contrast(mix(room('--prose-ink'), shaded, 0.92), shaded) >= 4.5);
+  const shaded = mix(room('--shade'), [255, 255, 255], 0.66).map(Math.round) as RGB;
+  readable('a link at rest', mix(room('--prose-ink'), shaded, 0.92), shaded, 4.5);
+});
+
+test('every colour in the styles is the wall’s paint, or pure black or white', () => {
+  const colour = /#[\da-f]{3,8}\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\((?!from )[^)]*|\b[a-z]*gr[ae]y\b/gi;
+  const paint = /var\(--hue$|^rgb\(0 0 0\b|^#(?:000|fff){1,2}$/;
+  const given = /^\s*(?:--wall-bg|--edge|initial-value):/; // the paint itself, and the viewer's stand-ins for a print
+  const loose = globSync('src/**/*.{css,astro}').flatMap((file) => {
+    const source = file.endsWith('.css') ? read(file) : (read(file).match(/<style[^]*?<\/style>/g) ?? []).join('\n');
+    return source.replace(/\/\*[^]*?\*\//g, '').split('\n')
+      .filter((line) => !given.test(line) && line.match(colour)?.some((tone) => !paint.test(tone)))
+      .map((line) => `${file}: ${line.trim()}`);
+  });
+  assert.deepEqual(loose, []);
 });
 
 test('tones written outside the stylesheet are the same paint', () => {
