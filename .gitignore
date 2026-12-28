@@ -3,6 +3,7 @@ dist/
 src/assets/code/latest/
 .astro/
 .wrangler/
-photos/
+.cloudflare/
+photos
 # Agent notes kept on this machine; CLAUDE.md has what the repository needs.
 MEMORY.md

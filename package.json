@@ -19,7 +19,9 @@
     "preview": "astro preview",
     "stand-ins": "node scripts/stand-in-prints.mjs",
     "capture-sites": "node scripts/capture-sites.mjs",
-    "deploy": "pnpm build && wrangler pages deploy --branch main",
+    "ship": "pnpm verify && node scripts/ship.mjs",
+    "ship:dry": "node scripts/ship.mjs --dry-run",
+    "ship:check": "node scripts/ship.mjs --check",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
@@ -28,9 +30,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "cf": "1.4.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "wrangler": "^4.177.0"
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@12.31.0"
 }

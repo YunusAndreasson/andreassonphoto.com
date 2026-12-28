@@ -18,7 +18,7 @@ export const SAME_AS = [
   'https://www.linkedin.com/in/yunusandreasson/',
 ];
 
-// With the trailing slash: Cloudflare Pages serves each page at its folder
+// With the trailing slash: Cloudflare serves each page at its folder
 // URL and answers /poems with a 308 to /poems/, a round trip per click.
 export const NAV = [
   { href: '/', label: 'Photos' },

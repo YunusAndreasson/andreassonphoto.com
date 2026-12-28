@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  The source of andreassonphoto.com: a static Astro site on Cloudflare Pages,<br>
+  The source of andreassonphoto.com: a static Astro site on Cloudflare Workers,<br>
   with prints served as AVIF and the photographs themselves kept out of git.
 </p>
 
@@ -88,11 +88,11 @@ pnpm dev
 Astro 7 needs Node 22.23.4 or newer; CI runs Node 26, with the pnpm in
 `packageManager`. `pnpm verify` runs `astro check`, the tests in `tests/` and
 the build, as [CI](.github/workflows/verify.yml) does, and `pnpm preview`
-serves the result. Deploys are direct uploads to Cloudflare Pages with
-Wrangler, from the owner's machine. Pull requests:
-[CONTRIBUTING.md](CONTRIBUTING.md).
+serves the result. `pnpm ship` publishes it to Cloudflare from the owner's
+machine; `pnpm ship:dry` does the same without the upload, and needs no
+account. Pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Each `pnpm build` (including `pnpm run deploy`) refreshes the screenshots on
+Each `pnpm build` (including the one in `pnpm ship`) refreshes the screenshots on
 `/code/` with headless Chromium. Set `CHROME` to use another Chrome binary.
 If Chromium or a site is unavailable, the build uses the last successful
 capture in `src/assets/code/latest/`, falling back to the checked-in JPEG.
@@ -108,11 +108,13 @@ For zuhd.news the script waits for visible story markers before saving.
   the prints, poems, birds and sites, and its Fonts API for self-hosted faces
 - [sharp](https://sharp.pixelplumbing.com), through `astro:assets`, for the
   AVIF prints
-- [Cloudflare Pages](https://pages.cloudflare.com), with headers and
-  redirects in `public/_headers` and `public/_redirects`
-- One Pages Function, `functions/api/engagement.js`. When a visitor from a
-  Google ad opens a first photograph on `/photographs/<country>/`, it adds one
-  to that campaign's count, with no cookie or visitor ID
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/),
+  which serves the files, with headers and redirects in `public/_headers` and
+  `public/_redirects`
+- One piece of server code, `src/worker.ts`, which answers only what isn't a
+  file: the 404s, and one count. When a visitor from a Google ad opens a first
+  photograph on `/photographs/<country>/`, it adds one to that campaign's
+  count, with no cookie or visitor ID
 - [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
   and an image sitemap from `src/pages/sitemap-images.xml.ts`
 - [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) and

@@ -11,10 +11,10 @@ const poems = [...readFileSync('src/content/poems/pieces.yaml', 'utf8').matchAll
   .map(([, id]) => id);
 const pages = names('src/pages').filter((name) => !/^(index|404|\[)/.test(name));
 
-// Cloudflare Pages follows a redirect even where a page exists, so a work that
+// Cloudflare follows a redirect even where a page exists, so a work that
 // takes back an old address would be out of reach, with nothing failing.
 test('every address leads to one page, and a redirect only from one that is gone', () => {
-  const taken = [...pages, ...names('functions'), ...names('public')];
+  const taken = [...pages, 'api', ...names('public')];
   assert.deepEqual(prints.filter((slug, i) => taken.includes(slug) || prints.indexOf(slug) !== i), []);
 
   const live = new Set(['/', ...[...pages, ...prints, ...poems.map((id) => `poems/${id}`)].map((path) => `/${path}/`)]);
