@@ -1,4 +1,5 @@
 ---
+import type { InferGetStaticPropsType } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GalleryView from '../components/GalleryView.astro';
 import HomeIntro from '../components/HomeIntro.astro';
@@ -21,14 +22,7 @@ export async function getStaticPaths() {
   });
 }
 
-interface Props {
-  title: string;
-  description: string;
-  file: ImageMetadata;
-  slug: string;
-  year?: number;
-  place?: string;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { title, description, file, slug, year, place } = Astro.props;
 // "Whooper Swan, Halland, 2021": the label as one line, where it is known.

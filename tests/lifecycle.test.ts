@@ -52,15 +52,16 @@ test('reveals skip early prints, unobserve visible prints and disconnect on clea
   Object.assign(globalThis, { IntersectionObserver: Observer });
   const element = (early: boolean) => {
     const classes = new Set(early ? ['is-early'] : []);
-    return { classList: { contains: (name: string) => classes.has(name), add: (name: string) => classes.add(name) } } as unknown as HTMLElement;
+    return { classList: { contains: (name: string) => classes.has(name), add: (name: string) => { classes.add(name); } } } as HTMLElement;
   };
+  const seen = (target: Element, isIntersecting: boolean) => [{ target, isIntersecting } as IntersectionObserverEntry];
   const early = element(true), late = element(false);
   const controller = new AbortController();
   revealOnScroll([early, late], controller.signal);
   assert.deepEqual([...observed], [late]);
-  callback!([{ target: late, isIntersecting: false } as unknown as IntersectionObserverEntry], {} as IntersectionObserver);
+  callback!(seen(late, false), {} as IntersectionObserver);
   assert.equal(observed.size, 1);
-  callback!([{ target: late, isIntersecting: true } as unknown as IntersectionObserverEntry], {} as IntersectionObserver);
+  callback!(seen(late, true), {} as IntersectionObserver);
   assert.equal(late.classList.contains('is-visible'), true);
   assert.equal(observed.size, 0);
   controller.abort();
