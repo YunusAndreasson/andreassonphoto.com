@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": { "noUnusedLocals": true },
+  "compilerOptions": { "noUnusedLocals": true, "noUnusedParameters": true, "allowUnreachableCode": false },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"]
 }

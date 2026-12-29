@@ -22,8 +22,8 @@
 //
 // Every print in images.json hangs exactly once, or the build fails.
 
-export type Stack = readonly [string, string];
-export type HangRow = readonly (string | Stack)[];
+type Stack = readonly [string, string];
+type HangRow = readonly (string | Stack)[];
 export type Room = readonly HangRow[];
 
 export const HANG: readonly Room[] = [

@@ -3,16 +3,16 @@
 // --wall-max, --gap, and the 768px breakpoint); these mirror them, so change
 // both together.
 
-export const WALL_MAX = 1200; // --wall-max at rest: every page's box, padding included
+const WALL_MAX = 1200; // --wall-max at rest: every page's box, padding included
 export const GAP = 40; // a representative --gap (clamp(20px, 3vw, 56px))
 export const CONTENT_W = WALL_MAX - 2 * GAP; // the wall inside its padding
-export const PHONE_MAX = 768; // the breakpoint where walls become one column
+const PHONE_MAX = 768; // the breakpoint where walls become one column
 
 const PHONE_GUTTERS = 2 * 20; // --gap on a phone, both sides
 const WIDEST_CONTENT_W = 1600 - 2 * 56; // --wall-max at its largest, inside its padding
 
 // How much bigger a print renders on the widest wall than on the resting one.
-export const WIDEST_SCALE = WIDEST_CONTENT_W / CONTENT_W;
+const WIDEST_SCALE = WIDEST_CONTENT_W / CONTENT_W;
 
 // How a row of prints fills the wall. Each column is one print or a stack, given
 // by aspect ratios (width / height). Every row spans the full width and all its

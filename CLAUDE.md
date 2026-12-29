@@ -42,9 +42,10 @@ one.
 pnpm dev       # Start Astro dev server (read its output for the port; 4321 may be taken)
 pnpm build     # refresh /code screenshots + astro build + scripts/prune-orphan-images.mjs
 pnpm check     # astro check
+pnpm deadcode  # knip: files, exports, types and packages nothing uses
 pnpm test      # node --test tests/
 pnpm preview   # Preview the built site locally
-pnpm verify    # check + test + build (full check — run before finishing)
+pnpm verify    # check + deadcode + test + build (full check — run before finishing)
 pnpm stand-ins # Stand-in prints for a tree without photos/
 pnpm ship:dry  # After a build: publishing without the upload (see Deploy)
 pnpm ship      # verify, then publish. Ask first

@@ -1,0 +1,8 @@
+{
+  // Unused files, exports, types and packages: `pnpm deadcode`, part of `pnpm verify`.
+  // Astro, node --test and the scripts in package.json are found by knip itself.
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // Run by hand when a poem or a print changes; its first lines say how.
+  "entry": ["scripts/make-og.mjs"],
+  "include": ["nsExports", "nsTypes"]
+}

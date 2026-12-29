@@ -14,8 +14,9 @@
     "dev": "astro dev",
     "build": "node scripts/capture-sites.mjs --build && astro build && node scripts/prune-orphan-images.mjs",
     "check": "astro check",
+    "deadcode": "knip",
     "test": "node --test tests/*.test.ts",
-    "verify": "pnpm check && pnpm test && pnpm build",
+    "verify": "pnpm check && pnpm deadcode && pnpm test && pnpm build",
     "preview": "astro preview",
     "stand-ins": "node scripts/stand-in-prints.mjs",
     "capture-sites": "node scripts/capture-sites.mjs",
@@ -31,6 +32,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "cf": "1.4.0",
+    "knip": "6.58.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "wrangler": "4.177.0"
