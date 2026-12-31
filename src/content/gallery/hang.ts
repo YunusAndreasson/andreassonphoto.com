@@ -15,7 +15,7 @@
 //     src/utils/layout.ts).
 //   - Size follows from the company a print keeps. The ones with a small
 //     subject and a strong story get the room to be read.
-//   - Near-twins (the three shores, the two men among pigeons, the shafts of
+//   - Near-twins (the two shores, the two men among pigeons, the shafts of
 //     light over mountains) hang in different rooms.
 //   - Phones and the viewer show one print at a time, in this order, so each
 //     print should also follow well from the one before it.
@@ -31,10 +31,9 @@ export const HANG: readonly Room[] = [
   [
     ['03_the_lone_boat', '30_the_lone_tree'], // the horizon runs on from sea to field
     ['78_the_bench_cat'],
-    ['12_man_and_pigeons', '13_pastoral_hills'], // two flocks
-    ['68_lone_sail', '38_the_lone_pole'], // one upright on one shared horizon
-    ['65_whooper_swan', '19_storm_over_mountains'], // white, held in black
-    ['77_tree_in_fog', '17_ghost_flower', '34_misty_bog'], // one stem, one stone, going into mist
+    ['12_man_and_pigeons', '68_lone_sail', '38_the_lone_pole'], // one upright each: a man, a sail, a pole
+    ['19_storm_over_mountains'],
+    ['77_tree_in_fog', '65_whooper_swan', '34_misty_bog'], // a trunk, a neck, a stone: one shape each, in still air
   ],
 
   // Two: pairs, doubles and company.
@@ -50,7 +49,6 @@ export const HANG: readonly Room[] = [
   [
     ['87_you', '86_the_invitation'],
     ['53_black_sand', '25_the_winding_road', '47_silver_tide'], // one curve in sand, road and surf
-    ['57_bridge_at_dusk'],
     ['70_the_minbar', '50_valley_light'], // the stair and the ridge fall at the same slope
     ['67_through_the_gate', '64_two_walkers', '21_the_old_alley'], // three ways in, a spire at the end of each
     ['82_the_procession'],
@@ -59,27 +57,23 @@ export const HANG: readonly Room[] = [
   // Many: crowds, and what stands out in them.
   [
     ['54_barn_in_snow', '28_mountain_village'], // one house, then a hundred
-    ['84_standing_room_only', '80_the_look_back'], // someone pale among dark standing figures
-    ['24_winter_reflections'],
-    ['55_twisted_beeches', '76_flat_iron'], // worn wood
-    ['79_dressed_for_the_weather', ['69_passing_rain', '18_white_anemones']], // the weather they dressed for
-    ['62_peaks_under_cloud'],
+    ['84_standing_room_only'],
+    ['24_winter_reflections', '55_twisted_beeches'], // many trunks in line, a few limbs in a knot
+    ['79_dressed_for_the_weather', '69_passing_rain'], // the weather they dressed for
   ],
 
   // Stillness: rest, and things lit where they stand.
   [
-    ['07_three_posts', '52_quiet_shore'], // the horizon again
     ['44_sleeping_cat', '23_the_sleeper'],
     ['02_the_reader', ['14_ethereal_bloom', '16_rocks_in_mist']], // each alone in its own light
-    ['60_light_over_the_peaks', '31_blooming_tree'],
-    ['41_water_lilies', '26_the_vessel', '72_broom_and_bucket'], // pads, a rim, a rim
+    ['60_light_over_the_peaks'],
+    ['41_water_lilies', '26_the_vessel'], // round pads, a round rim, on black
   ],
 
   // Night: the last light goes and the lamps come on.
   [
-    ['48_the_cape', '49_the_sentinels', '27_twin_minarets'],
-    ['66_night_alley', '08_night_restaurant'],
-    ['36_stormy_shore', '37_town_at_night'], // broken light on moving water
-    [['22_night_road', '39_sea_stones'], '01_pilgrims_at_night'],
+    ['48_the_cape', '27_twin_minarets'],
+    ['08_night_restaurant', '37_town_at_night'], // four walk into the dark, a river runs out of it
+    ['22_night_road', '01_pilgrims_at_night'], // two roads into the light
   ],
 ];

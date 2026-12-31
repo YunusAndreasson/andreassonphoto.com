@@ -71,7 +71,7 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
                   id={cell.slug}
                   type="button"
                   disabled
-                  class:list={['gallery-item', cell.slug === 'pastoral-hills' && 'has-vignette', cell.early && 'is-early']}
+                  class:list={['gallery-item', cell.early && 'is-early']}
                   commandfor="detail-view"
                   command="show-modal"
                   aria-haspopup="dialog"
@@ -179,7 +179,6 @@ const linked = open && rooms.flat().flatMap(row => row.columns).flatMap(column =
   // them: the frame is right before any pixels arrive, whichever copy they are.
   function hang(img: HTMLImageElement, print: Print) {
     const frame = img.parentElement!;
-    frame.classList.toggle('has-vignette', print.item.classList.contains('has-vignette'));
     frame.style.setProperty('--ar', String(print.ar));
     frame.style.setProperty('--print-width', `${print.fullWidth}px`);
     img.alt = print.alt;

@@ -7,7 +7,7 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#adadad"
+    "edgeColor": "#9b9b9b"
   },
   {
     "id": "19_storm_over_mountains",
@@ -17,7 +17,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#0a0a0a"
+    "edgeColor": "#0d0d0d"
   },
   {
     "id": "04_drooping_bloom",
@@ -27,7 +27,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#3d3d3d"
+    "edgeColor": "#1e1e1e"
   },
   {
     "id": "09_birds_on_lamp",
@@ -47,7 +47,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#4b4b4b"
+    "edgeColor": "#191919"
   },
   {
     "id": "24_winter_reflections",
@@ -67,27 +67,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#202020"
-  },
-  {
-    "id": "13_pastoral_hills",
-    "description": "A track winds across hills dotted with grazing animals beneath towering clouds.",
-    "file": "../../assets/gallery_bw/13_pastoral_hills.jpg",
-    "title": "Pastoral Hills",
-    "tone": "dark",
-    "aspect": "square",
-    "featured": false,
-    "edgeColor": "#0d0d0d"
-  },
-  {
-    "id": "62_peaks_under_cloud",
-    "description": "Dark peaks overlap beneath a bright bank of clouds.",
-    "file": "../../assets/gallery_bw/62_peaks_under_cloud.jpg",
-    "title": "Peaks under Cloud",
-    "tone": "mid",
-    "aspect": "landscape",
-    "featured": true,
-    "edgeColor": "#373737"
+    "edgeColor": "#2d2d2d"
   },
   {
     "id": "02_the_reader",
@@ -100,16 +80,6 @@
     "edgeColor": "#030303"
   },
   {
-    "id": "66_night_alley",
-    "description": "A streetlight illuminates a parked car and cobblestones in a narrow alley.",
-    "file": "../../assets/gallery_bw/66_night_alley.jpg",
-    "title": "Night Alley",
-    "tone": "dark",
-    "aspect": "portrait",
-    "featured": true,
-    "edgeColor": "#0a0a0a"
-  },
-  {
     "id": "10_two_posts",
     "description": "Two posts break the surface of pale water beneath a faint horizon.",
     "file": "../../assets/gallery_bw/10_two_posts.jpg",
@@ -117,7 +87,7 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#f7f7f7"
+    "edgeColor": "#e3e3e3"
   },
   {
     "id": "06_two_mushrooms",
@@ -127,7 +97,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#050505"
+    "edgeColor": "#040404"
   },
   {
     "id": "15_two_trees",
@@ -147,7 +117,7 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "edgeColor": "#ffffff"
+    "edgeColor": "#fefefe"
   },
   {
     "id": "28_mountain_village",
@@ -157,7 +127,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#272727"
+    "edgeColor": "#303030"
   },
   {
     "id": "11_geese_in_mist",
@@ -167,7 +137,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#3c3c3c"
+    "edgeColor": "#0b0b0b"
   },
   {
     "id": "53_black_sand",
@@ -177,7 +147,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "edgeColor": "#252525"
+    "edgeColor": "#0e0e0e"
   },
   {
     "id": "25_the_winding_road",
@@ -197,7 +167,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "edgeColor": "#373737"
+    "edgeColor": "#2b2b2b"
   },
   {
     "id": "61_rain_over_ridges",
@@ -207,7 +177,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#141414"
+    "edgeColor": "#191919"
   },
   {
     "id": "35_mosque_silhouette",
@@ -217,17 +187,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#3d3d3d"
-  },
-  {
-    "id": "17_ghost_flower",
-    "description": "A flower appears in soft focus above dark leaves.",
-    "file": "../../assets/gallery_bw/17_ghost_flower.jpg",
-    "title": "Ghost Flower",
-    "tone": "mid",
-    "aspect": "square",
-    "featured": true,
-    "edgeColor": "#717171"
+    "edgeColor": "#393939"
   },
   {
     "id": "34_misty_bog",
@@ -237,7 +197,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#787878"
+    "edgeColor": "#585858"
   },
   {
     "id": "44_sleeping_cat",
@@ -247,7 +207,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#303030"
+    "edgeColor": "#404040"
   },
   {
     "id": "23_the_sleeper",
@@ -257,27 +217,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": false,
-    "edgeColor": "#0b0b0b"
-  },
-  {
-    "id": "57_bridge_at_dusk",
-    "description": "A bridge stretches from the left shore across the water beyond foreground rocks.",
-    "file": "../../assets/gallery_bw/57_bridge_at_dusk.jpg",
-    "title": "Bridge at Dusk",
-    "tone": "mid",
-    "aspect": "landscape",
-    "featured": true,
-    "edgeColor": "#474747"
-  },
-  {
-    "id": "49_the_sentinels",
-    "description": "Jagged rock formations rise against bright clouds.",
-    "file": "../../assets/gallery_bw/49_the_sentinels.jpg",
-    "title": "The Sentinels",
-    "tone": "dark",
-    "aspect": "square",
-    "featured": true,
-    "edgeColor": "#171717"
+    "edgeColor": "#101010"
   },
   {
     "id": "27_twin_minarets",
@@ -297,7 +237,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#131313"
+    "edgeColor": "#1a1a1a"
   },
   {
     "id": "55_twisted_beeches",
@@ -307,7 +247,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#222222"
+    "edgeColor": "#1c1c1c"
   },
   {
     "id": "73_cherry_in_blossom",
@@ -317,7 +257,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#232323"
+    "edgeColor": "#101010"
   },
   {
     "id": "68_lone_sail",
@@ -327,17 +267,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": true,
-    "edgeColor": "#3d3d3d"
-  },
-  {
-    "id": "76_flat_iron",
-    "description": "An iron with an upright handle casts a long shadow on a tabletop.",
-    "file": "../../assets/gallery_bw/76_flat_iron.jpg",
-    "title": "Flat Iron",
-    "tone": "dark",
-    "aspect": "portrait",
-    "featured": false,
-    "edgeColor": "#1e1e1e"
+    "edgeColor": "#0f0f0f"
   },
   {
     "id": "38_the_lone_pole",
@@ -347,7 +277,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#373737"
+    "edgeColor": "#393939"
   },
   {
     "id": "64_two_walkers",
@@ -361,13 +291,13 @@
   },
   {
     "id": "08_night_restaurant",
-    "description": "A lit restaurant entrance faces a shadowy street where three people stand together.",
+    "description": "A lit restaurant entrance faces a shadowy street where four people walk away together.",
     "file": "../../assets/gallery_bw/08_night_restaurant.jpg",
     "title": "Night Restaurant",
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#040404"
+    "edgeColor": "#0b0b0b"
   },
   {
     "id": "50_valley_light",
@@ -407,7 +337,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#3d3d3d"
+    "edgeColor": "#404040"
   },
   {
     "id": "43_misty_island",
@@ -417,7 +347,7 @@
     "tone": "light",
     "aspect": "square",
     "featured": true,
-    "edgeColor": "#d4d4d4"
+    "edgeColor": "#d7d7d7"
   },
   {
     "id": "48_the_cape",
@@ -427,7 +357,7 @@
     "tone": "mid",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#383838"
+    "edgeColor": "#363636"
   },
   {
     "id": "78_the_bench_cat",
@@ -437,7 +367,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#353535"
+    "edgeColor": "#0b0b0b"
   },
   {
     "id": "77_tree_in_fog",
@@ -447,7 +377,7 @@
     "tone": "light",
     "aspect": "portrait",
     "featured": false,
-    "edgeColor": "#a0a0a0"
+    "edgeColor": "#909090"
   },
   {
     "id": "70_the_minbar",
@@ -457,17 +387,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": true,
-    "edgeColor": "#090909"
-  },
-  {
-    "id": "72_broom_and_bucket",
-    "description": "A broom leans against a wall beside a dark bucket.",
-    "file": "../../assets/gallery_bw/72_broom_and_bucket.jpg",
-    "title": "Broom and Bucket",
-    "tone": "dark",
-    "aspect": "portrait",
-    "featured": true,
-    "edgeColor": "#3b3b3b"
+    "edgeColor": "#191919"
   },
   {
     "id": "87_you",
@@ -477,7 +397,7 @@
     "tone": "mid",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#5e5e5e"
+    "edgeColor": "#1d1d1d"
   },
   {
     "id": "86_the_invitation",
@@ -487,7 +407,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#1c1c1c"
+    "edgeColor": "#121212"
   },
   {
     "id": "74_beyond_the_ridge",
@@ -497,7 +417,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#787878"
+    "edgeColor": "#585858"
   },
   {
     "id": "14_ethereal_bloom",
@@ -517,7 +437,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#090909"
+    "edgeColor": "#0e0e0e"
   },
   {
     "id": "60_light_over_the_peaks",
@@ -530,16 +450,6 @@
     "edgeColor": "#191919"
   },
   {
-    "id": "31_blooming_tree",
-    "description": "A tree covered in blossom stands in a bright field.",
-    "file": "../../assets/gallery_bw/31_blooming_tree.jpg",
-    "title": "Blooming Tree",
-    "tone": "light",
-    "aspect": "portrait",
-    "featured": false,
-    "edgeColor": "#e3e3e3"
-  },
-  {
     "id": "82_the_procession",
     "description": "A person walks beside a flock of pigeons along a stone wall.",
     "file": "../../assets/gallery_bw/82_the_procession.jpg",
@@ -547,27 +457,7 @@
     "tone": "mid",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#646464"
-  },
-  {
-    "id": "07_three_posts",
-    "description": "Three dark posts rise in a line from nearly white water.",
-    "file": "../../assets/gallery_bw/07_three_posts.jpg",
-    "title": "Three Posts",
-    "tone": "light",
-    "aspect": "square",
-    "featured": true,
-    "edgeColor": "#fafafa"
-  },
-  {
-    "id": "52_quiet_shore",
-    "description": "A smooth ribbon of surf follows a dark beach toward a headland.",
-    "file": "../../assets/gallery_bw/52_quiet_shore.jpg",
-    "title": "Quiet Shore",
-    "tone": "dark",
-    "aspect": "landscape",
-    "featured": true,
-    "edgeColor": "#202020"
+    "edgeColor": "#171717"
   },
   {
     "id": "84_standing_room_only",
@@ -577,17 +467,7 @@
     "tone": "dark",
     "aspect": "landscape",
     "featured": true,
-    "edgeColor": "#2e2e2e"
-  },
-  {
-    "id": "80_the_look_back",
-    "description": "A hooded figure stands in silhouette beneath an arch.",
-    "file": "../../assets/gallery_bw/80_the_look_back.jpg",
-    "title": "The Look Back",
-    "tone": "mid",
-    "aspect": "portrait",
-    "featured": true,
-    "edgeColor": "#535353"
+    "edgeColor": "#282828"
   },
   {
     "id": "65_whooper_swan",
@@ -617,17 +497,7 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": false,
-    "edgeColor": "#1b1b1b"
-  },
-  {
-    "id": "18_white_anemones",
-    "description": "White anemones on curved stems lean toward a patch of light.",
-    "file": "../../assets/gallery_bw/18_white_anemones.jpg",
-    "title": "White Anemones",
-    "tone": "mid",
-    "aspect": "landscape",
-    "featured": false,
-    "edgeColor": "#101010"
+    "edgeColor": "#1d1d1d"
   },
   {
     "id": "30_the_lone_tree",
@@ -640,16 +510,6 @@
     "edgeColor": "#2f2f2f"
   },
   {
-    "id": "36_stormy_shore",
-    "description": "A line of white surf meets a dark shore under a stormy sky.",
-    "file": "../../assets/gallery_bw/36_stormy_shore.jpg",
-    "title": "Stormy Shore",
-    "tone": "dark",
-    "aspect": "square",
-    "featured": false,
-    "edgeColor": "#0b0b0b"
-  },
-  {
     "id": "37_town_at_night",
     "description": "Light from buildings along a river reflects in the water at night.",
     "file": "../../assets/gallery_bw/37_town_at_night.jpg",
@@ -657,7 +517,7 @@
     "tone": "dark",
     "aspect": "square",
     "featured": false,
-    "edgeColor": "#060606"
+    "edgeColor": "#0c0c0c"
   },
   {
     "id": "01_pilgrims_at_night",
@@ -667,21 +527,11 @@
     "tone": "dark",
     "aspect": "portrait",
     "featured": true,
-    "edgeColor": "#171717"
-  },
-  {
-    "id": "39_sea_stones",
-    "description": "Waves break around scattered stones beneath a cloudy horizon.",
-    "file": "../../assets/gallery_bw/39_sea_stones.jpg",
-    "title": "Sea Stones",
-    "tone": "dark",
-    "aspect": "landscape",
-    "featured": false,
-    "edgeColor": "#0d0d0d"
+    "edgeColor": "#161616"
   },
   {
     "id": "22_night_road",
-    "description": "A car passes beneath two rows of lights on a dark road.",
+    "description": "Cars stand parked beneath two rows of lights on a dark, misty road.",
     "file": "../../assets/gallery_bw/22_night_road.jpg",
     "title": "Night Road",
     "tone": "dark",
