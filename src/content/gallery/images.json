@@ -1,7 +1,7 @@
 [
   {
     "id": "03_the_lone_boat",
-    "description": "A small boat floats near a reed bed beneath a blank sky.",
+    "description": "A small boat trails a curved wake across still water beneath a blank sky.",
     "file": "../../assets/gallery_bw/03_the_lone_boat.jpg",
     "title": "The Lone Boat",
     "tone": "light",
@@ -41,7 +41,7 @@
   },
   {
     "id": "83_out_of_reach",
-    "description": "A cat sits below a door handle and looks up.",
+    "description": "A cat sits on the mat before a worn door and looks away from it.",
     "file": "../../assets/gallery_bw/83_out_of_reach.jpg",
     "title": "Out of Reach",
     "tone": "dark",
@@ -132,7 +132,7 @@
   {
     "id": "11_geese_in_mist",
     "description": "Geese swim across a band of mist rising from the water.",
-    "file": "../../assets/gallery_bw/11_geese_in_mist.png",
+    "file": "../../assets/gallery_bw/11_geese_in_mist.jpg",
     "title": "Geese in Mist",
     "tone": "mid",
     "aspect": "landscape",
